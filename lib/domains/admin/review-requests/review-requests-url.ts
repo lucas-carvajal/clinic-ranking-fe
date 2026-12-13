@@ -19,10 +19,6 @@ export type AdminReviewRequestsUrlParams = {
   missingEmail: boolean;
 };
 
-/**
- * Parses `page` and `page_size` from the URL. Non-numeric values fall back to defaults
- * (parity with the Go backend list handler).
- */
 export function parseAdminReviewRequestsSearchParams(
   searchParams: Record<string, string | string[] | undefined>,
 ): AdminReviewRequestsUrlParams {
@@ -55,10 +51,6 @@ export function buildAdminReviewRequestsHref(params: AdminReviewRequestsUrlParam
   return `/admin/review-requests?${sp.toString()}`;
 }
 
-/**
- * Returns true when the URL should be normalized (invalid numbers, out-of-range page_size
- * before clamping, or page/page_size disagreeing with the parsed params used for the fetch).
- */
 export function adminReviewRequestsUrlNeedsCoercion(
   sp: URLSearchParams,
   urlParams: AdminReviewRequestsUrlParams,
