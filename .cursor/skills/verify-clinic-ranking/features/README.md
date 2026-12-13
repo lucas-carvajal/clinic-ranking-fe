@@ -8,7 +8,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 - Origin is `http://127.0.0.1:<port>` (default try 4173), not a shared `:3000` unless doctor says we own it.
 - Run `control-clinic-ranking doctor` and require `ok=true`, `homepage_has_marker=true`, `port_owner` `us` or `us-child`.
 - Never drive an instance that was not started by this verification run.
-- A Go backend is optional. Landing, ranking placeholder, legal, submit chrome, and feedback **validation** work without it. Reviews rows, review detail, successful feedback POST, and successful submit POST need `CLINIC_RANKING_VERIFY_BACKEND_URL` pointing at a live API. Without it, prove the real error/empty UI — do not skip those sub-features silently.
+- A Go backend is optional. Landing, ranking placeholder, legal, submit chrome, and feedback **validation** work without it. Reviews rows, review detail, successful feedback POST, successful submit POST, `/verify` success, and admin missing-email screens need `CLINIC_RANKING_VERIFY_BACKEND_URL` pointing at a live API or at `scripts/mock-mail-backend.mjs`. Without it, prove the real error/empty UI — do not skip those sub-features silently.
 
 ## Driving conventions
 
@@ -44,6 +44,8 @@ Keep implementation details out of the map. Name only user paths, stable handles
 
 - [Landing and ranking](./landing.md) covers the marketing homepage, both CTAs, header/footer chrome on app routes, and the ranking placeholder.
 - [Reviews](./reviews.md) covers the filterable list, empty/error states, pagination, and review detail.
-- [Submit a review](./submit-review.md) covers the seven-step form, draft persistence, validation, and success.
+- [Submit a review](./submit-review.md) covers the seven-step form, draft persistence, validation, and the verification-email success states.
+- [Verify email](./verify.md) covers `/verify` success, already-used, and dead-link copy.
+- [Admin missing-email reports](./admin-missing-email.md) covers list chips/badge/warning and detail mark-done/undo.
 - [Feedback](./feedback.md) covers both form types, client validation, submit, and the success screen.
 - [Legal pages](./legal.md) covers Impressum, Datenschutzerklärung, and AGB from the footer.

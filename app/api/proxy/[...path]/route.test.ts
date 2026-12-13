@@ -87,10 +87,16 @@ describe("proxy route handler", () => {
   it("matches allowlist prefixes on segment boundaries only", () => {
     expect(isAllowedProxyPath("/auth/login")).toBe(true);
     expect(isAllowedProxyPath("/reviews")).toBe(true);
-    expect(isAllowedProxyPath("/review")).toBe(true);
     expect(isAllowedProxyPath("/admin/feedback")).toBe(true);
     expect(isAllowedProxyPath("/types/states")).toBe(true);
+    expect(
+      isAllowedProxyPath(
+        "/review-requests/550e8400-e29b-41d4-a716-446655440010/verification-email-issues",
+      ),
+    ).toBe(true);
 
+    expect(isAllowedProxyPath("/review")).toBe(false);
+    expect(isAllowedProxyPath("/review-requests/verify")).toBe(false);
     expect(isAllowedProxyPath("/auth/register")).toBe(false);
     expect(isAllowedProxyPath("/reviews/search")).toBe(false);
     expect(isAllowedProxyPath("/administrator/me")).toBe(false);

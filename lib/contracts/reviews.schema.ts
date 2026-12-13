@@ -1,9 +1,6 @@
 import { z } from "zod";
 
-import {
-  createdResourceSchema,
-  cursorPaginationSchema,
-} from "@/lib/contracts/pagination.schema";
+import { cursorPaginationSchema } from "@/lib/contracts/pagination.schema";
 import { reviewSubmitSchema } from "@/lib/contracts/submit.schema";
 
 /** Go emits RFC 3339 with numeric offsets (e.g. +01:00); Zod's default datetime only allows Z. */
@@ -39,7 +36,17 @@ export const reviewsListResponseSchema = z.object({
   pagination: cursorPaginationSchema,
 });
 
-export const reviewSubmitResponseSchema = createdResourceSchema;
+export const verificationEmailStatusSchema = z.enum(["sent", "failed", "off", "skipped"]);
+
+export const reviewSubmitResponseSchema = z.object({
+  id: z.string().uuid(),
+  email: z.string().email().optional(),
+  verificationEmail: verificationEmailStatusSchema.optional(),
+  submittedAt: reviewApiDateTimeSchema.optional(),
+  createdAt: reviewApiDateTimeSchema.optional(),
+});
 
 export type ReviewSummary = z.infer<typeof reviewSummarySchema>;
 export type ReviewDetail = z.infer<typeof reviewDetailSchema>;
+export type VerificationEmailStatus = z.infer<typeof verificationEmailStatusSchema>;
+export type ReviewSubmitResponse = z.infer<typeof reviewSubmitResponseSchema>;

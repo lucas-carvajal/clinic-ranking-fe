@@ -12,7 +12,11 @@ function sp(entries: Record<string, string>) {
 
 describe("parseAdminReviewRequestsSearchParams", () => {
   it("defaults page and page_size", () => {
-    expect(parseAdminReviewRequestsSearchParams({})).toEqual({ page: 1, pageSize: 20 });
+    expect(parseAdminReviewRequestsSearchParams({})).toEqual({
+      page: 1,
+      pageSize: 20,
+      missingEmail: false,
+    });
   });
 
   it("parses valid integers", () => {
@@ -21,13 +25,22 @@ describe("parseAdminReviewRequestsSearchParams", () => {
         page: "3",
         page_size: "50",
       }),
-    ).toEqual({ page: 3, pageSize: 50 });
+    ).toEqual({ page: 3, pageSize: 50, missingEmail: false });
+  });
+
+  it("parses missing_email=1", () => {
+    expect(parseAdminReviewRequestsSearchParams({ missing_email: "1" })).toEqual({
+      page: 1,
+      pageSize: 20,
+      missingEmail: true,
+    });
   });
 
   it("falls back on non-numeric page", () => {
     expect(parseAdminReviewRequestsSearchParams({ page: "abc" })).toEqual({
       page: 1,
       pageSize: 20,
+      missingEmail: false,
     });
   });
 
@@ -35,34 +48,53 @@ describe("parseAdminReviewRequestsSearchParams", () => {
     expect(parseAdminReviewRequestsSearchParams({ page_size: "500" })).toEqual({
       page: 1,
       pageSize: 100,
+      missingEmail: false,
     });
   });
 });
 
 describe("buildAdminReviewRequestsHref", () => {
   it("serializes snake_case query", () => {
-    expect(buildAdminReviewRequestsHref({ page: 2, pageSize: 20 })).toBe(
+    expect(buildAdminReviewRequestsHref({ page: 2, pageSize: 20, missingEmail: false })).toBe(
       "/admin/review-requests?page=2&page_size=20",
+    );
+  });
+
+  it("includes missing_email=1 when filtered", () => {
+    expect(buildAdminReviewRequestsHref({ page: 1, pageSize: 20, missingEmail: true })).toBe(
+      "/admin/review-requests?page=1&page_size=20&missing_email=1",
     );
   });
 });
 
 describe("adminReviewRequestsUrlNeedsCoercion", () => {
   it("returns false when no pagination params", () => {
-    expect(adminReviewRequestsUrlNeedsCoercion(new URLSearchParams(), { page: 1, pageSize: 20 })).toBe(
-      false,
-    );
+    expect(
+      adminReviewRequestsUrlNeedsCoercion(new URLSearchParams(), {
+        page: 1,
+        pageSize: 20,
+        missingEmail: false,
+      }),
+    ).toBe(false);
   });
 
   it("returns true when page is not a number", () => {
-    expect(adminReviewRequestsUrlNeedsCoercion(sp({ page: "nope" }), { page: 1, pageSize: 20 })).toBe(
-      true,
-    );
+    expect(
+      adminReviewRequestsUrlNeedsCoercion(sp({ page: "nope" }), {
+        page: 1,
+        pageSize: 20,
+        missingEmail: false,
+      }),
+    ).toBe(true);
   });
 
   it("returns true when page_size exceeds cap vs effective params", () => {
     expect(
-      adminReviewRequestsUrlNeedsCoercion(sp({ page: "1", page_size: "200" }), { page: 1, pageSize: 100 }),
+      adminReviewRequestsUrlNeedsCoercion(sp({ page: "1", page_size: "200" }), {
+        page: 1,
+        pageSize: 100,
+        missingEmail: false,
+      }),
     ).toBe(true);
   });
 });

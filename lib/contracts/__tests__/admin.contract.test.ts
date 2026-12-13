@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   reviewRequestSchema,
   reviewRequestsResponseSchema,
+  verificationEmailIssueListResponseSchema,
 } from "@/lib/contracts/admin.schema";
 
 describe("admin contracts", () => {
@@ -110,6 +111,77 @@ describe("admin contracts", () => {
     });
 
     expect(parsed.email).toBe("doctor@example.com");
+  });
+
+  it("parses an open missing-email issue list", () => {
+    const parsed = verificationEmailIssueListResponseSchema.parse({
+      data: [
+        {
+          id: "550e8400-e29b-41d4-a716-446655440020",
+          reviewRequestId: "550e8400-e29b-41d4-a716-446655440011",
+          reportedAt: "2026-12-13T11:16:22Z",
+          resolvedAt: null,
+          resolvedBy: null,
+        },
+      ],
+    });
+    expect(parsed.data[0].resolvedAt).toBeNull();
+  });
+
+  it("parses a nested verificationEmailIssue on a review request", () => {
+    const parsed = reviewRequestSchema.parse({
+      id: "550e8400-e29b-41d4-a716-446655440011",
+      createdAt: "2026-05-07T14:32:11.000Z",
+      updatedAt: "2026-05-07T14:33:11.000Z",
+      requestStatus: "SUBMITTED",
+      state: "Bayern",
+      city: "Muenchen",
+      hospital: "Klinikum A",
+      specialty: "Innere Medizin",
+      isCustomState: false,
+      isCustomCity: false,
+      isCustomHospital: false,
+      isCustomSpecialty: false,
+      yearOfTraining: 2,
+      yearAtHospital: 1,
+      homeUniversity: "LMU",
+      trainingHospitalChanged: false,
+      rotations: ["generalWard"],
+      otherRotations: "",
+      surgeryRoles: ["firstAssist"],
+      surgeryComplexProcedures: false,
+      surgeryTimePercentage: 20,
+      ownDiagnosticsExecution: true,
+      diagnosticsTimePercentage: 25,
+      trainingQuality: ["structuredOnboarding"],
+      workStructure: ["structuredTrainingProgram"],
+      averageTrainingTimeYears: 6,
+      workAtmosphere: ["niceColleagues"],
+      weeklyHours: 50,
+      contractualHours: 42,
+      overtimeCompensationType: null,
+      correctOvertimeLogging: true,
+      onCallShiftsPerMonth: 2,
+      gradeTheoreticalKnowledge: 2,
+      gradePracticalKnowledge: 2,
+      gradeAtmosphere: 3,
+      gradeFacilities: 2,
+      gradeWorkingConditions: 3,
+      gradeFamilyFriendliness: 4,
+      totalGrade: 3,
+      wouldRecommendHospital: true,
+      textReviewTraining: "Gut",
+      textReviewApplication: "Schnell",
+      email: "doctor@example.com",
+      verificationEmailIssue: {
+        id: "550e8400-e29b-41d4-a716-446655440020",
+        reviewRequestId: "550e8400-e29b-41d4-a716-446655440011",
+        reportedAt: "2026-12-13T11:16:22Z",
+        resolvedAt: "2026-12-13T12:00:00Z",
+        resolvedBy: "verify-admin",
+      },
+    });
+    expect(parsed.verificationEmailIssue?.resolvedBy).toBe("verify-admin");
   });
 
   it("fails when status is invalid", () => {

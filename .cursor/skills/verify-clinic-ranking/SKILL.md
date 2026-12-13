@@ -94,6 +94,9 @@ Stable handles from this repo (German copy is the UI):
 | Feedback success | heading `Vielen Dank für dein Feedback ❤️`; link `Weiteres Feedback geben` |
 | Legal h1s | `Impressum`, `Datenschutzerklärung`, `Allgemeine Geschäftsbedingungen (AGB)` |
 | Admin login h1 | `Admin-Anmeldung`; fields `Benutzername`, `Passwort`; submit `Anmelden` |
+| Submit success missing-email | button `Ich habe keine E-Mail erhalten`; address check heading `Stimmt diese Adresse?` |
+| Verify success | heading `Email bestätigt` |
+| Verify dead | heading `Dieser Link funktioniert nicht :(` |
 
 Open the origin in a **dedicated** browser profile/tab. Do not attach to a user's already-open `localhost:3000`.
 
@@ -150,4 +153,4 @@ Two verification instances can run side by side **only** with distinct `CLINIC_R
 
 ## Out of map (for now)
 
-Admin (`/admin/login`, cookie `admin_auth_token`, `proxy.ts` gating) needs a real backend and credentials. Do not fake a session. If a task is admin-only, report `verified-unreachable` with `/admin/login` as the attempted route.
+Admin login still needs a backend. For missing-email list/detail, start `scripts/mock-mail-backend.mjs` and point `CLINIC_RANKING_VERIFY_BACKEND_URL` at it, then follow `features/admin-missing-email.md`. Without a backend, report `verified-unreachable` with `/admin/login` as the attempted route.

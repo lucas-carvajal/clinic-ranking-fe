@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errors";
 import { consumeVerificationResultFromError } from "@/lib/domains/verify/consume-result";
 
 describe("consumeVerificationResultFromError", () => {
-  it.each(["invalid", "expired", "already_used", "wrong_status"] as const)(
+  it.each(["invalid", "expired", "wrong_status"] as const)(
     "maps %s to dead_link",
     (code) => {
       expect(
@@ -14,6 +14,22 @@ describe("consumeVerificationResultFromError", () => {
       ).toEqual({ kind: "dead_link" });
     },
   );
+
+  it("maps already_used to success", () => {
+    expect(
+      consumeVerificationResultFromError(
+        new ApiError({ status: 409, code: "already_used", message: "used" }),
+      ),
+    ).toEqual({ kind: "success" });
+  });
+
+  it("maps already_used in the message field to success", () => {
+    expect(
+      consumeVerificationResultFromError(
+        new ApiError({ status: 409, code: "PROXY_ERROR", message: "already_used" }),
+      ),
+    ).toEqual({ kind: "success" });
+  });
 
   it("maps a code in the error message field to dead_link", () => {
     expect(

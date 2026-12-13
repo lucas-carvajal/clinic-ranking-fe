@@ -1,12 +1,15 @@
 "use client";
 
+import { Mail } from "lucide-react";
+
 import { CopyVerificationLinkButton } from "@/components/domains/admin/review-request/copy-verification-link-button";
 import { ReviewRequestStatusBadge } from "@/components/domains/admin/review-requests/review-request-status-badge";
-import type { ReviewRequestSummary } from "@/lib/contracts/admin.schema";
 import { isEmailInboxConfirmed } from "@/lib/domains/admin/review-request/is-email-inbox-confirmed";
 import { createColumnHelper } from "@/lib/table/createTable";
 
-const helper = createColumnHelper<ReviewRequestSummary>();
+import type { AdminReviewRequestRow } from "./row";
+
+const helper = createColumnHelper<AdminReviewRequestRow>();
 
 function formatListDate(iso: string) {
   return new Intl.DateTimeFormat("de-DE", {
@@ -14,6 +17,15 @@ function formatListDate(iso: string) {
     month: "2-digit",
     year: "numeric",
   }).format(new Date(iso));
+}
+
+function MissingEmailBadge() {
+  return (
+    <span className="border-border text-foreground mt-1 inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs">
+      <Mail className="size-3" aria-hidden />
+      E-Mail fehlt
+    </span>
+  );
 }
 
 export const adminReviewRequestColumns = [
@@ -29,13 +41,21 @@ export const adminReviewRequestColumns = [
     id: "verification",
     header: "E-Mail",
     cell: ({ row }) => {
+      let content;
       if (isEmailInboxConfirmed(row.original.requestStatus)) {
-        return <span className="text-sm font-medium text-blue-800">Bestätigt</span>;
+        content = <span className="text-sm font-medium text-blue-800">Bestätigt</span>;
+      } else if (row.original.requestStatus === "SUBMITTED") {
+        content = <CopyVerificationLinkButton requestId={row.original.id} size="sm" />;
+      } else {
+        content = <span className="text-muted-foreground text-sm">—</span>;
       }
-      if (row.original.requestStatus === "SUBMITTED") {
-        return <CopyVerificationLinkButton requestId={row.original.id} size="sm" />;
-      }
-      return <span className="text-muted-foreground text-sm">—</span>;
+
+      return (
+        <div className="flex flex-col items-start">
+          {content}
+          {row.original.hasOpenMissingEmailIssue ? <MissingEmailBadge /> : null}
+        </div>
+      );
     },
   }),
   helper.accessor("city", {

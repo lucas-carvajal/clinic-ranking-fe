@@ -102,6 +102,13 @@ describe("reviews contracts", () => {
         createdAt: "2026-05-07T14:32:11.000Z",
       }).id,
     ).toBe("550e8400-e29b-41d4-a716-446655440002");
+
+    expect(
+      reviewSubmitResponseSchema.parse({
+        id: "550e8400-e29b-41d4-a716-446655440003",
+        verificationEmail: "sent",
+      }).verificationEmail,
+    ).toBe("sent");
   });
 
   it("fails on invalid review list payload", () => {

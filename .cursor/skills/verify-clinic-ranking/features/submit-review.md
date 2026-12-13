@@ -9,6 +9,10 @@ Submit lets a visitor walk a seven-step form, keep a local draft, and send a rev
 - `submit-draft` persists values across reload in this browser profile.
 - `submit-validate` blocks `Abschicken` when required fields are missing.
 - `submit-success` reaches `/app/submit/success` after a real POST (backend required).
+- `submit-success-session` keeps `{ id, email, verificationEmail, submittedAt }` plus step and timer start in `sessionStorage` (`clinic-ranking-submit:success`).
+- `submit-success-anonymous` is a direct visit with no session: thank-you copy and a `mailto:kontakt@example.de` link, no missing-email button.
+- `submit-success-sent` is the post-submit page (even if `verificationEmail` is `failed`/`off`/`skipped`): locked trigger for 30 s, then `Ich habe keine E-Mail erhalten`.
+- `submit-success-address` confirms or rejects the stored address. Confirm POSTs `/review-requests/:id/verification-email-issues`. Reject goes to the two option cards. Both keep `/app/submit/success`.
 
 ## How to get to it (user POV)
 
@@ -34,8 +38,13 @@ Preconditions:
 - **Draft.** Fill at least one field (custom Bundesland text is enough), wait about 300ms, reload `/app/submit`. The value and the last step number return.
 - **Validate submit.** Jump to step 7 (`Freiwilliges`) via sidebar or six times `Weiter`. Choose `Abschicken` with required fields empty. Alert `Bitte fülle alle Pflichtfelder aus.` appears (`aria-live="assertive"`) and the form does **not** go to `/app/submit/success`.
 - **Backend POST failure.** With required fields filled but no API, `Abschicken` shows `Fehler beim Absenden. Deine Eingaben wurden gespeichert – bitte versuche es erneut.` Draft keys remain.
-- **Success (backend).** Complete required fields (step 1 location + specialty, step 6 all grades, step 7 email + terms checkbox `acceptedTerms`), choose `Abschicken`. URL becomes `/app/submit/success`. Heading `Danke für deine Bewertung! ❤️` is visible. Draft keys are gone. Link `Feedback geben!` goes to `/app/feedback?type=submission_feedback`.
-- **Proof.** Capture step 1, the validation alert after `Abschicken`, and (if backend) the success heading. Reloading submit after a draft edit is the second view for `submit-draft`.
+- **Success (backend).** Complete required fields (step 1 location + specialty, step 6 all grades, step 7 email + terms checkbox `acceptedTerms`), choose `Abschicken`. URL becomes `/app/submit/success`. Heading `Danke für deine Bewertung! ❤️` is visible. Lead says a confirmation email was sent. Draft keys are gone. `sessionStorage` key `clinic-ranking-submit:success` has `id` and `email`. Link `Feedback geben!` goes to `/app/feedback?type=submission_feedback`.
+- **Anonymous success.** Open `/app/submit/success` in a profile with that session key absent. Heading is the same. Lead asks to confirm via the emailed link. There is no `Ich habe keine E-Mail erhalten` button. `kontakt@example.de` is a mailto link.
+- **Missing-email wait.** After a real submit, the trigger `Ich habe keine E-Mail erhalten` is disabled with `aria-disabled="true"` and a `Verfügbar in N Sekunde(n)` countdown. After 30 s it is clickable and the countdown is gone.
+- **Address check.** Choose the unlocked trigger. Heading `Stimmt diese Adresse?`. Primary `Ja, die Adresse stimmt` POSTs the missing-email report. Secondary `Nein, die Adresse ist falsch` does not POST. `Zurück` returns to the unlocked sent state.
+- **Wrong address.** Secondary leads to heading `Kein Problem`, mailto `E-Mail an Support`, and outline `Neu einreichen` → `/app/submit`.
+- **Support notified.** A successful confirm shows heading `Danke für deine Rückmeldung`. Reload of `/app/submit/success` stays on that heading.
+- **Proof.** Capture step 1, the validation alert after `Abschicken`, and (if backend) states 0, 1a, 1b, 2, 3, and 4. Reloading submit after a draft edit is the second view for `submit-draft`.
 
 ## Gotchas
 

@@ -7,6 +7,7 @@ import { useState, useTransition } from "react";
 
 import { runReviewRequestModerationAction } from "@/app/(admin)/admin/(protected)/review-request/[id]/actions";
 import { CopyVerificationLinkButton } from "@/components/domains/admin/review-request/copy-verification-link-button";
+import { VerificationEmailIssueNote } from "@/components/domains/admin/review-request/verification-email-issue-note";
 import { ReviewRequestStatusBadge } from "@/components/domains/admin/review-requests/review-request-status-badge";
 import { ReviewDetailView } from "@/components/domains/reviews/review-detail-view";
 import { Button } from "@/components/ui/button";
@@ -197,6 +198,14 @@ export function AdminReviewRequestDetailClient({
           </div>
         </dl>
 
+        {request.verificationEmailIssue ? (
+          <VerificationEmailIssueNote
+            reviewRequestId={request.id}
+            requestStatus={request.requestStatus}
+            issue={request.verificationEmailIssue}
+          />
+        ) : null}
+
         {actions.length > 0 ? (
           <div className="border-border mt-5 flex flex-wrap gap-2 border-t pt-5">
             {actions.map((action) => (
@@ -233,6 +242,9 @@ export function AdminReviewRequestDetailClient({
               onCopied={setGeneratedVerifyUrl}
             />
           </div>
+          <p className="text-muted-foreground mb-3 text-sm leading-relaxed">
+            Achtung: Ein neuer Link ersetzt den Link, den wir per E-Mail geschickt haben.
+          </p>
           {generatedVerifyUrl ? (
             <div className="mb-3">
               <CopyField

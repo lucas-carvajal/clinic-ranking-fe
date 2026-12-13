@@ -16,6 +16,7 @@ function parsePositiveInt(raw: string | undefined, fallback: number): number {
 export type AdminReviewRequestsUrlParams = {
   page: number;
   pageSize: number;
+  missingEmail: boolean;
 };
 
 /**
@@ -37,13 +38,20 @@ export function parseAdminReviewRequestsSearchParams(
     pageSize = MAX_PAGE_SIZE;
   }
 
-  return { page, pageSize };
+  const missingRaw = searchParams.missing_email;
+  const missingStr = Array.isArray(missingRaw) ? missingRaw[0] : missingRaw;
+  const missingEmail = missingStr === "1";
+
+  return { page, pageSize, missingEmail };
 }
 
 export function buildAdminReviewRequestsHref(params: AdminReviewRequestsUrlParams): string {
   const sp = new URLSearchParams();
   sp.set("page", String(params.page));
   sp.set("page_size", String(params.pageSize));
+  if (params.missingEmail) {
+    sp.set("missing_email", "1");
+  }
   return `/admin/review-requests?${sp.toString()}`;
 }
 
@@ -57,8 +65,16 @@ export function adminReviewRequestsUrlNeedsCoercion(
 ): boolean {
   const pageRaw = sp.get("page");
   const pageSizeRaw = sp.get("page_size");
-  if (pageRaw === null && pageSizeRaw === null) {
+  const missingRaw = sp.get("missing_email");
+  if (pageRaw === null && pageSizeRaw === null && missingRaw === null) {
     return false;
+  }
+
+  if (missingRaw !== null && missingRaw !== "1") {
+    return true;
+  }
+  if ((missingRaw === "1") !== urlParams.missingEmail) {
+    return true;
   }
 
   if (pageRaw !== null && pageRaw !== "") {
