@@ -30,6 +30,7 @@ type AdminReviewRequestsTableProps = {
   rows: AdminReviewRequestRow[];
   pagination: OffsetPagination;
   urlParams: AdminReviewRequestsUrlParams;
+  allCount: number;
   missingEmailIssueCount: number;
 };
 
@@ -37,6 +38,7 @@ export function AdminReviewRequestsTable({
   rows,
   pagination,
   urlParams,
+  allCount,
   missingEmailIssueCount,
 }: Readonly<AdminReviewRequestsTableProps>) {
   const router = useRouter();
@@ -66,8 +68,7 @@ export function AdminReviewRequestsTable({
   };
 
   const showPager = pagination.totalPages > 1 || pagination.hasNext || pagination.hasPrev;
-  const allCount = pagination.totalItems;
-  const filteredEmpty = urlParams.missingEmail && rows.length === 0;
+  const filteredEmpty = urlParams.missingEmail && pagination.totalItems === 0;
 
   return (
     <div className="text-foreground max-w-7xl">
@@ -87,7 +88,7 @@ export function AdminReviewRequestsTable({
             <h1 className="text-2xl font-bold tracking-tight">Bewertungsanfragen</h1>
             <p className="text-muted-foreground mt-1 text-sm">
               {urlParams.missingEmail
-                ? `E-Mail fehlt · ${formatAnfragenCount(missingEmailIssueCount)}`
+                ? `E-Mail fehlt · ${formatAnfragenCount(pagination.totalItems)}`
                 : `Offene Anfragen · Seite ${pagination.page} von ${Math.max(pagination.totalPages, 1)}`}
             </p>
           </div>

@@ -70,6 +70,18 @@ function issueRecord(id, reviewRequestId, resolvedAt, resolvedBy) {
   };
 }
 
+function addReview(id, hospital, issueId) {
+  reviews.set(id, {
+    id,
+    createdAt: "2026-12-01T10:00:00.000Z",
+    updatedAt: "2026-12-01T10:00:00.000Z",
+    requestStatus: "SUBMITTED",
+    ...SUBMIT_FIELDS,
+    hospital,
+    verificationEmailIssue: issueId ? issues.get(issueId) : null,
+  });
+}
+
 function seed() {
   issues.set(
     ID.openIssue,
@@ -80,21 +92,13 @@ function seed() {
     issueRecord(ID.doneIssue, ID.doneReview, "2026-12-13T12:00:00.000Z", "verify-admin"),
   );
 
-  for (const [id, hospital, issueId] of [
-    [ID.openReview, "Klinikum Innenstadt", ID.openIssue],
-    [ID.doneReview, "Klinikum Schwabing", ID.doneIssue],
-    [ID.plainReview, "Uniklinik Augsburg", null],
-  ]) {
-    reviews.set(id, {
-      id,
-      createdAt: "2026-12-01T10:00:00.000Z",
-      updatedAt: "2026-12-01T10:00:00.000Z",
-      requestStatus: "SUBMITTED",
-      ...SUBMIT_FIELDS,
-      hospital,
-      verificationEmailIssue: issueId ? issues.get(issueId) : null,
-    });
+  for (let i = 1; i <= 18; i += 1) {
+    const n = String(i).padStart(2, "0");
+    addReview(`550e8400-e29b-41d4-a716-4466554403${n}`, `Füllklinik ${n}`, null);
   }
+  addReview(ID.doneReview, "Klinikum Schwabing", ID.doneIssue);
+  addReview(ID.plainReview, "Uniklinik Augsburg", null);
+  addReview(ID.openReview, "Klinikum Innenstadt", ID.openIssue);
 }
 
 seed();
@@ -209,7 +213,10 @@ async function handle(req, res) {
   }
 
   if (method === "GET" && pathname === "/admin/review-requests") {
-    const data = [...reviews.values()].map((review) => ({
+    const page = Math.max(1, Number.parseInt(url.searchParams.get("page") || "1", 10) || 1);
+    const requestedSize = Number.parseInt(url.searchParams.get("page_size") || "20", 10);
+    const pageSize = Math.min(100, Math.max(1, Number.isFinite(requestedSize) ? requestedSize : 20));
+    const all = [...reviews.values()].map((review) => ({
       id: review.id,
       requestStatus: review.requestStatus,
       dateTime: review.createdAt,
@@ -219,15 +226,18 @@ async function handle(req, res) {
       specialty: review.specialty,
       totalGrade: review.totalGrade,
     }));
+    const totalItems = all.length;
+    const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+    const start = (page - 1) * pageSize;
     json(res, 200, {
-      data,
+      data: all.slice(start, start + pageSize),
       pagination: {
-        page: 1,
-        pageSize: 20,
-        totalItems: data.length,
-        totalPages: 1,
-        hasNext: false,
-        hasPrev: false,
+        page,
+        pageSize,
+        totalItems,
+        totalPages,
+        hasNext: page < totalPages,
+        hasPrev: page > 1,
       },
     });
     return;

@@ -5,19 +5,25 @@ import { CenteredSpinner } from "@/components/ui/spinner";
 import {
   reviewRequestsResponseSchema,
   verificationEmailIssueListResponseSchema,
-  type ReviewRequestsResponse,
-  type VerificationEmailIssueListResponse,
 } from "@/lib/contracts/admin.schema";
 import { serverGet } from "@/lib/api/server";
-import {
-  joinMissingEmailIssues,
-  openIssueIdsByReviewRequest,
-} from "@/lib/domains/admin/review-requests/join-missing-email-issues";
+import { loadAdminReviewRequestList } from "@/lib/domains/admin/review-requests/load-admin-review-requests";
 import { parseAdminReviewRequestsSearchParams } from "@/lib/domains/admin/review-requests/review-requests-url";
 
 type AdminReviewRequestsPageProps = {
   searchParams?: Promise<Record<string, string | string[] | undefined>>;
 };
+
+async function fetchOpenReviewRequestsPage(page: number, pageSize: number) {
+  const query = new URLSearchParams({
+    status: "open",
+    page: String(page),
+    page_size: String(pageSize),
+  });
+  return serverGet(`/admin/review-requests?${query.toString()}`, {
+    responseSchema: reviewRequestsResponseSchema,
+  });
+}
 
 async function AdminReviewRequestsContent({
   searchParams,
@@ -25,34 +31,24 @@ async function AdminReviewRequestsContent({
   searchParams: Record<string, string | string[] | undefined>;
 }) {
   const urlParams = parseAdminReviewRequestsSearchParams(searchParams);
-  const query = new URLSearchParams({
-    status: "open",
-    page: String(urlParams.page),
-    page_size: String(urlParams.pageSize),
-  });
-
-  const [data, issues]: [ReviewRequestsResponse, VerificationEmailIssueListResponse] =
-    await Promise.all([
-      serverGet(`/admin/review-requests?${query.toString()}`, {
-        responseSchema: reviewRequestsResponseSchema,
-      }),
-      serverGet("/admin/verification-email-issues", {
+  const view = await loadAdminReviewRequestList({
+    urlParams,
+    fetchPage: fetchOpenReviewRequestsPage,
+    fetchIssues: async () => {
+      const issues = await serverGet("/admin/verification-email-issues", {
         responseSchema: verificationEmailIssueListResponseSchema,
-      }),
-    ]);
-
-  const openIssueReviewIds = openIssueIdsByReviewRequest(issues.data);
-  const joined = joinMissingEmailIssues(data.data, openIssueReviewIds);
-  const rows = urlParams.missingEmail
-    ? joined.filter((row) => row.hasOpenMissingEmailIssue)
-    : joined;
+      });
+      return issues.data;
+    },
+  });
 
   return (
     <AdminReviewRequestsTable
-      rows={rows}
-      pagination={data.pagination}
+      rows={view.rows}
+      pagination={view.pagination}
       urlParams={urlParams}
-      missingEmailIssueCount={openIssueReviewIds.size}
+      allCount={view.allCount}
+      missingEmailIssueCount={view.missingEmailIssueCount}
     />
   );
 }

@@ -22,14 +22,15 @@ Preconditions:
 - Launch with `BACKEND_URL` pointing at `scripts/mock-mail-backend.mjs` (default `:18080`).
 - Sign in as any username/password. The mock sets `admin_auth_token`.
 
-- **List.** Heading `Bewertungsanfragen`. Chips `Alle 3` and `E-Mail fehlt 1`. Warning about `Link kopieren` replacing the emailed link. Row Klinikum Innenstadt has badge `E-Mail fehlt`.
-- **Filtered list.** Choose `E-Mail fehlt`. URL has `missing_email=1`. Subtitle `E-Mail fehlt · 1 Anfrage`. Only the badged row remains.
+- **List.** Heading `Bewertungsanfragen`. Chips `Alle 21` and `E-Mail fehlt 1`. Warning about `Link kopieren` replacing the emailed link. Page 1 has no `E-Mail fehlt` badge (fillers plus Schwabing and Augsburg). Pager shows `1 / 2`.
+- **List page 2.** Choose `Nächste Seite`. Klinikum Innenstadt has badge `E-Mail fehlt`.
+- **Filtered list.** Choose `E-Mail fehlt`. URL has `missing_email=1`. Subtitle `E-Mail fehlt · 1 Anfrage`. Only Klinikum Innenstadt remains, even though it lived on unfiltered page 2.
 - **Open detail.** Klinikum Innenstadt. Note `E-Mail fehlt:` and button `Als erledigt markieren`. Under `Link erzeugen und kopieren`: `Achtung: Ein neuer Link ersetzt den Link, den wir per E-Mail geschickt haben.`
 - **Done detail.** Klinikum Schwabing. Note `Erledigt · von verify-admin`. Text control `Rückgängig machen`.
 - **Proof.** Screenshot unfiltered list, filtered list, open detail, and done detail.
 
 ## Gotchas
 
-- List join is on this page of open review requests. The chip count is the number of open issues from `GET /admin/verification-email-issues`.
+- `?missing_email=1` loads every page of open review requests and paginates the joined set. Unfiltered list still uses one backend page. The `E-Mail fehlt` chip on the unfiltered view is the open-issue count; on the filtered view it is the joined-set count.
 - Undo is hidden once the review leaves `SUBMITTED`.
 - Do not treat a green check on the done note as a status change. The review stays `SUBMITTED` until a verify or moderation action.
