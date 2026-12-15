@@ -1,7 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
 import { Check, Info, Mail } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -71,9 +77,15 @@ export function SubmitSuccessView() {
 
         <div className="border-border bg-cream-surface rounded-xl border p-6 md:p-8">
           <p className="text-foreground mb-4 leading-relaxed">
-            Wenn du Feedback zum Bewertungsprozess hast, lass es uns gerne wissen :)
+            Wenn du Feedback zum Bewertungsprozess hast, lass es uns gerne
+            wissen :)
           </p>
-          <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
+          <Button
+            asChild
+            variant="outline"
+            size="lg"
+            className="w-full sm:w-auto"
+          >
             <Link href={FEEDBACK_HREF}>Feedback geben!</Link>
           </Button>
         </div>
@@ -156,7 +168,9 @@ function Title({ children }: { children: ReactNode }) {
 }
 
 function Lead({ children }: { children: ReactNode }) {
-  return <p className="text-muted-foreground text-lg leading-relaxed">{children}</p>;
+  return (
+    <p className="text-muted-foreground text-lg leading-relaxed">{children}</p>
+  );
 }
 
 function AnonymousState() {
@@ -165,8 +179,8 @@ function AnonymousState() {
       <MintCheckIcon />
       <Title>Danke für deine Bewertung! ❤️</Title>
       <Lead>
-        Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die wir dir geschickt
-        haben. Schau auch im Spam-Ordner nach.
+        Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail, die
+        wir dir geschickt haben. Schau auch im Spam-Ordner nach.
       </Lead>
       <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
         Ist keine E-Mail angekommen, schreib uns bitte an{" "}
@@ -197,28 +211,26 @@ function SentState({
       <MintCheckIcon />
       <Title>Danke für deine Bewertung! ❤️</Title>
       <Lead>
-        Wir haben dir eine E-Mail mit einem Bestätigungslink geschickt. Bitte öffne den Link, um
-        deine E-Mail-Adresse zu bestätigen.
+        Wir haben dir eine E-Mail mit einem Bestätigungslink geschickt. Bitte
+        öffne den Link, um deine E-Mail-Adresse zu bestätigen.
       </Lead>
       <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
         Keine E-Mail da? Schau bitte auch im Spam-Ordner nach.
       </p>
       <div className="mt-6 flex flex-col items-center">
-        <button
+        <Button
           type="button"
+          className="h-11 w-full rounded-lg"
           disabled={!unlocked}
           aria-disabled={unlocked ? undefined : true}
           onClick={onMissingEmail}
-          className={
-            unlocked
-              ? "text-foreground/64 min-h-11 cursor-pointer underline underline-offset-4 hover:text-[#0a0a0a]"
-              : "min-h-11 cursor-not-allowed text-foreground/36 no-underline"
-          }
         >
           Ich habe keine E-Mail erhalten
-        </button>
+        </Button>
         {!unlocked ? (
-          <p className="text-foreground/64 mt-2 tabular-nums">{formatUnlockCountdown(remainingSec)}</p>
+          <p className="text-foreground/64 mt-2 tabular-nums">
+            {formatUnlockCountdown(remainingSec)}
+          </p>
         ) : null}
         <p className="sr-only" aria-live="polite">
           {announcement}
@@ -283,7 +295,9 @@ function CheckAddressState({
           className="border-border mt-6 flex items-start gap-3 rounded-xl border bg-foreground/[0.04] px-4 py-3 text-left text-sm leading-relaxed"
         >
           <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          <p>Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.</p>
+          <p>
+            Das hat leider nicht geklappt. Bitte versuch es gleich noch einmal.
+          </p>
         </div>
       ) : null}
 
@@ -333,24 +347,30 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
       <EnvelopeIcon />
       <Title>Kein Problem</Title>
       <Lead>
-        Über diesen Weg ändern wir nichts an deiner Bewertung. Du hast zwei Möglichkeiten:
+        Über diesen Weg ändern wir nichts an deiner Bewertung. Du hast zwei
+        Möglichkeiten:
       </Lead>
       <div className="mt-6 grid grid-cols-1 gap-4 text-left sm:grid-cols-2">
         <div className="border-border rounded-xl border p-5">
-          <h2 className="text-foreground mb-2 text-lg font-semibold">Schreib uns</h2>
+          <h2 className="text-foreground mb-2 text-lg font-semibold">
+            Schreib uns
+          </h2>
           <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-            Schick uns eine E-Mail an {SUPPORT_EMAIL} und nenne uns die richtige Adresse. Wir ändern
-            sie dann bei deiner Bewertung.
+            Schick uns eine E-Mail an {SUPPORT_EMAIL} und nenne uns die richtige
+            Adresse. Wir ändern sie dann bei deiner Bewertung.
           </p>
           <Button asChild className="h-11 w-full rounded-lg">
             <a href={SUPPORT_MAILTO}>E-Mail an Support</a>
           </Button>
         </div>
         <div className="border-border rounded-xl border p-5">
-          <h2 className="text-foreground mb-2 text-lg font-semibold">Neu einreichen</h2>
+          <h2 className="text-foreground mb-2 text-lg font-semibold">
+            Neu einreichen
+          </h2>
           <p className="text-muted-foreground mb-4 text-sm leading-relaxed">
-            Du kannst die Bewertung auch mit der richtigen Adresse neu einreichen. Dabei entsteht
-            eine neue Bewertung. Die bisherige bleibt eingereicht.
+            Du kannst die Bewertung auch mit der richtigen Adresse neu
+            einreichen. Dabei entsteht eine neue Bewertung. Die bisherige bleibt
+            eingereicht.
           </p>
           <Button asChild variant="outline" className="h-11 w-full rounded-lg">
             <Link href="/app/submit">Neu einreichen</Link>
