@@ -45,11 +45,19 @@ export function toReviewApiPayload(form: ReviewFormState): ReviewSubmit {
     rotations: form.rotations as ReviewSubmit["rotations"],
     // Clear free-text when the misc rotation is not selected
     otherRotations: form.rotations.includes("misc") ? form.otherRotations : "",
-    surgeryRoles: (surgerySelected ? form.surgery.surgeryRoles : []) as ReviewSubmit["surgeryRoles"],
-    surgeryComplexProcedures: surgerySelected ? form.surgery.surgeryComplexProcedures : false,
+    surgeryRoles: (surgerySelected
+      ? form.surgery.surgeryRoles
+      : []) as ReviewSubmit["surgeryRoles"],
+    surgeryComplexProcedures: surgerySelected
+      ? form.surgery.surgeryComplexProcedures
+      : false,
     // -1 ("unknown") when surgery wasn't selected, or selected but left blank
-    surgeryTimePercentage: surgerySelected ? (form.surgery.surgeryTimePercentage ?? -1) : -1,
-    ownDiagnosticsExecution: diagnosticsSelected ? form.diagnostics.ownExecution : false,
+    surgeryTimePercentage: surgerySelected
+      ? (form.surgery.surgeryTimePercentage ?? -1)
+      : -1,
+    ownDiagnosticsExecution: diagnosticsSelected
+      ? form.diagnostics.ownExecution
+      : false,
     diagnosticsTimePercentage: diagnosticsSelected
       ? (form.diagnostics.diagnosticsTimePercentage ?? -1)
       : -1,
@@ -64,7 +72,9 @@ export function toReviewApiPayload(form: ReviewFormState): ReviewSubmit {
     weeklyHours: form.weeklyHours ?? -1,
     contractualHours: form.contractualHours ?? -1,
     // empty string → null so Go *string omitempty works correctly
-    overtimeCompensationType: form.overtimeCompensationType || null,
+    // ReviewFormState stores a plain string; reviewSubmitSchema enforces the enum.
+    overtimeCompensationType: (form.overtimeCompensationType ||
+      null) as ReviewSubmit["overtimeCompensationType"],
     correctOvertimeLogging: form.correctOvertimeLogging,
     onCallShiftsPerMonth: form.onCallShiftsPerMonth ?? -1,
 
@@ -82,7 +92,9 @@ export function toReviewApiPayload(form: ReviewFormState): ReviewSubmit {
     textReviewTraining: form.textReviewTraining,
     textReviewApplication: form.textReviewApplication,
     // Single conversion point: "YYYY-MM-DD" → UTC midnight RFC-3339 timestamp
-    publishAtDate: form.publishAtDate ? new Date(form.publishAtDate).toISOString() : null,
+    publishAtDate: form.publishAtDate
+      ? new Date(form.publishAtDate).toISOString()
+      : null,
     email: form.email,
     // acceptedTerms intentionally omitted — UI-only consent field
   };

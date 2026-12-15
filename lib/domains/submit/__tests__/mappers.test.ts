@@ -131,7 +131,9 @@ describe("toReviewApiPayload — diagnostics section", () => {
   });
 
   it("renames ownExecution → ownDiagnosticsExecution", () => {
-    const payload = toReviewApiPayload(baseForm({ rotations: ["functionaldiagnostics"] }));
+    const payload = toReviewApiPayload(
+      baseForm({ rotations: ["functionaldiagnostics"] }),
+    );
     expect("ownDiagnosticsExecution" in payload).toBe(true);
     expect("ownExecution" in payload).toBe(false);
   });
@@ -139,11 +141,14 @@ describe("toReviewApiPayload — diagnostics section", () => {
 
 describe("toReviewApiPayload — publishAtDate", () => {
   it("converts YYYY-MM-DD to a full RFC-3339 timestamp with timezone", () => {
-    const payload = toReviewApiPayload(baseForm({ publishAtDate: "2024-12-25" }));
+    const payload = toReviewApiPayload(
+      baseForm({ publishAtDate: "2024-12-25" }),
+    );
     // Must not be a bare date string; must be a valid RFC-3339 datetime
     expect(payload.publishAtDate).not.toBe("2024-12-25");
     expect(
-      reviewSubmitSchema.shape.publishAtDate.safeParse(payload.publishAtDate).success,
+      reviewSubmitSchema.shape.publishAtDate.safeParse(payload.publishAtDate)
+        .success,
     ).toBe(true);
   });
 
@@ -155,15 +160,17 @@ describe("toReviewApiPayload — publishAtDate", () => {
 
 describe("toReviewApiPayload — overtimeCompensationType", () => {
   it("converts empty string to null (Go *string omitempty)", () => {
-    const payload = toReviewApiPayload(baseForm({ overtimeCompensationType: "" }));
+    const payload = toReviewApiPayload(
+      baseForm({ overtimeCompensationType: "" }),
+    );
     expect(payload.overtimeCompensationType).toBeNull();
   });
 
   it("passes a non-empty value through", () => {
     const payload = toReviewApiPayload(
-      baseForm({ overtimeCompensationType: "freeTimeCompensation" }),
+      baseForm({ overtimeCompensationType: "freizeitausgleich" }),
     );
-    expect(payload.overtimeCompensationType).toBe("freeTimeCompensation");
+    expect(payload.overtimeCompensationType).toBe("freizeitausgleich");
   });
 });
 
@@ -212,7 +219,8 @@ describe("toReviewApiPayload — null numeric defaults", () => {
 
   it("preserves a legitimate 0 (e.g. zero on-call shifts) instead of the -1 sentinel", () => {
     expect(
-      toReviewApiPayload(baseForm({ onCallShiftsPerMonth: 0 })).onCallShiftsPerMonth,
+      toReviewApiPayload(baseForm({ onCallShiftsPerMonth: 0 }))
+        .onCallShiftsPerMonth,
     ).toBe(0);
   });
 

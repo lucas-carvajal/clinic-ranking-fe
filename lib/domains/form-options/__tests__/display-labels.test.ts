@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 
+import { overtimeCompensationTypeSchema } from "@/lib/contracts/submit.schema";
 import {
+  OVERTIME_COMPENSATION_OPTIONS,
   ROTATION_OPTIONS,
   labelFor,
   labelsFor,
@@ -17,5 +19,13 @@ describe("display label helpers", () => {
       "Intensivstation",
       "OP",
     ]);
+  });
+});
+
+describe("OVERTIME_COMPENSATION_OPTIONS", () => {
+  it("only offers values the backend accepts", () => {
+    expect(OVERTIME_COMPENSATION_OPTIONS.map((option) => option.value)).toEqual(
+      overtimeCompensationTypeSchema.options,
+    );
   });
 });

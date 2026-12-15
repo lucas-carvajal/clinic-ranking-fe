@@ -47,7 +47,9 @@ const validSubmit = {
 
 describe("submit contracts", () => {
   it("parses valid review submit payload", () => {
-    expect(reviewSubmitSchema.parse(validSubmit).email).toBe("user@example.com");
+    expect(reviewSubmitSchema.parse(validSubmit).email).toBe(
+      "user@example.com",
+    );
   });
 
   it("fails when required fields are missing", () => {
@@ -62,6 +64,27 @@ describe("submit contracts", () => {
       reviewSubmitSchema.parse({
         ...validSubmit,
         gradeFacilities: 8,
+      }),
+    ).toThrow();
+  });
+
+  it.each(["freizeitausgleich", "auszahlung", "flexibel", "keine"])(
+    "accepts overtimeCompensationType %s",
+    (value) => {
+      expect(
+        reviewSubmitSchema.parse({
+          ...validSubmit,
+          overtimeCompensationType: value,
+        }).overtimeCompensationType,
+      ).toBe(value);
+    },
+  );
+
+  it("rejects an unknown overtimeCompensationType", () => {
+    expect(() =>
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        overtimeCompensationType: "freeTimeCompensation",
       }),
     ).toThrow();
   });
