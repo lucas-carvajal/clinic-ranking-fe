@@ -106,11 +106,11 @@ describe("admin contracts", () => {
       wouldRecommendHospital: true,
       textReviewTraining: "Gut",
       textReviewApplication: "Schnell",
-      email: "doctor@example.com",
+      email: "user@example.com",
       extra: "ignored",
     });
 
-    expect(parsed.email).toBe("doctor@example.com");
+    expect(parsed.email).toBe("user@example.com");
   });
 
   it("parses an open missing-email issue list", () => {
@@ -172,7 +172,7 @@ describe("admin contracts", () => {
       wouldRecommendHospital: true,
       textReviewTraining: "Gut",
       textReviewApplication: "Schnell",
-      email: "doctor@example.com",
+      email: "user@example.com",
       verificationEmailIssue: {
         id: "550e8400-e29b-41d4-a716-446655440020",
         reviewRequestId: "550e8400-e29b-41d4-a716-446655440011",

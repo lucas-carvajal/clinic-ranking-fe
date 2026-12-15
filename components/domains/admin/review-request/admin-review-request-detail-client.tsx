@@ -201,7 +201,6 @@ export function AdminReviewRequestDetailClient({
         {request.verificationEmailIssue ? (
           <VerificationEmailIssueNote
             reviewRequestId={request.id}
-            requestStatus={request.requestStatus}
             issue={request.verificationEmailIssue}
           />
         ) : null}

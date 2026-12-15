@@ -42,12 +42,12 @@ const validSubmit = {
   textReviewTraining: "Gut",
   textReviewApplication: "Schnell",
   publishAtDate: null,
-  email: "doctor@example.com",
+  email: "user@example.com",
 };
 
 describe("submit contracts", () => {
   it("parses valid review submit payload", () => {
-    expect(reviewSubmitSchema.parse(validSubmit).email).toBe("doctor@example.com");
+    expect(reviewSubmitSchema.parse(validSubmit).email).toBe("user@example.com");
   });
 
   it("fails when required fields are missing", () => {

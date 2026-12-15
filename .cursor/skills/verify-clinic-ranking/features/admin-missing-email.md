@@ -7,7 +7,7 @@ Admins see open “E-Mail fehlt” reports on the review-request list and mark t
 - `admin-missing-email-filter` chips `Alle` and `E-Mail fehlt` sync with `?missing_email=1`.
 - `admin-missing-email-badge` is a neutral outline pill under the E-Mail column for rows with an open report.
 - `admin-copy-link-warning` is one warning above the table, not per row.
-- `admin-missing-email-detail` shows the open note plus `Als erledigt markieren`, or the quiet done note plus `Rückgängig machen` while the review is `SUBMITTED`.
+- `admin-missing-email-detail` shows the open note plus `Als erledigt markieren`, or the quiet done note with no undo control.
 - `admin-copy-link-detail-warning` sits under `Link erzeugen und kopieren`.
 
 ## How to get to it (user POV)
@@ -26,11 +26,11 @@ Preconditions:
 - **List page 2.** Choose `Nächste Seite`. Klinikum Innenstadt has badge `E-Mail fehlt`.
 - **Filtered list.** Choose `E-Mail fehlt`. URL has `missing_email=1`. Subtitle `E-Mail fehlt · 1 Anfrage`. Only Klinikum Innenstadt remains, even though it lived on unfiltered page 2.
 - **Open detail.** Klinikum Innenstadt. Note `E-Mail fehlt:` and button `Als erledigt markieren`. Under `Link erzeugen und kopieren`: `Achtung: Ein neuer Link ersetzt den Link, den wir per E-Mail geschickt haben.`
-- **Done detail.** Klinikum Schwabing. Note `Erledigt · von verify-admin`. Text control `Rückgängig machen`.
+- **Done detail.** After `Als erledigt markieren`, the note is `Erledigt · von verify-admin`. There is no `Rückgängig machen` control.
 - **Proof.** Screenshot unfiltered list, filtered list, open detail, and done detail.
 
 ## Gotchas
 
 - `?missing_email=1` loads every page of open review requests and paginates the joined set. Unfiltered list still uses one backend page. The `E-Mail fehlt` chip on the unfiltered view is the open-issue count; on the filtered view it is the joined-set count.
-- Undo is hidden once the review leaves `SUBMITTED`.
+- Marking done is final. There is no undo control. The old unresolve route is not called.
 - Do not treat a green check on the done note as a status change. The review stays `SUBMITTED` until a verify or moderation action.

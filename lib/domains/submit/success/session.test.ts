@@ -5,7 +5,7 @@ import { loadSuccessSession, patchSuccessSession, saveSuccessSession } from "./s
 
 const valid = {
   id: "550e8400-e29b-41d4-a716-446655440099",
-  email: "doctor@example.com",
+  email: "user@example.com",
   verificationEmail: "sent" as const,
   submittedAt: "2026-12-13T11:00:00.000Z",
   step: "sent" as const,

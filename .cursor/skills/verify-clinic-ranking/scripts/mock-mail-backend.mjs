@@ -262,29 +262,15 @@ async function handle(req, res) {
     return;
   }
 
-  const resolveMatch = /^\/admin\/verification-email-issues\/([^/]+)\/(resolve|unresolve)$/.exec(
-    pathname,
-  );
+  const resolveMatch = /^\/admin\/verification-email-issues\/([^/]+)\/resolve$/.exec(pathname);
   if (method === "POST" && resolveMatch) {
     const issue = issues.get(resolveMatch[1]);
     if (!issue) {
       apiError(res, 404, "not_found", "not found");
       return;
     }
-    if (resolveMatch[2] === "resolve") {
-      issue.resolvedAt = new Date().toISOString();
-      issue.resolvedBy = "verify-admin";
-    } else {
-      const openForReview = openIssues().find(
-        (row) => row.reviewRequestId === issue.reviewRequestId && row.id !== issue.id,
-      );
-      if (openForReview) {
-        apiError(res, 409, "open_issue_exists", "open_issue_exists");
-        return;
-      }
-      issue.resolvedAt = null;
-      issue.resolvedBy = null;
-    }
+    issue.resolvedAt = new Date().toISOString();
+    issue.resolvedBy = "verify-admin";
     const review = reviews.get(issue.reviewRequestId);
     if (review) review.verificationEmailIssue = issue;
     json(res, 200, issue);

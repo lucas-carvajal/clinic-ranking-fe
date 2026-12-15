@@ -46,7 +46,7 @@ function validFormState(): ReviewFormState {
     gradeWorkingConditions: 3,
     gradeFamilyFriendliness: 5,
     totalGrade: 3,
-    email: "doctor@example.com",
+    email: "user@example.com",
     acceptedTerms: true,
   };
 }
@@ -72,7 +72,7 @@ describe("useSubmitReview", () => {
   it("posts to /reviews, stores the created review, then navigates", async () => {
     vi.mocked(post).mockResolvedValue({
       id: CREATED_ID,
-      email: "doctor@example.com",
+      email: "user@example.com",
       verificationEmail: "skipped",
       submittedAt: "2026-12-13T11:00:00.000Z",
     });
@@ -90,7 +90,7 @@ describe("useSubmitReview", () => {
 
     expect(post).toHaveBeenCalledWith(
       "/reviews",
-      expect.objectContaining({ email: "doctor@example.com" }),
+      expect.objectContaining({ email: "user@example.com" }),
       expect.objectContaining({
         requestSchema: expect.anything(),
         responseSchema: expect.anything(),
@@ -103,7 +103,7 @@ describe("useSubmitReview", () => {
     const stored = loadSuccessSession();
     expect(stored).toMatchObject({
       id: CREATED_ID,
-      email: "doctor@example.com",
+      email: "user@example.com",
       verificationEmail: "skipped",
       step: "sent",
     });

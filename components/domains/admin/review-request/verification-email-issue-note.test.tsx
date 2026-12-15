@@ -10,7 +10,6 @@ vi.mock(
   "@/app/(admin)/admin/(protected)/review-request/[id]/verification-email-issue-actions",
   () => ({
     resolveVerificationEmailIssue: vi.fn(),
-    unresolveVerificationEmailIssue: vi.fn(),
   }),
 );
 
@@ -40,41 +39,18 @@ describe("VerificationEmailIssueNote", () => {
     const user = userEvent.setup();
     vi.mocked(resolveVerificationEmailIssue).mockResolvedValue({ kind: "ok" });
 
-    render(
-      <VerificationEmailIssueNote
-        reviewRequestId={REQUEST_ID}
-        requestStatus="SUBMITTED"
-        issue={openIssue}
-      />,
-    );
+    render(<VerificationEmailIssueNote reviewRequestId={REQUEST_ID} issue={openIssue} />);
 
     expect(screen.getByText(/E-Mail fehlt/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /Als erledigt markieren/ }));
     expect(resolveVerificationEmailIssue).toHaveBeenCalledWith(REQUEST_ID, openIssue.id);
   });
 
-  it("shows undo on a resolved report while the review is still submitted", () => {
-    render(
-      <VerificationEmailIssueNote
-        reviewRequestId={REQUEST_ID}
-        requestStatus="SUBMITTED"
-        issue={doneIssue}
-      />,
-    );
+  it("shows a resolved report with no undo control", () => {
+    render(<VerificationEmailIssueNote reviewRequestId={REQUEST_ID} issue={doneIssue} />);
 
     expect(screen.getByText(/Erledigt/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Rückgängig machen" })).toBeInTheDocument();
-  });
-
-  it("hides undo after the review leaves SUBMITTED", () => {
-    render(
-      <VerificationEmailIssueNote
-        reviewRequestId={REQUEST_ID}
-        requestStatus="EMAIL_VERIFIED"
-        issue={doneIssue}
-      />,
-    );
-
     expect(screen.queryByRole("button", { name: "Rückgängig machen" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Als erledigt markieren/ })).toBeNull();
   });
 });

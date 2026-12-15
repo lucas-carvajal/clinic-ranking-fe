@@ -18,7 +18,7 @@ function baseForm(overrides: Partial<ReviewFormState> = {}): ReviewFormState {
     gradeWorkingConditions: 3,
     gradeFamilyFriendliness: 5,
     totalGrade: 3,
-    email: "doctor@example.com",
+    email: "user@example.com",
     acceptedTerms: true,
     ...overrides,
   };

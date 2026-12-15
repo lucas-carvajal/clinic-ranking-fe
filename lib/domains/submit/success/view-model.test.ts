@@ -6,7 +6,7 @@ import { deriveSuccessView, formatUnlockCountdown, remainingUnlockSeconds } from
 
 const session: SuccessSession = {
   id: "550e8400-e29b-41d4-a716-446655440099",
-  email: "doctor@example.com",
+  email: "user@example.com",
   verificationEmail: "failed",
   step: "sent",
   timerStartedAt: 1_000,
@@ -33,11 +33,11 @@ describe("deriveSuccessView", () => {
   it("returns later steps from the stored step", () => {
     expect(deriveSuccessView({ ...session, step: "check-address" }, 0)).toEqual({
       kind: "check-address",
-      email: "doctor@example.com",
+      email: "user@example.com",
     });
     expect(deriveSuccessView({ ...session, step: "wrong-address" }, 0)).toEqual({
       kind: "wrong-address",
-      email: "doctor@example.com",
+      email: "user@example.com",
     });
     expect(deriveSuccessView({ ...session, step: "support-notified" }, 0)).toEqual({
       kind: "support-notified",
