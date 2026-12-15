@@ -17,13 +17,16 @@ type ProxyHandler = (request: NextRequest, context: RouteContext) => Promise<Res
  * surface — it forwards cookies, so an open proxy would also relay admin sessions.
  * Add new entries here when a client-side feature starts calling a new backend route.
  */
-const ALLOWED_EXACT_PATHS = new Set(["/auth/login", "/reviews", "/review"]);
+const ALLOWED_EXACT_PATHS = new Set(["/auth/login", "/reviews"]);
 const ALLOWED_PATH_PREFIXES = ["/admin/", "/types/"];
+const VERIFICATION_EMAIL_ISSUE_PATH =
+  /^\/review-requests\/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\/verification-email-issues$/;
 
 export function isAllowedProxyPath(path: string): boolean {
   return (
     ALLOWED_EXACT_PATHS.has(path) ||
-    ALLOWED_PATH_PREFIXES.some((prefix) => path.startsWith(prefix))
+    ALLOWED_PATH_PREFIXES.some((prefix) => path.startsWith(prefix)) ||
+    VERIFICATION_EMAIL_ISSUE_PATH.test(path)
   );
 }
 

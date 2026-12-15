@@ -16,12 +16,9 @@ function parsePositiveInt(raw: string | undefined, fallback: number): number {
 export type AdminReviewRequestsUrlParams = {
   page: number;
   pageSize: number;
+  missingEmail: boolean;
 };
 
-/**
- * Parses `page` and `page_size` from the URL. Non-numeric values fall back to defaults
- * (parity with the Go backend list handler).
- */
 export function parseAdminReviewRequestsSearchParams(
   searchParams: Record<string, string | string[] | undefined>,
 ): AdminReviewRequestsUrlParams {
@@ -37,28 +34,39 @@ export function parseAdminReviewRequestsSearchParams(
     pageSize = MAX_PAGE_SIZE;
   }
 
-  return { page, pageSize };
+  const missingRaw = searchParams.missing_email;
+  const missingStr = Array.isArray(missingRaw) ? missingRaw[0] : missingRaw;
+  const missingEmail = missingStr === "1";
+
+  return { page, pageSize, missingEmail };
 }
 
 export function buildAdminReviewRequestsHref(params: AdminReviewRequestsUrlParams): string {
   const sp = new URLSearchParams();
   sp.set("page", String(params.page));
   sp.set("page_size", String(params.pageSize));
+  if (params.missingEmail) {
+    sp.set("missing_email", "1");
+  }
   return `/admin/review-requests?${sp.toString()}`;
 }
 
-/**
- * Returns true when the URL should be normalized (invalid numbers, out-of-range page_size
- * before clamping, or page/page_size disagreeing with the parsed params used for the fetch).
- */
 export function adminReviewRequestsUrlNeedsCoercion(
   sp: URLSearchParams,
   urlParams: AdminReviewRequestsUrlParams,
 ): boolean {
   const pageRaw = sp.get("page");
   const pageSizeRaw = sp.get("page_size");
-  if (pageRaw === null && pageSizeRaw === null) {
+  const missingRaw = sp.get("missing_email");
+  if (pageRaw === null && pageSizeRaw === null && missingRaw === null) {
     return false;
+  }
+
+  if (missingRaw !== null && missingRaw !== "1") {
+    return true;
+  }
+  if ((missingRaw === "1") !== urlParams.missingEmail) {
+    return true;
   }
 
   if (pageRaw !== null && pageRaw !== "") {

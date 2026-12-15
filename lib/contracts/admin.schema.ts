@@ -20,12 +20,25 @@ export const reviewRequestSummarySchema = z.object({
   totalGrade: z.number(),
 });
 
+export const verificationEmailIssueSchema = z.object({
+  id: z.string().uuid(),
+  reviewRequestId: z.string().uuid().optional(),
+  reportedAt: adminApiDateTimeSchema,
+  resolvedAt: adminApiDateTimeSchema.nullable(),
+  resolvedBy: z.string().nullable(),
+});
+
+export const verificationEmailIssueListResponseSchema = z.object({
+  data: z.array(verificationEmailIssueSchema),
+});
+
 export const reviewRequestSchema = z.object({
   id: z.string().uuid(),
   createdAt: adminApiDateTimeSchema,
   updatedAt: adminApiDateTimeSchema,
   requestStatus: reviewRequestStatusSchema,
   ...reviewSubmitSchema.shape,
+  verificationEmailIssue: verificationEmailIssueSchema.nullable().optional(),
 });
 
 export const reviewRequestsResponseSchema = z.object({
@@ -36,6 +49,10 @@ export const reviewRequestsResponseSchema = z.object({
 export type ReviewRequestSummary = z.infer<typeof reviewRequestSummarySchema>;
 export type ReviewRequest = z.infer<typeof reviewRequestSchema>;
 export type ReviewRequestsResponse = z.infer<typeof reviewRequestsResponseSchema>;
+export type VerificationEmailIssue = z.infer<typeof verificationEmailIssueSchema>;
+export type VerificationEmailIssueListResponse = z.infer<
+  typeof verificationEmailIssueListResponseSchema
+>;
 
 // FEEDBACK
 export const adminFeedbackSchema = z.object({

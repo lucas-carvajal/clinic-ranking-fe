@@ -11,6 +11,8 @@ import {
   saveDraft,
 } from "../persistence";
 import { defaultFormState, type ReviewFormState } from "../schema";
+import { SUCCESS_SESSION_KEY } from "../success/constants";
+import { loadSuccessSession } from "../success/session";
 
 const { push } = vi.hoisted(() => ({
   push: vi.fn(),
@@ -21,10 +23,14 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/lib/api/client", () => ({
-  post: vi.fn().mockResolvedValue({ id: "review-1" }),
+  post: vi.fn(),
 }));
 
+import { post } from "@/lib/api/client";
+
 import { useSubmitReview } from "../use-submit-review";
+
+const CREATED_ID = "550e8400-e29b-41d4-a716-446655440099";
 
 function validFormState(): ReviewFormState {
   return {
@@ -40,7 +46,7 @@ function validFormState(): ReviewFormState {
     gradeWorkingConditions: 3,
     gradeFamilyFriendliness: 5,
     totalGrade: 3,
-    email: "doctor@example.com",
+    email: "user@example.com",
     acceptedTerms: true,
   };
 }
@@ -57,20 +63,22 @@ function createWrapper() {
 
 afterEach(() => {
   localStorage.clear();
+  sessionStorage.clear();
   push.mockReset();
+  vi.mocked(post).mockReset();
 });
 
 describe("useSubmitReview", () => {
-  it("clears submit draft keys before navigating to success", async () => {
-    push.mockImplementation(() => {
-      expect(localStorage.getItem(STORAGE_KEYS.draft)).toBeNull();
-      expect(localStorage.getItem(STORAGE_KEYS.step)).toBeNull();
+  it("posts to /reviews, stores the created review, then navigates", async () => {
+    vi.mocked(post).mockResolvedValue({
+      id: CREATED_ID,
+      email: "user@example.com",
+      verificationEmail: "skipped",
+      submittedAt: "2026-12-13T11:00:00.000Z",
     });
 
     saveDraft(validFormState());
     saveCurrentStep(4);
-    expect(loadDraft()).not.toBeNull();
-    expect(loadCurrentStep()).toBe(4);
 
     const { result } = renderHook(() => useSubmitReview(), {
       wrapper: createWrapper(),
@@ -80,9 +88,27 @@ describe("useSubmitReview", () => {
 
     await waitFor(() => expect(result.current.isSuccess).toBe(true));
 
-    expect(push).toHaveBeenCalledOnce();
+    expect(post).toHaveBeenCalledWith(
+      "/reviews",
+      expect.objectContaining({ email: "user@example.com" }),
+      expect.objectContaining({
+        requestSchema: expect.anything(),
+        responseSchema: expect.anything(),
+      }),
+    );
     expect(push).toHaveBeenCalledWith("/app/submit/success");
     expect(loadDraft()).toBeNull();
     expect(loadCurrentStep()).toBeNull();
+
+    const stored = loadSuccessSession();
+    expect(stored).toMatchObject({
+      id: CREATED_ID,
+      email: "user@example.com",
+      verificationEmail: "skipped",
+      step: "sent",
+    });
+    expect(sessionStorage.getItem(SUCCESS_SESSION_KEY)).not.toBeNull();
+    expect(loadDraft()).toBeNull();
+    expect(localStorage.getItem(STORAGE_KEYS.draft)).toBeNull();
   });
 });

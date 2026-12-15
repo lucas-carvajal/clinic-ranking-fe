@@ -27,12 +27,18 @@ export const TRAINING_QUALITY_OPTIONS: readonly LabeledValue[] = [
   { label: "Persönlicher Mentor", value: "mentor" },
   { label: "Gute Oberarztbetreuung", value: "seniorDoctorTeaching" },
   { label: "Regelmäßige interne Fortbildungen", value: "internalTraining" },
-  { label: "Teilnahme an externen Fortbildungen", value: "externalTrainingSupported" },
+  {
+    label: "Teilnahme an externen Fortbildungen",
+    value: "externalTrainingSupported",
+  },
   { label: "Skills Labs", value: "skillsLabs" },
 ];
 
 export const WORK_STRUCTURE_OPTIONS: readonly LabeledValue[] = [
-  { label: "Strukturiertes Weiterbildungsprogramm", value: "structuredTrainingProgram" },
+  {
+    label: "Strukturiertes Weiterbildungsprogramm",
+    value: "structuredTrainingProgram",
+  },
   { label: "Facharzt in Regelzeit möglich", value: "specialistInRegularTime" },
   { label: "Auslandsrotation möglich", value: "internationalRotation" },
   { label: "Forschung erwartet", value: "researchExpected" },
@@ -49,8 +55,8 @@ export const WORK_ATMOSPHERE_OPTIONS: readonly LabeledValue[] = [
 ];
 
 export const OVERTIME_COMPENSATION_OPTIONS: readonly LabeledValue[] = [
-  { value: "freeTimeCompensation", label: "Freizeitausgleich" },
-  { value: "monetaryCompensation", label: "Bezahlung" },
-  { value: "flexibleCompensation", label: "Flexibel" },
-  { value: "noCompensation", label: "Gar nicht" },
+  { value: "freizeitausgleich", label: "Freizeitausgleich" },
+  { value: "auszahlung", label: "Bezahlung" },
+  { value: "flexibel", label: "Flexibel" },
+  { value: "keine", label: "Gar nicht" },
 ];

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import { TriangleAlert } from "lucide-react";
 import { useLayoutEffect, useMemo } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,25 +15,31 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { OffsetPagination } from "@/lib/contracts/pagination.schema";
-import type { ReviewRequestSummary } from "@/lib/contracts/admin.schema";
 import {
   adminReviewRequestsUrlNeedsCoercion,
   buildAdminReviewRequestsHref,
   type AdminReviewRequestsUrlParams,
 } from "@/lib/domains/admin/review-requests/review-requests-url";
+import type { AdminReviewRequestRow } from "@/lib/domains/admin/review-requests/table/row";
 import { useAdminReviewRequestsTable } from "@/lib/domains/admin/review-requests/table/use-admin-review-requests-table";
+import { formatAnfragenCount } from "@/lib/domains/admin/verification-email-issues/format-issue-datetime";
 import { flexRender } from "@/lib/table/createTable";
+import { cn } from "@/lib/utils";
 
 type AdminReviewRequestsTableProps = {
-  rows: ReviewRequestSummary[];
+  rows: AdminReviewRequestRow[];
   pagination: OffsetPagination;
   urlParams: AdminReviewRequestsUrlParams;
+  allCount: number;
+  missingEmailIssueCount: number;
 };
 
 export function AdminReviewRequestsTable({
   rows,
   pagination,
   urlParams,
+  allCount,
+  missingEmailIssueCount,
 }: Readonly<AdminReviewRequestsTableProps>) {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -51,10 +58,17 @@ export function AdminReviewRequestsTable({
   }, [needsCoercion, router, urlParams]);
 
   const goToPage = (page: number) => {
-    router.push(buildAdminReviewRequestsHref({ page, pageSize: urlParams.pageSize }));
+    router.push(
+      buildAdminReviewRequestsHref({
+        page,
+        pageSize: urlParams.pageSize,
+        missingEmail: urlParams.missingEmail,
+      }),
+    );
   };
 
   const showPager = pagination.totalPages > 1 || pagination.hasNext || pagination.hasPrev;
+  const filteredEmpty = urlParams.missingEmail && pagination.totalItems === 0;
 
   return (
     <div className="text-foreground max-w-7xl">
@@ -69,13 +83,51 @@ export function AdminReviewRequestsTable({
       </nav>
 
       <header className="mb-6">
-        <h1 className="text-2xl font-bold tracking-tight">Bewertungsanfragen</h1>
-        <p className="text-muted-foreground mt-1 text-sm">
-          Offene Anfragen · Seite {pagination.page} von {Math.max(pagination.totalPages, 1)}
-        </p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight">Bewertungsanfragen</h1>
+            <p className="text-muted-foreground mt-1 text-sm">
+              {urlParams.missingEmail
+                ? `E-Mail fehlt · ${formatAnfragenCount(pagination.totalItems)}`
+                : `Offene Anfragen · Seite ${pagination.page} von ${Math.max(pagination.totalPages, 1)}`}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <FilterChip
+              href={buildAdminReviewRequestsHref({
+                page: 1,
+                pageSize: urlParams.pageSize,
+                missingEmail: false,
+              })}
+              active={!urlParams.missingEmail}
+              label={`Alle ${allCount}`}
+            />
+            <FilterChip
+              href={buildAdminReviewRequestsHref({
+                page: 1,
+                pageSize: urlParams.pageSize,
+                missingEmail: true,
+              })}
+              active={urlParams.missingEmail}
+              label={`E-Mail fehlt ${missingEmailIssueCount}`}
+            />
+          </div>
+        </div>
       </header>
 
-      {rows.length === 0 ? (
+      <div className="border-border mb-4 flex items-start gap-3 rounded-xl border bg-foreground/[0.04] px-4 py-3 text-sm leading-relaxed">
+        <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
+        <p>
+          <strong>Link kopieren</strong> erzeugt einen neuen Link. Der Link, den wir per E-Mail
+          geschickt haben, funktioniert danach nicht mehr.
+        </p>
+      </div>
+
+      {filteredEmpty ? (
+        <p className="text-muted-foreground py-8 text-center">
+          Niemand hat gemeldet, dass die E-Mail fehlt.
+        </p>
+      ) : rows.length === 0 ? (
         <p className="text-muted-foreground py-8 text-center">Keine offenen Anfragen.</p>
       ) : (
         <div className="border-border bg-surface-lifted overflow-hidden rounded-md border shadow-sm">
@@ -125,7 +177,7 @@ export function AdminReviewRequestsTable({
         </div>
       )}
 
-      {showPager ? (
+      {showPager && !filteredEmpty ? (
         <nav
           aria-label="Seitennavigation"
           className="mt-8 flex flex-wrap items-center justify-center gap-2"
@@ -156,5 +208,29 @@ export function AdminReviewRequestsTable({
         </nav>
       ) : null}
     </div>
+  );
+}
+
+function FilterChip({
+  href,
+  active,
+  label,
+}: {
+  href: string;
+  active: boolean;
+  label: string;
+}) {
+  return (
+    <Link
+      href={href}
+      className={cn(
+        "inline-flex h-9 items-center rounded-full border px-3 text-sm tabular-nums",
+        active
+          ? "bg-foreground text-background border-foreground"
+          : "border-border bg-transparent text-foreground",
+      )}
+    >
+      {label}
+    </Link>
   );
 }

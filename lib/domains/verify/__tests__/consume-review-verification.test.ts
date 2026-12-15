@@ -48,7 +48,7 @@ describe("consumeReviewVerification", () => {
     expect((init.headers as Headers).get("cookie")).toBeNull();
   });
 
-  it("returns dead_link for already_used", async () => {
+  it("returns success for already_used", async () => {
     global.fetch = vi.fn().mockResolvedValue(
       new Response(JSON.stringify({ code: "already_used", message: "used" }), {
         status: 409,
@@ -56,7 +56,7 @@ describe("consumeReviewVerification", () => {
       }),
     ) as typeof fetch;
 
-    await expect(consumeReviewVerification("tok-1")).resolves.toEqual({ kind: "dead_link" });
+    await expect(consumeReviewVerification("tok-1")).resolves.toEqual({ kind: "success" });
   });
 
   it("returns failed when the backend is unreachable", async () => {

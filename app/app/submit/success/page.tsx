@@ -5,7 +5,7 @@ import { SubmitSuccessView } from "@/components/domains/submit/submit-success-vi
 export const metadata: Metadata = {
   title: "Danke für deine Bewertung",
   description:
-    "Deine Bewertung wurde eingereicht. Wir melden uns per E-Mail zur Verifizierung.",
+    "Deine Bewertung wurde eingereicht. Bitte bestätige deine E-Mail-Adresse über den Link in der E-Mail.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/app/submit/success" },
 };

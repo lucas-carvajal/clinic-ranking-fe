@@ -23,7 +23,7 @@ const completeStep6 = {
 
 const completeStep7 = {
   ...defaultFormState(),
-  email: "doctor@example.com",
+  email: "user@example.com",
   acceptedTerms: true as const,
 };
 

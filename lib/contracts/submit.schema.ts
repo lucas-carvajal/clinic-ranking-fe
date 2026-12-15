@@ -57,6 +57,15 @@ export const workAtmosphereSchema = z.enum([
   "valuedWork",
 ]);
 
+// Must match the backend's ValidOvertimeCompensationTypes and its DB CHECK
+// constraint; any other value is rejected with 400.
+export const overtimeCompensationTypeSchema = z.enum([
+  "freizeitausgleich",
+  "auszahlung",
+  "flexibel",
+  "keine",
+]);
+
 const gradeSchema = z.number().int().min(1).max(6);
 
 export const reviewSubmitSchema = z.object({
@@ -86,7 +95,9 @@ export const reviewSubmitSchema = z.object({
   weeklyHours: z.number().int(),
   contractualHours: z.number().int(),
   // Backend omits overtimeCompensationType when null (`omitempty`).
-  overtimeCompensationType: z.string().nullable().optional(),
+  overtimeCompensationType: overtimeCompensationTypeSchema
+    .nullable()
+    .optional(),
   correctOvertimeLogging: z.boolean(),
   onCallShiftsPerMonth: z.number().int(),
   gradeTheoreticalKnowledge: gradeSchema,
@@ -106,4 +117,7 @@ export const reviewSubmitSchema = z.object({
 });
 
 export type ReviewRequestStatus = z.infer<typeof reviewRequestStatusSchema>;
+export type OvertimeCompensationType = z.infer<
+  typeof overtimeCompensationTypeSchema
+>;
 export type ReviewSubmit = z.infer<typeof reviewSubmitSchema>;

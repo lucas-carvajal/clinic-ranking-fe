@@ -1,5 +1,4 @@
 import { ApiError } from "@/lib/api/errors";
-import { consumeVerificationErrorCodeSchema } from "@/lib/contracts/verify.schema";
 
 export type ConsumeVerificationResult =
   | { kind: "success" }
@@ -7,14 +6,22 @@ export type ConsumeVerificationResult =
   | { kind: "failed"; message: string };
 
 const FAILED_FALLBACK = "Die Bestätigung hat nicht geklappt. Versuch es später noch einmal.";
+const DEAD_LINK_CODES = new Set(["invalid", "expired", "wrong_status"]);
+
+function isAlreadyUsed(value: string): boolean {
+  return value === "already_used";
+}
 
 function isDeadLinkCode(value: string): boolean {
-  return consumeVerificationErrorCodeSchema.safeParse(value).success;
+  return DEAD_LINK_CODES.has(value);
 }
 
 export function consumeVerificationResultFromError(error: unknown): ConsumeVerificationResult {
   if (error instanceof ApiError) {
     const { code, message } = error.normalized;
+    if (isAlreadyUsed(code) || isAlreadyUsed(message)) {
+      return { kind: "success" };
+    }
     if (isDeadLinkCode(code) || isDeadLinkCode(message)) {
       return { kind: "dead_link" };
     }

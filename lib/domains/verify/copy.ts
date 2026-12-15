@@ -4,6 +4,6 @@ export const VERIFY_SUCCESS_BODY =
 
 export const VERIFY_DEAD_LINK_TITLE = "Dieser Link funktioniert nicht :(";
 export const VERIFY_DEAD_LINK_BODY =
-  "Dieser Link ist ungültig, abgelaufen oder wurde bereits verwendet.";
+  "Dieser Link ist ungültig, wurde ersetzt oder ist abgelaufen.";
 
 export const VERIFY_FAILED_TITLE = "Bestätigung fehlgeschlagen";
