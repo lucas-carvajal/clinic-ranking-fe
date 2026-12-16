@@ -48,11 +48,11 @@ export default function LegalPrivacyPage() {
         <p>
           Für den Versand von E-Mails, insbesondere der E-Mail zur
           Bestätigung Ihrer E-Mail-Adresse nach dem Absenden einer Bewertung,
-          nutzen wir den E-Mail-Dienst Mailjet als Auftragsverarbeiter
-          (Art. 28 DSGVO). Dabei werden insbesondere Ihre E-Mail-Adresse
-          sowie Inhalt und Zustelldaten der Nachricht verarbeitet. Mailjet
-          speichert diese Daten in Rechenzentren in der Europäischen Union,
-          in Frankfurt am Main (Deutschland) und Saint-Ghislain (Belgien).
+          nutzen wir einen externen E-Mail-Dienstleister mit Sitz in der
+          Europäischen Union als Auftragsverarbeiter auf Grundlage eines
+          Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Dabei werden
+          insbesondere Ihre E-Mail-Adresse sowie Inhalt und Zustelldaten
+          der Nachricht verarbeitet.
         </p>
       </section>
 
