@@ -79,7 +79,7 @@ describe("AdminReviewLifecycleCard", () => {
       screen.getByText("Kein Klick? Link erzeugen und per Hand schicken"),
     ).toBeInTheDocument();
     expect(screen.getByText("Aktuell")).toBeInTheDocument();
-    expect(screen.getByText("16.12.2026, 22:44")).toBeInTheDocument();
+    expect(screen.getByText("16.12.2026 um 22:44")).toBeInTheDocument();
     expect(currentStep()).toHaveTextContent("Eingereicht");
     expect(screen.queryByRole("button")).toBeNull();
     expect(screen.queryByRole("note")).toBeNull();
@@ -101,8 +101,10 @@ describe("AdminReviewLifecycleCard", () => {
     );
 
     const note = screen.getByRole("note");
-    expect(note).toHaveTextContent("E-Mail fehlt");
-    expect(note).toHaveTextContent("gemeldet am 16.12.2026 um 22:50");
+    expect(note).toHaveTextContent(
+      "E-Mail fehlt · gemeldet am 16.12.2026 um 22:50",
+    );
+    expect(note).toHaveClass("inline-flex", "w-fit", "max-w-full");
     expect(
       screen.getByText("Du bist dran: Link per Hand an den Nutzer schicken"),
     ).toBeInTheDocument();
@@ -129,7 +131,7 @@ describe("AdminReviewLifecycleCard", () => {
     );
 
     expect(
-      screen.getByText("Nachgefasst · von verify-admin am 16.12.2026, 23:10"),
+      screen.getByText("Nachgefasst · von verify-admin am 16.12.2026 um 23:10"),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Wartet auf E-Mail-Bestätigung des Nutzers"),
@@ -138,7 +140,7 @@ describe("AdminReviewLifecycleCard", () => {
       screen.getByText("Kein Klick? Link erzeugen und per Hand schicken"),
     ).toBeInTheDocument();
     expect(
-      screen.getByText("Aktualisiert 16.12.2026, 23:06"),
+      screen.getByText("Aktualisiert 16.12.2026 um 23:06"),
     ).toBeInTheDocument();
     expect(screen.queryByRole("note")).toBeNull();
     expect(screen.queryByText("E-Mail fehlt · erledigt")).toBeNull();
@@ -175,15 +177,18 @@ describe("AdminReviewLifecycleCard", () => {
       .getByText("E-Mail fehlt · erledigt")
       .closest("details");
     expect(details).not.toBeNull();
+    expect(details).toHaveClass("group");
     expect(details).not.toHaveAttribute("open");
+    const chevron = details!.querySelector("svg:last-of-type");
+    expect(chevron).toHaveClass("group-open:rotate-180");
     await user.click(screen.getByText("E-Mail fehlt · erledigt"));
     expect(details).toHaveAttribute("open");
     expect(
-      screen.getByText("Gemeldet am 16.12.2026, 22:50"),
+      screen.getByText("Gemeldet am 16.12.2026 um 22:50"),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "von verify-admin am 16.12.2026, 23:10 als erledigt markiert",
+        "von verify-admin am 16.12.2026 um 23:10 als erledigt markiert",
       ),
     ).toBeInTheDocument();
   });

@@ -22,6 +22,10 @@ import {
 } from "@/components/ui/dialog";
 import type { ReviewRequest } from "@/lib/contracts/admin.schema";
 import {
+  formatBerlinLongDate,
+  formatBerlinLongDateTime,
+} from "@/lib/domains/admin/berlin-datetime";
+import {
   affiliationEmailContent,
   affiliationEmailSubject,
   verificationEmailContent,
@@ -36,21 +40,11 @@ import {
 } from "@/lib/domains/admin/review-request-actions";
 
 function formatDateTime(iso: string) {
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date(iso));
+  return formatBerlinLongDateTime(iso);
 }
 
 function formatPublishDay(iso: string) {
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(iso));
+  return formatBerlinLongDate(iso);
 }
 
 function CopyField({

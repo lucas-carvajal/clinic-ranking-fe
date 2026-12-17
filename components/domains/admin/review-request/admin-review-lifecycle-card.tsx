@@ -67,15 +67,16 @@ function EmailDetour({ detour }: { detour: EmailDetourView }) {
         className="mt-1 ml-2 h-3 w-3 shrink-0 rounded-bl-sm border-b-[1.5px] border-l-[1.5px] border-[#d9ccb6]"
         aria-hidden
       />
-      <div className="min-w-0 flex-1 pt-0.5">
+      <div className="min-w-0 pt-0.5">
         {detour.kind === "open" ? (
           <p
             role="note"
-            className="flex items-start gap-1.5 rounded-md border border-[#d9c7a8] bg-[#f7eddc] px-2 py-1.5 text-[12px] leading-snug text-[#5b5147]"
+            className="inline-flex w-fit max-w-full items-start gap-1.5 rounded-md border border-[#d9c7a8] bg-[#f7eddc] px-2 py-1.5 text-[12px] leading-snug text-[#5b5147]"
           >
             <RefreshCw className="mt-0.5 size-3 shrink-0" aria-hidden />
             <span>
-              <strong className="font-semibold">E-Mail fehlt</strong>{" "}
+              <strong className="font-semibold">E-Mail fehlt</strong>
+              {" · "}
               {detour.reportedLabel}
             </span>
           </p>
@@ -87,11 +88,14 @@ function EmailDetour({ detour }: { detour: EmailDetourView }) {
           </p>
         ) : null}
         {detour.kind === "history" ? (
-          <details className="text-[12px] leading-snug text-[#6f6659]">
+          <details className="group text-[12px] leading-snug text-[#6f6659]">
             <summary className="flex cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
               <RefreshCw className="size-3 shrink-0" aria-hidden />
               <span>{detour.summary}</span>
-              <ChevronDown className="size-3 shrink-0 opacity-70" aria-hidden />
+              <ChevronDown
+                className="size-3 shrink-0 opacity-70 transition-transform motion-reduce:transition-none group-open:rotate-180"
+                aria-hidden
+              />
             </summary>
             <div className="mt-1.5 space-y-0.5 pl-[18px]">
               <p>{detour.reportedLine}</p>

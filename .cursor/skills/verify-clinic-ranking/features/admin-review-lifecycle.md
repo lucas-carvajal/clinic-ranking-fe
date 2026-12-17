@@ -28,14 +28,14 @@ Preconditions:
 - Extra lifecycle fixtures are detail-only. They do not change the list count of 21.
 
 - **Submitted plain.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440203`. Heading `Verlauf`. Counter `Schritt 1 von 4`. Current step `Eingereicht` with `Aktuell`. Now line `Wartet auf E-Mail-Bestätigung des Nutzers`. Guidance `Kein Klick? Link erzeugen und per Hand schicken`.
-- **Open missing-email.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440201`. `role="note"` contains `E-Mail fehlt`. Now line `Du bist dran: Link per Hand an den Nutzer schicken`. Counter still `Schritt 1 von 4`.
+- **Open missing-email.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440201`. `role="note"` reads `E-Mail fehlt · gemeldet am 13.12.2026 um 12:16` and hugs its text (not full width). Moderation header and the missing-email note use the same Berlin clock (`13.12.2026` / `12:16`). Now line `Du bist dran: Link per Hand an den Nutzer schicken`. Counter still `Schritt 1 von 4`.
 - **Resolved while submitted.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440202`. Text `Nachgefasst`. Now line still waiting on the user. No `role="note"`.
-- **History at a later step.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440204`. Counter `Schritt 2 von 4`. Summary `E-Mail fehlt · erledigt`. Expand it. Body has `Gemeldet am` and `als erledigt markiert`.
+- **History at a later step.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440204`. Counter `Schritt 2 von 4`. Summary `E-Mail fehlt · erledigt`. Expand it. Chevron rotates. Body has `Gemeldet am 16.12.2026 um 22:50` and `als erledigt markiert`. All Verlauf timestamps use `DD.MM.YYYY um HH:mm`.
 - **Affiliation verified.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440205`. Counter `Schritt 3 von 4`. Now line `Du bist dran: freigeben oder ablehnen`.
 - **Approved.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440206`. Counter `Schritt 4 von 5`. Labels `Freigegeben`, `optional`, `Veröffentlichung am 15.01.2027`.
 - **Published.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440207`. Counter `Schritt 4 von 4`. Status `Abgeschlossen · Die Bewertung ist veröffentlicht`. No `Freigegeben` step.
 - **Rejected.** Open `/admin/review-request/550e8400-e29b-41d4-a716-446655440208`. Last step `Abgelehnt`. Status `Abgeschlossen · Die Bewertung wurde abgelehnt`.
-- **Phone.** Repeat the submitted-plain and rejected pages at 390px width. The card stays vertical and does not overflow.
+- **Phone.** Repeat submitted-plain, open missing-email, and rejected at 390px width. The card stays vertical. The open `E-Mail fehlt` chip wraps instead of stretching full width.
 - **Proof.** Screenshot each state on laptop (1280). Screenshot submitted-plain and rejected at 390px.
 
 ## Gotchas

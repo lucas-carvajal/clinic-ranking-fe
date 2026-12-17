@@ -2,8 +2,10 @@ import {
   reviewRequestStatusSchema,
   type ReviewRequestStatus,
 } from "@/lib/contracts/submit.schema";
-
-const BERLIN = "Europe/Berlin";
+import {
+  formatBerlinNumericDate,
+  formatBerlinNumericDateTime,
+} from "@/lib/domains/admin/berlin-datetime";
 
 export type ReviewLifecycleSource = {
   requestStatus: string;
@@ -87,52 +89,6 @@ const DEFAULT_DESCRIPTION: Record<ReviewLifecycleStepKey, string> = {
 
 function isReviewRequestStatus(status: string): status is ReviewRequestStatus {
   return reviewRequestStatusSchema.safeParse(status).success;
-}
-
-function parseDate(iso: string): Date | null {
-  const date = new Date(iso);
-  return Number.isNaN(date.getTime()) ? null : date;
-}
-
-export function formatLifecycleDateTime(iso: string): string | null {
-  const date = parseDate(iso);
-  if (!date) return null;
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: BERLIN,
-  }).format(date);
-}
-
-export function formatLifecycleDate(iso: string): string | null {
-  const date = parseDate(iso);
-  if (!date) return null;
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: BERLIN,
-  }).format(date);
-}
-
-export function formatLifecycleSpoken(iso: string): string | null {
-  const date = parseDate(iso);
-  if (!date) return null;
-  const day = new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    timeZone: BERLIN,
-  }).format(date);
-  const time = new Intl.DateTimeFormat("de-DE", {
-    hour: "2-digit",
-    minute: "2-digit",
-    timeZone: BERLIN,
-  }).format(date);
-  return `am ${day} um ${time}`;
 }
 
 function stepKeys(status: ReviewRequestStatus): ReviewLifecycleStepKey[] {
@@ -255,15 +211,15 @@ function buildEmailDetour(
   const isSubmitted = status === "SUBMITTED";
   if (issue.resolvedAt === null) {
     if (!isSubmitted) return null;
-    const spoken = formatLifecycleSpoken(issue.reportedAt);
+    const spoken = formatBerlinNumericDateTime(issue.reportedAt);
     return {
       kind: "open",
-      reportedLabel: spoken ? `gemeldet ${spoken}` : "gemeldet",
+      reportedLabel: spoken ? `gemeldet am ${spoken}` : "gemeldet",
     };
   }
 
   if (isSubmitted) {
-    const when = formatLifecycleDateTime(issue.resolvedAt);
+    const when = formatBerlinNumericDateTime(issue.resolvedAt);
     let line = "Nachgefasst";
     if (issue.resolvedBy && when) {
       line = `Nachgefasst · von ${issue.resolvedBy} am ${when}`;
@@ -275,8 +231,8 @@ function buildEmailDetour(
     return { kind: "resolved-submitted", line };
   }
 
-  const reported = formatLifecycleDateTime(issue.reportedAt);
-  const resolvedWhen = formatLifecycleDateTime(issue.resolvedAt);
+  const reported = formatBerlinNumericDateTime(issue.reportedAt);
+  const resolvedWhen = formatBerlinNumericDateTime(issue.resolvedAt);
   return {
     kind: "history",
     summary: "E-Mail fehlt · erledigt",
@@ -315,13 +271,13 @@ export function buildReviewLifecycle(
   const current = currentIndex(status);
   const openIssue = hasOpenIssue(source);
   const copy = currentCopy(status, openIssue);
-  const createdLine = formatLifecycleDateTime(source.createdAt);
+  const createdLine = formatBerlinNumericDateTime(source.createdAt);
   const updated =
     source.updatedAt !== source.createdAt
-      ? formatLifecycleDateTime(source.updatedAt)
+      ? formatBerlinNumericDateTime(source.updatedAt)
       : null;
   const publishDate = source.publishAtDate
-    ? formatLifecycleDate(source.publishAtDate)
+    ? formatBerlinNumericDate(source.publishAtDate)
     : null;
   const detour = buildEmailDetour(status, source.verificationEmailIssue);
 

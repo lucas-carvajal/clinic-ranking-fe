@@ -2,9 +2,6 @@ import { describe, expect, it } from "vitest";
 
 import {
   buildReviewLifecycle,
-  formatLifecycleDate,
-  formatLifecycleDateTime,
-  formatLifecycleSpoken,
   type ReviewLifecycleSource,
 } from "./build-review-lifecycle";
 
@@ -32,20 +29,6 @@ function current(view: NonNullable<ReturnType<typeof buildReviewLifecycle>>) {
   expect(step).toBeDefined();
   return step!;
 }
-
-describe("lifecycle date formatters", () => {
-  it("formats Berlin clock time as de-DE numeric datetime", () => {
-    expect(formatLifecycleDateTime(CREATED)).toBe("16.12.2026, 22:44");
-    expect(formatLifecycleDate(PUBLISH)).toBe("15.01.2027");
-    expect(formatLifecycleSpoken(REPORTED)).toBe("am 16.12.2026 um 22:50");
-  });
-
-  it("returns null for invalid timestamps", () => {
-    expect(formatLifecycleDateTime("not-a-date")).toBeNull();
-    expect(formatLifecycleDate("nope")).toBeNull();
-    expect(formatLifecycleSpoken("")).toBeNull();
-  });
-});
 
 describe("buildReviewLifecycle", () => {
   it("hides the card when requestStatus is unknown", () => {
@@ -82,7 +65,7 @@ describe("buildReviewLifecycle", () => {
     expect(step.guidance).toBe(
       "Kein Klick? Link erzeugen und per Hand schicken",
     );
-    expect(step.createdLine).toBe("16.12.2026, 22:44");
+    expect(step.createdLine).toBe("16.12.2026 um 22:44");
     expect(step.updatedLine).toBeNull();
     expect(step.emailDetour).toBeNull();
     expect(view!.steps[1]?.description).toBe(
@@ -95,7 +78,7 @@ describe("buildReviewLifecycle", () => {
 
   it("puts updatedAt on the current step only when it differs from createdAt", () => {
     const view = buildReviewLifecycle(source({ updatedAt: UPDATED }));
-    expect(current(view!).updatedLine).toBe("Aktualisiert 16.12.2026, 23:06");
+    expect(current(view!).updatedLine).toBe("Aktualisiert 16.12.2026 um 23:06");
     expect(view!.steps[1]?.updatedLine).toBeNull();
   });
 
@@ -139,7 +122,7 @@ describe("buildReviewLifecycle", () => {
     );
     expect(step.emailDetour).toEqual({
       kind: "resolved-submitted",
-      line: "Nachgefasst · von verify-admin am 16.12.2026, 23:10",
+      line: "Nachgefasst · von verify-admin am 16.12.2026 um 23:10",
     });
   });
 
@@ -165,15 +148,15 @@ describe("buildReviewLifecycle", () => {
     expect(view!.steps[0]?.emailDetour).toEqual({
       kind: "history",
       summary: "E-Mail fehlt · erledigt",
-      reportedLine: "Gemeldet am 16.12.2026, 22:50",
+      reportedLine: "Gemeldet am 16.12.2026 um 22:50",
       resolutionLine:
-        "von verify-admin am 16.12.2026, 23:10 als erledigt markiert",
+        "von verify-admin am 16.12.2026 um 23:10 als erledigt markiert",
     });
     const step = current(view!);
     expect(step.label).toBe("E-Mail verifiziert");
     expect(step.description).toBe("Du bist dran: Zugehörigkeit prüfen");
     expect(step.guidance).toBe("Nachweis per E-Mail anfordern");
-    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026, 23:06");
+    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026 um 23:06");
     expect(step.createdLine).toBeNull();
   });
 
@@ -191,7 +174,7 @@ describe("buildReviewLifecycle", () => {
     expect(view!.steps[0]?.emailDetour).toEqual({
       kind: "history",
       summary: "E-Mail fehlt · erledigt",
-      reportedLine: "Gemeldet am 16.12.2026, 22:50",
+      reportedLine: "Gemeldet am 16.12.2026 um 22:50",
       resolutionLine:
         "beim Verlassen von „Eingereicht“ automatisch geschlossen",
     });
@@ -238,7 +221,7 @@ describe("buildReviewLifecycle", () => {
     expect(step.showAktuell).toBe(true);
     expect(step.description).toBe("Wartet auf den Veröffentlichungstermin");
     expect(step.publishLine).toBe("Veröffentlichung am 15.01.2027");
-    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026, 23:06");
+    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026 um 23:06");
     expect(view!.steps[4]?.visual).toBe("upcoming");
     expect(view!.steps[4]?.srState).toBe("folgt");
   });
@@ -267,7 +250,7 @@ describe("buildReviewLifecycle", () => {
     expect(step.description).toBe(
       "Abgeschlossen · Die Bewertung ist veröffentlicht",
     );
-    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026, 23:06");
+    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026 um 23:06");
   });
 
   it("replaces the final step with rejected copy on REJECTED", () => {
@@ -295,7 +278,7 @@ describe("buildReviewLifecycle", () => {
     expect(step.description).toBe(
       "Abgeschlossen · Die Bewertung wurde abgelehnt",
     );
-    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026, 23:06");
+    expect(step.updatedLine).toBe("Aktualisiert 16.12.2026 um 23:06");
   });
 
   it("never treats the missing-email branch as an extra step", () => {
