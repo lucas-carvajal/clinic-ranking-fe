@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { runReviewRequestModerationAction } from "@/app/(admin)/admin/(protected)/review-request/[id]/actions";
+import { AdminReviewLifecycleCard } from "@/components/domains/admin/review-request/admin-review-lifecycle-card";
 import { CopyVerificationLinkButton } from "@/components/domains/admin/review-request/copy-verification-link-button";
 import { VerificationEmailIssueNote } from "@/components/domains/admin/review-request/verification-email-issue-note";
 import { ReviewRequestStatusBadge } from "@/components/domains/admin/review-requests/review-request-status-badge";
@@ -230,6 +231,8 @@ export function AdminReviewRequestDetailClient({
           </p>
         ) : null}
       </section>
+
+      <AdminReviewLifecycleCard request={request} />
 
       {request.requestStatus === "SUBMITTED" ? (
         <section className="border-border bg-surface-lifted mb-6 rounded-lg border p-5 shadow-sm">

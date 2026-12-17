@@ -10,9 +10,16 @@ const COOKIE = "admin_auth_token=mail-1-mock; Path=/; HttpOnly; SameSite=Lax";
 const ID = {
   openIssue: "550e8400-e29b-41d4-a716-446655440101",
   doneIssue: "550e8400-e29b-41d4-a716-446655440102",
+  historyIssue: "550e8400-e29b-41d4-a716-446655440103",
+  autoCloseIssue: "550e8400-e29b-41d4-a716-446655440104",
   openReview: "550e8400-e29b-41d4-a716-446655440201",
   doneReview: "550e8400-e29b-41d4-a716-446655440202",
   plainReview: "550e8400-e29b-41d4-a716-446655440203",
+  historyReview: "550e8400-e29b-41d4-a716-446655440204",
+  affiliationReview: "550e8400-e29b-41d4-a716-446655440205",
+  approvedReview: "550e8400-e29b-41d4-a716-446655440206",
+  publishedReview: "550e8400-e29b-41d4-a716-446655440207",
+  rejectedReview: "550e8400-e29b-41d4-a716-446655440208",
 };
 
 const SUBMIT_FIELDS = {
@@ -59,6 +66,7 @@ const SUBMIT_FIELDS = {
 
 const issues = new Map();
 const reviews = new Map();
+const detailOnlyReviews = new Map();
 
 function issueRecord(id, reviewRequestId, resolvedAt, resolvedBy) {
   return {
@@ -82,6 +90,19 @@ function addReview(id, hospital, issueId) {
   });
 }
 
+function addDetailOnly(id, hospital, fields) {
+  detailOnlyReviews.set(id, {
+    id,
+    createdAt: "2026-12-16T21:44:00.000Z",
+    updatedAt: "2026-12-16T22:06:00.000Z",
+    requestStatus: "SUBMITTED",
+    ...SUBMIT_FIELDS,
+    hospital,
+    verificationEmailIssue: null,
+    ...fields,
+  });
+}
+
 function seed() {
   issues.set(
     ID.openIssue,
@@ -91,6 +112,20 @@ function seed() {
     ID.doneIssue,
     issueRecord(ID.doneIssue, ID.doneReview, "2026-12-13T12:00:00.000Z", "verify-admin"),
   );
+  issues.set(ID.historyIssue, {
+    id: ID.historyIssue,
+    reviewRequestId: ID.historyReview,
+    reportedAt: "2026-12-16T21:50:00.000Z",
+    resolvedAt: "2026-12-16T22:10:00.000Z",
+    resolvedBy: "verify-admin",
+  });
+  issues.set(ID.autoCloseIssue, {
+    id: ID.autoCloseIssue,
+    reviewRequestId: ID.affiliationReview,
+    reportedAt: "2026-12-16T21:50:00.000Z",
+    resolvedAt: "2026-12-16T22:00:00.000Z",
+    resolvedBy: null,
+  });
 
   for (let i = 1; i <= 18; i += 1) {
     const n = String(i).padStart(2, "0");
@@ -99,6 +134,26 @@ function seed() {
   addReview(ID.doneReview, "Klinikum Schwabing", ID.doneIssue);
   addReview(ID.plainReview, "Uniklinik Augsburg", null);
   addReview(ID.openReview, "Klinikum Innenstadt", ID.openIssue);
+
+  addDetailOnly(ID.historyReview, "Klinikum Rechts der Isar", {
+    requestStatus: "EMAIL_VERIFIED",
+    verificationEmailIssue: issues.get(ID.historyIssue),
+  });
+  addDetailOnly(ID.affiliationReview, "Klinikum Großhadern", {
+    requestStatus: "AFFILIATION_VERIFIED",
+    verificationEmailIssue: issues.get(ID.autoCloseIssue),
+  });
+  addDetailOnly(ID.approvedReview, "Klinikum Bogenhausen", {
+    requestStatus: "APPROVED",
+    publishAtDate: "2027-01-15T00:00:00.000Z",
+  });
+  addDetailOnly(ID.publishedReview, "Klinikum Passau", {
+    requestStatus: "PUBLISHED",
+    publishAtDate: "2026-12-10T00:00:00.000Z",
+  });
+  addDetailOnly(ID.rejectedReview, "Klinikum Rosenheim", {
+    requestStatus: "REJECTED",
+  });
 }
 
 seed();
@@ -245,7 +300,7 @@ async function handle(req, res) {
 
   const detailMatch = /^\/admin\/review-requests\/([^/]+)$/.exec(pathname);
   if (method === "GET" && detailMatch) {
-    const review = reviews.get(detailMatch[1]);
+    const review = reviews.get(detailMatch[1]) ?? detailOnlyReviews.get(detailMatch[1]);
     if (!review) {
       apiError(res, 404, "not_found", "not found");
       return;
