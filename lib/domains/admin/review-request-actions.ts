@@ -27,7 +27,19 @@ export function moderationActionsForStatus(
 ): ModerationActionPresentation[] {
   switch (status) {
     case "SUBMITTED":
-      return [{ intent: "verify-email", label: "E-Mail verifizieren", variant: "default" }];
+      return [
+        {
+          intent: "verify-email",
+          label: "E-Mail verifizieren",
+          variant: "default",
+          confirm: {
+            title: "E-Mail verifizieren?",
+            description:
+              "Damit bestätigst du, dass die E-Mail-Adresse der Nutzerin oder des Nutzers manuell geprüft wurde. Der Status wechselt zu „E-Mail verifiziert“ und lässt sich über die Oberfläche nicht zurücksetzen.",
+            confirmLabel: "Verifizieren",
+          },
+        },
+      ];
     case "EMAIL_VERIFIED":
       return [
         {

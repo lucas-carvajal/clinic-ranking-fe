@@ -44,7 +44,20 @@ export default function LegalPrivacyPage() {
       </section>
 
       <section>
-        <h2>4. Ihre Rechte</h2>
+        <h2>4. E-Mail-Versand</h2>
+        <p>
+          Für den Versand von E-Mails, insbesondere der E-Mail zur
+          Bestätigung Ihrer E-Mail-Adresse nach dem Absenden einer Bewertung,
+          nutzen wir einen externen E-Mail-Dienstleister mit Sitz in der
+          Europäischen Union als Auftragsverarbeiter auf Grundlage eines
+          Auftragsverarbeitungsvertrags (Art. 28 DSGVO). Dabei werden
+          insbesondere Ihre E-Mail-Adresse sowie Inhalt und Zustelldaten
+          der Nachricht verarbeitet.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Ihre Rechte</h2>
         <p>
           Sie haben jederzeit das Recht, unentgeltlich Auskunft über Herkunft,
           Empfänger und Zweck Ihrer gespeicherten personenbezogenen Daten zu
@@ -54,7 +67,7 @@ export default function LegalPrivacyPage() {
       </section>
 
       <section>
-        <h2>5. Cookies</h2>
+        <h2>6. Cookies</h2>
         <p>
           Diese Website verwendet Cookies. Cookies sind kleine Textdateien, die
           auf Ihrem Rechner abgelegt werden und die Ihr Browser speichern. Sie
@@ -63,7 +76,7 @@ export default function LegalPrivacyPage() {
       </section>
 
       <section>
-        <h2>6. Kontakt</h2>
+        <h2>7. Kontakt</h2>
         <p>
           Bei Fragen zum Datenschutz können Sie sich jederzeit an uns wenden.
         </p>
