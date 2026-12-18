@@ -66,6 +66,7 @@ describe("ModerationProgressStrip", () => {
     expect(items[0]).toHaveTextContent("Eingereicht");
     expect(items[1]).not.toHaveAttribute("aria-current");
     expect(items[1]).toHaveTextContent("SCHRITT 2");
+    expect(items[1]).toHaveClass("text-[rgba(21,21,21,0.60)]");
 
     expect(container.querySelector("svg")).toBeNull();
     expect(screen.queryByRole("note")).toBeNull();
@@ -108,9 +109,11 @@ describe("ModerationProgressStrip", () => {
     );
     expect(screen.queryByText("Wartet auf Klick des Nutzers")).toBeNull();
 
-    await user.click(
-      screen.getByRole("button", { name: "✓ Als erledigt markieren" }),
-    );
+    const resolveButton = screen.getByRole("button", {
+      name: "✓ Als erledigt markieren",
+    });
+    expect(resolveButton).toHaveClass("shadow-none");
+    await user.click(resolveButton);
 
     await waitFor(() =>
       expect(resolveVerificationEmailIssue).toHaveBeenCalledWith(
@@ -205,11 +208,11 @@ describe("ModerationProgressStrip", () => {
     const details = container.querySelector("details");
     expect(details).toHaveClass("group");
     expect(screen.getByText("✓ E-Mail fehlt · erledigt")).toBeInTheDocument();
-    expect(
-      screen.getByText(
-        "Gemeldet am 16.12.2026 um 22:50 · Erledigt am 16.12.2026 um 23:06 von Lucas",
-      ),
-    ).toBeInTheDocument();
+    const detailsText = screen.getByText(
+      "Gemeldet am 16.12.2026 um 22:50 · Erledigt am 16.12.2026 um 23:06 von Lucas",
+    );
+    expect(detailsText).toBeInTheDocument();
+    expect(detailsText).toHaveClass("text-[rgba(21,21,21,0.64)]");
 
     const chevron = details?.querySelector("summary svg");
     expect(chevron).toHaveClass(
@@ -258,7 +261,7 @@ describe("ModerationProgressStrip", () => {
     expect(items[4]).toHaveClass("col-span-2", "sm:col-span-1");
     expect(items[4]).toHaveTextContent("SCHRITT 5");
     expect(
-      screen.getByText("Geplant: Veröffentlichung am 20.12.2026 um 10:00"),
+      screen.getByText("Geplant: Veröffentlichung am 20.12.2026"),
     ).toBeInTheDocument();
   });
 

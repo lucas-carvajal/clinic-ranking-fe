@@ -21,7 +21,7 @@ import {
 import type { ReviewRequest } from "@/lib/contracts/admin.schema";
 import {
   formatBerlinLongDateTime,
-  formatBerlinNumericDateTime,
+  formatBerlinNumericDate,
 } from "@/lib/domains/admin/berlin-datetime";
 import {
   affiliationEmailContent,
@@ -39,10 +39,6 @@ import {
 
 function formatDateTime(iso: string) {
   return formatBerlinLongDateTime(iso);
-}
-
-function formatPublishDateTime(iso: string) {
-  return formatBerlinNumericDateTime(iso);
 }
 
 function CopyField({
@@ -96,7 +92,7 @@ export function AdminReviewRequestDetailClient({
   const detail = reviewRequestToReviewDetail(request);
   const actions = moderationActionsForStatus(request.requestStatus);
   const publishAtFormatted = request.publishAtDate
-    ? formatPublishDateTime(request.publishAtDate)
+    ? formatBerlinNumericDate(request.publishAtDate)
     : null;
 
   const copyText = async (text: string, key: string) => {

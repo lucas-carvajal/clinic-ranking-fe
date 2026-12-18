@@ -165,7 +165,7 @@ describe("AdminReviewRequestDetailClient", () => {
 
     const confirmed = screen.getByText("Bestätigt (Link geklickt)");
     expect(confirmed).toHaveClass("text-[#195d3a]");
-    expect(screen.getByText("20.12.2026 um 10:00")).toBeInTheDocument();
+    expect(screen.getByText("20.12.2026")).toBeInTheDocument();
 
     const actionButton = screen.getByRole("button", {
       name: "Zugehörigkeit verifizieren",

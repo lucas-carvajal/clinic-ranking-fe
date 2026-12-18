@@ -9,7 +9,7 @@ const ISSUE_ID = "550e8400-e29b-41d4-a716-446655440101";
 const REPORTED_WINTER = "2026-12-16T21:50:00.000Z"; // 16.12.2026 um 22:50 CET
 const RESOLVED_WINTER = "2026-12-16T22:01:00.000Z"; // 16.12.2026 um 23:01 CET
 const REPORTED_SUMMER = "2026-07-10T10:15:00.000Z"; // 10.07.2026 um 12:15 CEST
-const PUBLISH_WINTER = "2026-12-20T09:00:00.000Z"; // 20.12.2026 um 10:00 CET
+const PUBLISH_WINTER = "2026-12-20T09:00:00.000Z"; // 20.12.2026 CET
 
 function source(
   overrides: Partial<ModerationProgressSource> = {},
@@ -270,7 +270,7 @@ describe("buildModerationProgress", () => {
       ["veroeffentlicht", "upcoming", "SCHRITT 5", false],
     ]);
     expect(view!.instruction).toEqual({
-      bold: "Geplant: Veröffentlichung am 20.12.2026 um 10:00",
+      bold: "Geplant: Veröffentlichung am 20.12.2026",
       helper: "Kann jederzeit direkt veröffentlicht oder abgelehnt werden",
       palette: "forest",
     });

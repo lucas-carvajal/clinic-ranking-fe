@@ -46,7 +46,7 @@ const INSTRUCTION_TEXT_CLASSES: Record<ProgressStepPalette, string> = {
 function stepClasses(step: ProgressStep): string {
   if (step.visual === "active") return ACTIVE_PALETTE_CLASSES[step.palette];
   if (step.visual === "done") return DONE_PALETTE_CLASSES[step.palette];
-  return "bg-white border-[#e5e0d5] text-[rgba(21,21,21,0.42)]";
+  return "bg-white border-[#e5e0d5] text-[rgba(21,21,21,0.60)]";
 }
 
 function DetourBranch({
@@ -122,7 +122,7 @@ function DetourBranch({
               <Button
                 type="button"
                 variant="outline"
-                className="h-8 rounded-full border-[#92400e]/45 bg-white px-3 text-xs font-medium text-[#7c3d12] hover:bg-[#fef9ec] hover:text-[#7c3d12]"
+                className="h-8 rounded-full border-[#92400e]/45 bg-white px-3 text-xs font-medium text-[#7c3d12] shadow-none hover:bg-[#fef9ec] hover:text-[#7c3d12]"
                 disabled={pending}
                 onClick={() => handleResolve(detour.issueId)}
               >
@@ -156,7 +156,7 @@ function DetourBranch({
                 aria-hidden="true"
               />
             </summary>
-            <p className="mt-1.5 text-[12px] leading-snug text-[#6f6659]">
+            <p className="mt-1.5 text-[12px] leading-snug text-[rgba(21,21,21,0.64)]">
               {detour.detailsText}
             </p>
           </details>

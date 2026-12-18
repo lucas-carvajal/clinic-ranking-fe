@@ -2,7 +2,10 @@ import {
   reviewRequestStatusSchema,
   type ReviewRequestStatus,
 } from "@/lib/contracts/submit.schema";
-import { formatBerlinNumericDateTime } from "@/lib/domains/admin/berlin-datetime";
+import {
+  formatBerlinNumericDate,
+  formatBerlinNumericDateTime,
+} from "@/lib/domains/admin/berlin-datetime";
 
 export type ModerationProgressSource = {
   requestStatus: string;
@@ -244,7 +247,7 @@ function buildInstruction(
       };
     case "APPROVED": {
       const formattedPublishAt = publishAtDate
-        ? formatBerlinNumericDateTime(publishAtDate)
+        ? formatBerlinNumericDate(publishAtDate)
         : null;
       return {
         bold: formattedPublishAt
