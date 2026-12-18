@@ -13,7 +13,8 @@ export function isEmailInboxConfirmed(status: ReviewRequestStatus): boolean {
       return false;
     default: {
       const _exhaustive: never = status;
-      return _exhaustive;
+      void _exhaustive;
+      return false;
     }
   }
 }

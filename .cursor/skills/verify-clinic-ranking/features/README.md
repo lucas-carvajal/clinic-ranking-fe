@@ -47,6 +47,6 @@ Keep implementation details out of the map. Name only user paths, stable handles
 - [Submit a review](./submit-review.md) covers the seven-step form, draft persistence, validation, and the verification-email success states.
 - [Verify email](./verify.md) covers `/verify` success, already-used, and dead-link copy.
 - [Admin missing-email reports](./admin-missing-email.md) covers list chips/badge/warning and detail mark-done.
-- [Admin review lifecycle](./admin-review-lifecycle.md) covers the read-only Verlauf card on `/admin/review-request/:id`.
+- [Admin review lifecycle](./admin-review-lifecycle.md) covers the two-band Moderation card and progress strip on `/admin/review-request/:id`.
 - [Feedback](./feedback.md) covers both form types, client validation, submit, and the success screen.
 - [Legal pages](./legal.md) covers Impressum, Datenschutzerklärung, and AGB from the footer.

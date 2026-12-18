@@ -6,10 +6,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 
 import { runReviewRequestModerationAction } from "@/app/(admin)/admin/(protected)/review-request/[id]/actions";
-import { AdminReviewLifecycleCard } from "@/components/domains/admin/review-request/admin-review-lifecycle-card";
 import { CopyVerificationLinkButton } from "@/components/domains/admin/review-request/copy-verification-link-button";
-import { VerificationEmailIssueNote } from "@/components/domains/admin/review-request/verification-email-issue-note";
-import { ReviewRequestStatusBadge } from "@/components/domains/admin/review-requests/review-request-status-badge";
+import { ModerationProgressStrip } from "@/components/domains/admin/review-request/moderation-progress-strip";
 import { ReviewDetailView } from "@/components/domains/reviews/review-detail-view";
 import { Button } from "@/components/ui/button";
 import {
@@ -22,8 +20,8 @@ import {
 } from "@/components/ui/dialog";
 import type { ReviewRequest } from "@/lib/contracts/admin.schema";
 import {
-  formatBerlinLongDate,
   formatBerlinLongDateTime,
+  formatBerlinNumericDateTime,
 } from "@/lib/domains/admin/berlin-datetime";
 import {
   affiliationEmailContent,
@@ -43,8 +41,8 @@ function formatDateTime(iso: string) {
   return formatBerlinLongDateTime(iso);
 }
 
-function formatPublishDay(iso: string) {
-  return formatBerlinLongDate(iso);
+function formatPublishDateTime(iso: string) {
+  return formatBerlinNumericDateTime(iso);
 }
 
 function CopyField({
@@ -97,6 +95,9 @@ export function AdminReviewRequestDetailClient({
   const emailCtx = { hospital: request.hospital, city: request.city, email: request.email };
   const detail = reviewRequestToReviewDetail(request);
   const actions = moderationActionsForStatus(request.requestStatus);
+  const publishAtFormatted = request.publishAtDate
+    ? formatPublishDateTime(request.publishAtDate)
+    : null;
 
   const copyText = async (text: string, key: string) => {
     try {
@@ -159,74 +160,74 @@ export function AdminReviewRequestDetailClient({
         <span className="text-foreground">Anfrage</span>
       </nav>
 
-      <section className="border-border bg-surface-lifted mb-6 rounded-lg border p-5 shadow-sm">
-        <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold tracking-tight">Moderation</h2>
-            <p className="text-muted-foreground mt-1 text-sm">
-              Eingereicht {formatDateTime(request.createdAt)}
-              {request.updatedAt !== request.createdAt ? (
-                <> · Aktualisiert {formatDateTime(request.updatedAt)}</>
-              ) : null}
-            </p>
-          </div>
-          <ReviewRequestStatusBadge status={request.requestStatus} />
+      <section className="mb-6 overflow-hidden rounded-lg border border-[#e7d9c3] bg-white">
+        <div className="bg-[#fbf9f4] p-6">
+          <h2 className="text-lg font-semibold tracking-tight">Moderation</h2>
+          <p className="text-muted-foreground mt-1 text-sm">
+            Eingereicht {formatDateTime(request.createdAt)}
+            {request.updatedAt !== request.createdAt ? (
+              <> · Aktualisiert {formatDateTime(request.updatedAt)}</>
+            ) : null}
+          </p>
+
+          <ModerationProgressStrip
+            reviewRequestId={request.id}
+            source={{
+              requestStatus: request.requestStatus,
+              publishAtDate: request.publishAtDate,
+              verificationEmailIssue: request.verificationEmailIssue,
+            }}
+          />
         </div>
 
-        <dl className="mt-4 grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
-          <div>
-            <dt className="text-muted-foreground">E-Mail</dt>
-            <dd className="font-medium break-all">
-              {request.email}
-              {isEmailInboxConfirmed(request.requestStatus) ? (
-                <span className="mt-1 block text-sm font-medium text-blue-800">
-                  Bestätigt (Link geklickt)
-                </span>
-              ) : null}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground">Veröffentlichung geplant</dt>
-            <dd className="font-medium">
-              {request.publishAtDate ? formatPublishDay(request.publishAtDate) : "—"}
-            </dd>
-          </div>
-        </dl>
+        <div className="border-t border-[#e7d9c3] bg-white p-6">
+          <dl className="grid grid-cols-1 gap-4 text-sm sm:grid-cols-2">
+            <div>
+              <dt className="text-muted-foreground">E-Mail</dt>
+              <dd className="mt-0.5 font-medium break-all">
+                {request.email}
+                {isEmailInboxConfirmed(request.requestStatus) ? (
+                  <span className="mt-1 block text-sm font-medium text-[#195d3a]">
+                    Bestätigt (Link geklickt)
+                  </span>
+                ) : null}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground">Veröffentlichung geplant</dt>
+              <dd className="mt-0.5 font-medium tabular-nums">
+                {publishAtFormatted ?? "—"}
+              </dd>
+            </div>
+          </dl>
 
-        {request.verificationEmailIssue ? (
-          <VerificationEmailIssueNote
-            reviewRequestId={request.id}
-            issue={request.verificationEmailIssue}
-          />
-        ) : null}
+          {actions.length > 0 ? (
+            <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+              {actions.map((action) => (
+                <Button
+                  key={action.intent}
+                  type="button"
+                  variant={action.variant}
+                  className="w-full sm:w-auto"
+                  disabled={pending}
+                  onClick={() => handleActionClick(action)}
+                >
+                  {action.label}
+                </Button>
+              ))}
+            </div>
+          ) : null}
 
-        {actions.length > 0 ? (
-          <div className="border-border mt-5 flex flex-wrap gap-2 border-t pt-5">
-            {actions.map((action) => (
-              <Button
-                key={action.intent}
-                type="button"
-                variant={action.variant}
-                disabled={pending}
-                onClick={() => handleActionClick(action)}
-              >
-                {action.label}
-              </Button>
-            ))}
-          </div>
-        ) : null}
-
-        {error ? (
-          <p
-            className="border-destructive/40 bg-destructive/10 text-destructive mt-4 rounded-md border px-3 py-2 text-sm"
-            role="alert"
-          >
-            {error}
-          </p>
-        ) : null}
+          {error ? (
+            <p
+              className="border-destructive/40 bg-destructive/10 text-destructive mt-4 rounded-md border px-3 py-2 text-sm"
+              role="alert"
+            >
+              {error}
+            </p>
+          ) : null}
+        </div>
       </section>
-
-      <AdminReviewLifecycleCard request={request} />
 
       {request.requestStatus === "SUBMITTED" ? (
         <section className="border-border bg-surface-lifted mb-6 rounded-lg border p-5 shadow-sm">

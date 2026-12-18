@@ -26,6 +26,7 @@ vi.mock("@/components/domains/reviews/review-detail-view", () => ({
 }));
 
 import { runReviewRequestModerationAction } from "@/app/(admin)/admin/(protected)/review-request/[id]/actions";
+import { resolveVerificationEmailIssue } from "@/app/(admin)/admin/(protected)/review-request/[id]/verification-email-issue-actions";
 import type { ReviewRequest } from "@/lib/contracts/admin.schema";
 
 import { AdminReviewRequestDetailClient } from "./admin-review-request-detail-client";
@@ -84,6 +85,8 @@ describe("AdminReviewRequestDetailClient", () => {
   beforeEach(() => {
     vi.mocked(runReviewRequestModerationAction).mockReset();
     vi.mocked(runReviewRequestModerationAction).mockResolvedValue({});
+    vi.mocked(resolveVerificationEmailIssue).mockReset();
+    vi.mocked(resolveVerificationEmailIssue).mockResolvedValue({ kind: "ok" });
   });
 
   it("asks for confirmation before verifying the email", async () => {
@@ -136,5 +139,80 @@ describe("AdminReviewRequestDetailClient", () => {
 
     await waitFor(() => expect(runReviewRequestModerationAction).toHaveBeenCalledTimes(1));
     expect(submittedIntents()).toEqual(["verify-affiliation"]);
+  });
+
+  it("renders the two-band Moderation card without a separate Verlauf card or status pill", () => {
+    render(
+      <AdminReviewRequestDetailClient
+        request={{
+          ...baseRequest,
+          createdAt: "2026-12-16T21:44:00.000Z",
+          updatedAt: "2026-12-16T22:06:00.000Z",
+          requestStatus: "EMAIL_VERIFIED",
+          publishAtDate: "2026-12-20T09:00:00.000Z",
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("heading", { name: "Moderation" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Verlauf" })).toBeNull();
+    expect(
+      screen.getByText(/Eingereicht 16\. Dezember 2026 um 22:44/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Aktualisiert 16\. Dezember 2026 um 23:06/),
+    ).toBeInTheDocument();
+
+    const confirmed = screen.getByText("Bestätigt (Link geklickt)");
+    expect(confirmed).toHaveClass("text-[#195d3a]");
+    expect(screen.getByText("20.12.2026 um 10:00")).toBeInTheDocument();
+
+    const actionButton = screen.getByRole("button", {
+      name: "Zugehörigkeit verifizieren",
+    });
+    expect(actionButton).toHaveClass("w-full", "sm:w-auto");
+  });
+
+  it("wires the open missing-email resolve button inside the progress sub-branch", async () => {
+    const user = userEvent.setup();
+    render(
+      <AdminReviewRequestDetailClient
+        request={{
+          ...baseRequest,
+          verificationEmailIssue: {
+            id: "550e8400-e29b-41d4-a716-446655440099",
+            reportedAt: "2026-12-16T21:50:00.000Z",
+            resolvedAt: null,
+            resolvedBy: null,
+          },
+        }}
+      />,
+    );
+
+    expect(screen.queryByText(/Die Person hat/)).toBeNull();
+    await user.click(
+      screen.getByRole("button", { name: "✓ Als erledigt markieren" }),
+    );
+    await waitFor(() =>
+      expect(resolveVerificationEmailIssue).toHaveBeenCalledWith(
+        baseRequest.id,
+        "550e8400-e29b-41d4-a716-446655440099",
+      ),
+    );
+  });
+
+  it("handles an unknown status without crashing", () => {
+    render(
+      <AdminReviewRequestDetailClient
+        request={{
+          ...baseRequest,
+          requestStatus: "UNKNOWN" as ReviewRequest["requestStatus"],
+        }}
+      />,
+    );
+
+    expect(screen.getByRole("heading", { name: "Moderation" })).toBeInTheDocument();
+    expect(screen.queryByRole("list", { name: "Fortschritt" })).toBeNull();
+    expect(screen.queryByText("Bestätigt (Link geklickt)")).toBeNull();
   });
 });
