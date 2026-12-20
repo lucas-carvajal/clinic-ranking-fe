@@ -5,9 +5,10 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f8f6f0;
+  --background: #f4f1e9;
   --foreground: #0a0a0a;
   --brand-red: #c8102e;
+  --brand-red-shadow: #81132b;
   --brand-mint: #0d9488;
   --cream-surface: #ffffff;
   --cream-muted: #f7eddc;
@@ -167,4 +168,35 @@
   .heart-pulse {
     animation: none;
   }
+}
+
+/* Keep the header stationary while the old and new pages fade in sequence. */
+::view-transition-group(*.header-content) {
+  animation: none;
+}
+
+::view-transition-old(*.header-content),
+::view-transition-new(*.header-content) {
+  height: auto;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-old(*.header-content) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(*.header-content) {
+    animation: header-content-fade 120ms ease-in reverse both;
+  }
+
+  ::view-transition-new(*.header-content) {
+    animation: header-content-fade 160ms ease-out 120ms both;
+  }
+}
+
+@keyframes header-content-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

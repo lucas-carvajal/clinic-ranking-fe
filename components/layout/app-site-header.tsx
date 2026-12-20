@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -17,22 +17,38 @@ function isHeaderNavPath(path: string): boolean {
   return navLinks.some(({ href }) => path === href || path.startsWith(`${href}/`));
 }
 
-function NavLink({ href, label }: { href: string; label: string }) {
+function NavLink({
+  href,
+  label,
+  onSelect,
+}: {
+  href: string;
+  label: string;
+  onSelect?: () => void;
+}) {
   const pathname = usePathname();
-  const active = pathname.startsWith(href);
+  const active = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
       href={href}
+      onClick={onSelect}
+      aria-current={active ? "page" : undefined}
+      transitionTypes={!active && isHeaderNavPath(pathname) ? ["header-nav"] : undefined}
       className={cn(
-        "relative text-base font-medium transition-colors duration-200",
-        active ? "text-foreground" : "text-foreground/80 hover:text-foreground",
+        "relative block w-fit motion-safe:transition-colors motion-safe:duration-200",
+        onSelect ? "mx-auto text-3xl font-bold" : "text-base font-medium",
+        active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
       )}
     >
       {label}
-      {active ? (
-        <span className="bg-brand-red absolute -bottom-1 left-0 h-0.5 w-full rounded-full" />
-      ) : null}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "absolute -bottom-1 left-0 h-0.5 w-full bg-foreground motion-safe:transition-opacity motion-safe:duration-200",
+          active ? "opacity-100" : "opacity-0",
+        )}
+      />
     </Link>
   );
 }
@@ -121,13 +137,12 @@ export function AppSiteHeader() {
             </div>
           </div>
           <div className="hidden md:block">
-            <Button
-              asChild
-              size="lg"
-              className="h-auto min-h-11 px-5 text-base font-medium md:text-lg md:px-6"
+            <PressButton
+              href="/app/submit"
+              className="sm:h-11 sm:min-w-0 sm:px-6"
             >
-              <Link href="/app/submit">Bewerten</Link>
-            </Button>
+              Bewerten
+            </PressButton>
           </div>
           <button
             type="button"
@@ -199,25 +214,21 @@ export function AppSiteHeader() {
           </button>
           <div className="max-w-sm space-y-10">
             {navLinks.map(({ href, label }) => (
-              <Link
+              <NavLink
                 key={href}
                 href={href}
-                className="block text-center text-3xl font-bold text-foreground"
-                onClick={() => setMobileOpen(false)}
-              >
-                {label}
-              </Link>
+                label={label}
+                onSelect={() => setMobileOpen(false)}
+              />
             ))}
             <hr className="border-border border-t" />
-            <Button
-              asChild
-              size="lg"
-              className="h-auto min-h-11 w-full px-6 py-3.5 text-lg font-medium"
+            <PressButton
+              href="/app/submit"
+              onNavigate={() => setMobileOpen(false)}
+              className="h-14 w-full text-lg"
             >
-              <Link href="/app/submit" onClick={() => setMobileOpen(false)}>
-                Bewerten
-              </Link>
-            </Button>
+              Bewerten
+            </PressButton>
           </div>
         </div>
       ) : null}

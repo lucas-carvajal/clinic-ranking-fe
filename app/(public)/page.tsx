@@ -1,6 +1,9 @@
+import { SquarePen } from "lucide-react";
 import type { Metadata } from "next";
-import { Button } from "@/components/ui/button";
-import Link from "next/link";
+import { Newsreader } from "next/font/google";
+import { PressButton } from "@/components/ui/press-button";
+
+const newsreader = Newsreader({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Startseite",
@@ -21,21 +24,36 @@ export const metadata: Metadata = {
   },
 };
 
-/** Layout only — colors come from `Button variant="brand"` (see docs/design-philosophy.md). */
-const landingCtaLayoutClass =
-  "mt-10 h-12 min-w-48 self-center px-8 text-base sm:h-14 sm:min-w-56 sm:px-10 sm:text-lg";
-
 const landingBlocks = [
   {
     title: "Helfe anderen die richtige Entscheidung zu treffen ❤️",
     body: "Berichte von deiner Facharztweiterbildung und helfe in nur 5 Minuten über 5000 Ärzten bei der Entscheidung zur richtigen Weiterbildung!",
     button: "Jetzt Berichten",
+    icon: <SquarePen aria-hidden="true" className="size-4.5 sm:size-5" />,
     href: "/app/submit",
   },
   {
     title: "Finde das richtige Krankenhaus für deine Weiterbildung 🏥",
     body: "Informiere dich wo du am besten die nächsten 5 Jahre verbringst und dich für deinen Facharzt ausbilden lässt!",
     button: "Bewertungen Ansehen",
+    icon: (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 26 24"
+        className="size-6 sm:size-7"
+        fill="currentColor"
+      >
+        {[0, 13].map((x) => (
+          <g key={x} transform={`translate(${x} 0)`}>
+            <path
+              fillRule="evenodd"
+              d="M6.5 3a5.7 9 0 1 1 0 18 5.7 9 0 1 1 0-18ZM5 8a3 5 0 1 1 0 10 3 5 0 1 1 0-10Z"
+            />
+            <circle cx="6" cy="10.5" r="1" />
+          </g>
+        ))}
+      </svg>
+    ),
     href: "/app/reviews",
   },
 ];
@@ -44,7 +62,9 @@ export default function Home() {
   return (
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:px-8 lg:px-10">
       <section className="max-w-4xl">
-        <h1 className="page-title">Das Assistenz Arzt Ranking</h1>
+        <h1 className={`page-title ${newsreader.className}`}>
+          Das Assistenz Arzt Ranking
+        </h1>
         <h2 className="mt-6 text-2xl leading-tight font-medium text-foreground sm:text-4xl">
           <span className="block">Ärzte helfen Ärzten</span>
           <span className="block">Für eine faire Facharztweiterbildung</span>
@@ -66,15 +86,13 @@ export default function Home() {
                 {block.body}
               </p>
             </div>
-            {block.href ? (
-              <Button asChild variant="brand" className={landingCtaLayoutClass}>
-                <Link href={block.href}>{block.button}</Link>
-              </Button>
-            ) : (
-              <Button variant="brand" className={landingCtaLayoutClass}>
-                {block.button}
-              </Button>
-            )}
+            <PressButton
+              href={block.href}
+              className="mt-10 gap-2.5 self-center sm:gap-3"
+            >
+              {block.icon}
+              {block.button}
+            </PressButton>
           </article>
         ))}
       </section>

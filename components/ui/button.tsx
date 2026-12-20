@@ -13,7 +13,7 @@ const buttonVariants = cva(
           "bg-primary text-primary-foreground shadow-md hover:bg-primary/80 active:bg-primary/90",
         /** Marketing / hero CTAs — same red token as `.page-title`. Rare; app chrome stays `default`. */
         brand:
-          "bg-brand-red text-white shadow-md hover:bg-brand-red/90 [a]:hover:bg-brand-red/90 active:bg-brand-red/95 focus-visible:ring-2 focus-visible:ring-brand-red/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "relative rounded-full [--press-fill:var(--brand-red)] [--press-shadow:var(--brand-red-shadow)] border-[color:var(--press-shadow)] bg-[color:var(--press-fill)] text-white shadow-[0_3px_0_var(--press-shadow)] active:bg-[color:var(--press-shadow)] duration-100 ease-out after:absolute after:-inset-x-px after:-top-px after:-bottom-1 active:not-aria-[haspopup]:translate-y-[3px] active:shadow-none active:duration-50 active:after:-top-1 active:after:-bottom-px motion-reduce:transition-none focus-visible:ring-2 focus-visible:ring-[color:var(--press-shadow)]/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         outline:
           "border-border bg-background shadow-sm hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50",
         secondary:
