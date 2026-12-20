@@ -97,15 +97,17 @@ const landingBlocks = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:px-8 lg:px-10">
+    <main className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-6xl flex-col justify-start px-6 pt-8 pb-12 sm:justify-center sm:px-8 sm:py-16 lg:px-10">
       <section className="max-w-4xl">
-        <h1 className={`page-title ${newsreader.className}`}>
+        <h1
+          className={`page-title text-[2rem] leading-[1.12] sm:text-6xl sm:leading-tight ${newsreader.className}`}
+        >
           Das Assistenzarzt Ranking
         </h1>
-        <h2 className="mt-4 text-xl leading-snug font-normal text-[#4a443c] sm:text-2xl">
+        <h2 className="mt-2.5 text-base leading-snug font-normal text-[#4a443c] sm:mt-4 sm:text-2xl">
           <span>Ärzte helfen Ärzten</span>
           <span className="mx-2 text-muted-foreground/60" aria-hidden="true">
-            —
+            -
           </span>
           <span>für eine faire Facharztweiterbildung</span>
         </h2>
@@ -113,25 +115,25 @@ export default function Home() {
 
       <section
         aria-label="Landing page content"
-        className="mt-14 grid grid-cols-1 gap-5 md:grid-cols-2"
+        className="mt-8 grid grid-cols-1 gap-8 sm:mt-14 md:grid-cols-2 md:gap-5"
       >
         {landingBlocks.map((block) => (
           <article
             key={block.title}
-            className="flex min-h-64 flex-col justify-between py-4 text-foreground md:px-4"
+            className="flex flex-col justify-between text-foreground md:min-h-64 md:px-4 md:py-4"
           >
             <div className="flex flex-1 flex-col">
-              <h3 className="text-2xl leading-tight font-semibold tracking-normal text-foreground">
+              <h3 className="text-xl leading-tight font-semibold tracking-normal text-foreground sm:text-2xl">
                 {block.title}
               </h3>
-              <p className="mt-3 max-w-[38ch] flex-1 text-base leading-relaxed font-normal text-[#4a443c]">
+              <p className="mt-2 max-w-[38ch] flex-1 text-[15px] leading-snug font-normal text-[#4a443c] sm:mt-3 sm:text-base sm:leading-relaxed">
                 {block.body}
               </p>
             </div>
             <PressButton
               href={block.href}
               tone={block.tone}
-              className="mt-10 gap-2.5 self-center sm:gap-3"
+              className="mt-5 gap-2.5 self-center sm:mt-10 sm:gap-3"
             >
               {block.icon}
               {block.button}
