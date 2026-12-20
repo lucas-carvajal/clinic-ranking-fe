@@ -82,7 +82,8 @@ export function SubmitSuccessView() {
           <PressButton
             href={FEEDBACK_HREF}
             tone="surface"
-            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:w-auto sm:text-base"
+            size="md"
+            className="w-full sm:w-auto"
           >
             Feedback geben!
           </PressButton>
@@ -218,7 +219,8 @@ function SentState({
       <div className="mt-6 flex flex-col items-center">
         <PressButton
           tone="neutral"
-          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+          size="md"
+          className="w-full"
           disabled={!unlocked}
           aria-disabled={unlocked ? undefined : true}
           onClick={onMissingEmail}
@@ -302,7 +304,8 @@ function CheckAddressState({
       <div className="mt-6 flex flex-col gap-3">
         <PressButton
           tone="neutral"
-          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+          size="md"
+          className="w-full"
           disabled={submitting}
           onClick={confirm}
         >
@@ -317,7 +320,8 @@ function CheckAddressState({
         </PressButton>
         <PressButton
           tone="surface"
-          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+          size="md"
+          className="w-full"
           disabled={submitting}
           onClick={onWrong}
         >
@@ -358,7 +362,8 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
           <PressButton
             href={SUPPORT_MAILTO}
             tone="neutral"
-            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+            size="md"
+            className="w-full"
           >
             E-Mail an Support
           </PressButton>
@@ -375,7 +380,8 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
           <PressButton
             href="/app/submit"
             tone="surface"
-            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+            size="md"
+            className="w-full"
           >
             Neu einreichen
           </PressButton>

@@ -148,7 +148,7 @@ export function SubmitForm() {
             <div className="flex items-center justify-between gap-4">
               <PressButton
                 tone="surface"
-                className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
+                size="md"
                 onClick={handlePrev}
                 disabled={currentStep === 1}
               >
@@ -160,17 +160,13 @@ export function SubmitForm() {
               </span>
 
               {currentStep < TOTAL_STEPS ? (
-                <PressButton
-                  tone="neutral"
-                  className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
-                  onClick={handleNext}
-                >
+                <PressButton tone="neutral" size="md" onClick={handleNext}>
                   Weiter
                 </PressButton>
               ) : (
                 <PressButton
                   tone="neutral"
-                  className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
+                  size="md"
                   disabled={submitMutation.isPending}
                   onClick={handleSubmitAttempt}
                 >

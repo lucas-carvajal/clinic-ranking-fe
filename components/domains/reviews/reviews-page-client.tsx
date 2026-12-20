@@ -172,7 +172,8 @@ export function ReviewsPageClient() {
           <p>{uiError.message}</p>
           <PressButton
             tone="neutral"
-            className="mt-3 h-10 min-w-0 px-5 text-sm sm:h-10 sm:text-sm"
+            size="sm"
+            className="mt-3"
             onClick={pager.refresh}
           >
             Aktualisieren

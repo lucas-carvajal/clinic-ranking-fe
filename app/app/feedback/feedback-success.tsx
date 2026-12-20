@@ -18,7 +18,8 @@ export function FeedbackSuccess() {
             <PressButton
               href="/app/feedback"
               tone="neutral"
-              className="h-12 w-full min-w-0 px-6 text-base sm:h-12 sm:text-lg"
+              size="md"
+              className="h-12 w-full text-base sm:text-lg"
             >
               Weiteres Feedback geben
             </PressButton>

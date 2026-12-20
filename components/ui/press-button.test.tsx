@@ -59,4 +59,15 @@ describe("PressButton", () => {
     expect(secondary.className).toContain("--press-disabled-fill");
     expect(secondary).toBeDisabled();
   });
+
+  it("supports hero, md, and sm size presets", () => {
+    render(
+      <>
+        <PressButton size="md">Mittel</PressButton>
+        <PressButton size="sm">Klein</PressButton>
+      </>,
+    );
+    expect(screen.getByRole("button", { name: "Mittel" }).className).toContain("h-11");
+    expect(screen.getByRole("button", { name: "Klein" }).className).toContain("h-10");
+  });
 });

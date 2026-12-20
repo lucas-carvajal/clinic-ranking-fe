@@ -44,9 +44,10 @@ function SubmitFeedbackButton() {
   return (
     <PressButton
       tone="neutral"
+      size="md"
       type="submit"
       disabled={pending}
-      className="h-12 w-full min-w-0 px-6 text-base sm:h-12 sm:text-lg"
+      className="h-12 w-full text-base sm:text-lg"
     >
       {pending ? "Wird gesendet…" : "Feedback absenden"}
     </PressButton>

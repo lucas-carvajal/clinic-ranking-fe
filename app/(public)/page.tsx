@@ -104,7 +104,7 @@ export default function Home() {
         >
           Das Assistenzarzt Ranking
         </h1>
-        <h2 className="mt-2.5 text-base leading-snug font-normal text-[#4a443c] sm:mt-4 sm:text-2xl">
+        <h2 className="mt-2.5 text-base leading-snug font-normal text-foreground-secondary sm:mt-4 sm:text-2xl">
           <span>Ärzte helfen Ärzten</span>
           <span className="mx-2 text-muted-foreground/60" aria-hidden="true">
             -
@@ -126,7 +126,7 @@ export default function Home() {
               <h3 className="text-xl leading-tight font-semibold tracking-normal text-foreground sm:text-2xl">
                 {block.title}
               </h3>
-              <p className="mt-2 max-w-[38ch] flex-1 text-[15px] leading-snug font-normal text-[#4a443c] sm:mt-3 sm:text-base sm:leading-relaxed">
+              <p className="mt-2 max-w-[38ch] flex-1 text-[15px] leading-snug font-normal text-foreground-secondary sm:mt-3 sm:text-base sm:leading-relaxed">
                 {block.body}
               </p>
             </div>

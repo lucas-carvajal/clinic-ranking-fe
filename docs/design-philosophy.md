@@ -43,7 +43,8 @@ This document is the **single source of truth** for intentional visual design in
 | `.page-title` | Single hero `<h1>` on key landing moments — `text-brand-red`, responsive scale. |
 | `.section-title` | Marketing / section `<h2>`–`<h3>` blocks — `text-brand-mint`. Also used by `PlaceholderPage` titles. |
 | `text-foreground` | Primary body and headings where brand colors aren’t needed. |
-| `text-muted-foreground` | Supporting copy, descriptions. |
+| `text-foreground-secondary` | Editorial body copy & hero subtitles (`--foreground-secondary`, `#4a443c`) — softer than black ink, higher contrast than `--text-muted`. |
+| `text-muted-foreground` | Supporting copy, descriptions, captions. |
 
 ---
 
@@ -77,10 +78,12 @@ Built-in `tone` presets:
 - **`neutral`**: warm charcoal fill (`--press-neutral-fill`, `#2c2925`) with deep border/lip (`--press-neutral-shadow`, `#161412`) and white label — active pagination page and primary form navigation (`Weiter`, `Abschicken`).
 - **`surface`**: warm ivory fill (`--press-surface-fill`, `#fffdfa`), hover tint (`#f7f3eb`), taupe border (`#cbc2b1`) and lip (`#b3a892`), flat muted disabled state (`#ece8dd` fill, `#ded8cc` border, `#a8a091` text) — inactive pagination buttons and secondary form navigation (`Zurück`).
 
+Built-in `size` presets: `"hero"` (default, landing CTAs), `"md"` (`h-11`, header & form actions), and `"sm"` (`h-10`, compact inline actions).
+
 ```tsx
-<PressButton href="/app/reviews">Bewertungen Ansehen</PressButton>
-<PressButton tone="neutral" onClick={handleNext}>Weiter</PressButton>
-<PressButton tone="surface" onClick={handlePrev}>Zurück</PressButton>
+<PressButton href="/app/reviews">Bewertungen ansehen</PressButton>
+<PressButton tone="neutral" size="md" onClick={handleNext}>Weiter</PressButton>
+<PressButton tone="surface" size="md" onClick={handlePrev}>Zurück</PressButton>
 <PressButton onClick={handleSave} fillColor="#087366" shadowColor="#05473f">
   Speichern
 </PressButton>

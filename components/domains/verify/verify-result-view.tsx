@@ -79,11 +79,7 @@ function VerifyCard({
           <p className="text-muted-foreground text-lg leading-relaxed">{body}</p>
         </div>
 
-        <PressButton
-          href="/"
-          tone="surface"
-          className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:text-base"
-        >
+        <PressButton href="/" tone="surface" size="md">
           Zur Startseite
         </PressButton>
       </div>

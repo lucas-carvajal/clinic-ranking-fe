@@ -7,6 +7,7 @@
 :root {
   --background: #f4f1e9;
   --foreground: #0a0a0a;
+  --foreground-secondary: #4a443c;
   --brand-red: #c8102e;
   --brand-red-shadow: #81132b;
   --press-neutral-fill: #2c2925;
@@ -73,6 +74,7 @@
   --color-cream-surface: var(--cream-surface);
   --color-surface-lifted: var(--surface-lifted);
   --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-brand-red: var(--brand-red);
@@ -181,7 +183,31 @@
   }
 }
 
-/* Keep the header stationary while the old and new pages fade in sequence. */
+/* Keep the header stationary above transitioning content and avoid root crossfade ghosting. */
+::view-transition-group(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(site-header) {
+  opacity: 0;
+}
+
 ::view-transition-group(*.header-content) {
   animation: none;
 }
@@ -198,6 +224,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(site-header) {
+    animation: header-content-fade 160ms ease-out reverse both;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: header-content-fade 160ms ease-out both;
+  }
+
   ::view-transition-old(*.header-content) {
     animation: header-content-fade 120ms ease-in reverse both;
   }

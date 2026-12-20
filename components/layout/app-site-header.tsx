@@ -112,7 +112,10 @@ export function AppSiteHeader() {
 
   return (
     <>
-      <header className="border-border bg-background/95 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-sm">
+      <header
+        className="border-border bg-background/95 fixed inset-x-0 top-0 z-50 border-b backdrop-blur-sm"
+        style={{ viewTransitionName: "site-header" }}
+      >
         <nav
           aria-label="Hauptnavigation"
           className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8"
@@ -137,10 +140,7 @@ export function AppSiteHeader() {
             </div>
           </div>
           <div className="hidden md:block">
-            <PressButton
-              href="/app/submit"
-              className="sm:h-11 sm:min-w-0 sm:px-6"
-            >
+            <PressButton href="/app/submit" size="md">
               Bewerten
             </PressButton>
           </div>
@@ -222,13 +222,14 @@ export function AppSiteHeader() {
               />
             ))}
             <hr className="border-border border-t" />
-            <PressButton
-              href="/app/submit"
-              onNavigate={() => setMobileOpen(false)}
-              className="h-14 w-full text-lg"
-            >
-              Bewerten
-            </PressButton>
+            <div onClick={() => setMobileOpen(false)}>
+              <PressButton
+                href="/app/submit"
+                className="h-14 w-full text-lg"
+              >
+                Bewerten
+              </PressButton>
+            </div>
           </div>
         </div>
       ) : null}
