@@ -4,7 +4,7 @@ import { LegalPageShell } from "@/components/legal/legal-page-shell";
 
 export const metadata: Metadata = {
   title: "Impressum",
-  description: "Impressum und Anbieterkennzeichnung des Assistenz Arzt Ranking.",
+  description: "Impressum und Anbieterkennzeichnung des Assistenzarzt Ranking.",
   alternates: { canonical: "/legal/imprint" },
 };
 

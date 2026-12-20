@@ -7,17 +7,17 @@ const newsreader = Newsreader({ subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "Startseite",
   description:
-    "Das Assistenz Arzt Ranking: Finde das richtige Krankenhaus für deine Facharztweiterbildung und teile deine Erfahrungen mit anderen Ärzten.",
+    "Das Assistenzarzt Ranking: Finde das richtige Krankenhaus für deine Facharztweiterbildung und teile deine Erfahrungen mit anderen Ärzten.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Assistenz Arzt Ranking",
+    title: "Assistenzarzt Ranking",
     description:
       "Ärzte helfen Ärzten: Finde das richtige Krankenhaus für deine Facharztweiterbildung.",
     url: "/",
     type: "website",
   },
   twitter: {
-    title: "Assistenz Arzt Ranking",
+    title: "Assistenzarzt Ranking",
     description:
       "Ärzte helfen Ärzten: Finde das richtige Krankenhaus für deine Facharztweiterbildung.",
   },
@@ -100,11 +100,14 @@ export default function Home() {
     <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-16 sm:px-8 lg:px-10">
       <section className="max-w-4xl">
         <h1 className={`page-title ${newsreader.className}`}>
-          Das Assistenz Arzt Ranking
+          Das Assistenzarzt Ranking
         </h1>
-        <h2 className="mt-6 text-2xl leading-tight font-medium text-foreground sm:text-4xl">
-          <span className="block">Ärzte helfen Ärzten</span>
-          <span className="block">Für eine faire Facharztweiterbildung</span>
+        <h2 className="mt-4 text-xl leading-snug font-normal text-[#4a443c] sm:text-2xl">
+          <span>Ärzte helfen Ärzten</span>
+          <span className="mx-2 text-muted-foreground/60" aria-hidden="true">
+            —
+          </span>
+          <span>für eine faire Facharztweiterbildung</span>
         </h2>
       </section>
 

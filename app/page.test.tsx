@@ -11,7 +11,7 @@ describe("Home", () => {
     render(<Home />);
 
     expect(
-      screen.getByRole("heading", { name: "Das Assistenz Arzt Ranking" }),
+      screen.getByRole("heading", { name: "Das Assistenzarzt Ranking" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Ärzte helfen Ärzten")).toBeInTheDocument();
     const reportLink = screen.getByRole("link", { name: "Anonym berichten" });

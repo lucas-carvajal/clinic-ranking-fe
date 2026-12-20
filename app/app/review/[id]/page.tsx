@@ -16,8 +16,8 @@ export async function generateMetadata({
   if (result.status !== "ok") {
     return {
       title: "Bewertung",
-      openGraph: { title: "Bewertung | Assistenz Arzt Ranking", type: "article" },
-      twitter: { title: "Bewertung | Assistenz Arzt Ranking" },
+      openGraph: { title: "Bewertung | Assistenzarzt Ranking", type: "article" },
+      twitter: { title: "Bewertung | Assistenzarzt Ranking" },
     };
   }
 
@@ -30,13 +30,13 @@ export async function generateMetadata({
     description,
     alternates: { canonical: `/app/review/${id}` },
     openGraph: {
-      title: `${title} | Assistenz Arzt Ranking`,
+      title: `${title} | Assistenzarzt Ranking`,
       description,
       url: `/app/review/${id}`,
       type: "article",
     },
     twitter: {
-      title: `${title} | Assistenz Arzt Ranking`,
+      title: `${title} | Assistenzarzt Ranking`,
       description,
     },
   };
@@ -91,7 +91,7 @@ export default async function AppReviewDetailPage({ params }: AppReviewDetailPag
         bestRating: 1,
         worstRating: 6,
       },
-      publisher: { "@type": "Organization", name: "Assistenz Arzt Ranking" },
+      publisher: { "@type": "Organization", name: "Assistenzarzt Ranking" },
     };
     return (
       <>

@@ -1,4 +1,4 @@
-# Design philosophy — Assistenz Arzt Ranking (frontend)
+# Design philosophy — Assistenzarzt Ranking (frontend)
 
 This document is the **single source of truth** for intentional visual design in `clinic-ranking-fe`. When changing look-and-feel, **update this file first**, then implement in tokens (`app/globals.css`), primitives (`components/ui/*`), and feature layouts.
 

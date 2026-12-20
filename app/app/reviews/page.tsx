@@ -73,13 +73,13 @@ export async function generateMetadata({ searchParams }: ReviewsPageProps): Prom
     alternates: { canonical },
     ...(noIndex ? { robots: { index: false, follow: true } } : {}),
     openGraph: {
-      title: "Alle Bewertungen | Assistenz Arzt Ranking",
+      title: "Alle Bewertungen | Assistenzarzt Ranking",
       description: baseDescription,
       url: canonical,
       type: "website",
     },
     twitter: {
-      title: "Alle Bewertungen | Assistenz Arzt Ranking",
+      title: "Alle Bewertungen | Assistenzarzt Ranking",
       description: baseDescription,
     },
   };
