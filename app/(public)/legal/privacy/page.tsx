@@ -70,7 +70,7 @@ export default function LegalPrivacyPage() {
         <h2>6. Cookies</h2>
         <p>
           Diese Website verwendet Cookies. Cookies sind kleine Textdateien, die
-          auf Ihrem Rechner abgelegt werden und die Ihr Browser speichern. Sie
+          auf Ihrem Rechner abgelegt werden und die Ihr Browser speichert. Sie
           dienen dazu, unser Angebot nutzerfreundlicher zu machen.
         </p>
       </section>

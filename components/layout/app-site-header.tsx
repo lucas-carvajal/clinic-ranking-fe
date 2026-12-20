@@ -36,7 +36,7 @@ function NavLink({
       aria-current={active ? "page" : undefined}
       transitionTypes={!active && isHeaderNavPath(pathname) ? ["header-nav"] : undefined}
       className={cn(
-        "relative block w-fit motion-safe:transition-colors motion-safe:duration-200",
+        "relative block w-fit select-none motion-safe:transition-[color,transform] motion-safe:duration-150 motion-safe:ease-out active:translate-y-[1.5px] active:scale-[0.95] active:duration-75",
         onSelect ? "mx-auto text-3xl font-bold" : "text-base font-medium",
         active ? "text-foreground" : "text-muted-foreground hover:text-foreground",
       )}

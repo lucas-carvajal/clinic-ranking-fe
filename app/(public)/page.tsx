@@ -1,4 +1,3 @@
-import { SquarePen } from "lucide-react";
 import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
 import { PressButton } from "@/components/ui/press-button";
@@ -26,16 +25,54 @@ export const metadata: Metadata = {
 
 const landingBlocks = [
   {
-    title: "Helfe anderen die richtige Entscheidung zu treffen ❤️",
-    body: "Berichte von deiner Facharztweiterbildung und helfe in nur 5 Minuten über 5000 Ärzten bei der Entscheidung zur richtigen Weiterbildung!",
-    button: "Jetzt Berichten",
-    icon: <SquarePen aria-hidden="true" className="size-4.5 sm:size-5" />,
+    title: "Hilf anderen, die richtige Entscheidung zu treffen ❤️",
+    body: (
+      <>
+        Berichte anonym von deiner Facharztweiterbildung und hilf{" "}
+        <strong className="font-semibold text-foreground">
+          in nur 5 Minuten
+        </strong>{" "}
+        über 5.000 Assistenzärzten bei der Entscheidung zur richtigen
+        Weiterbildung!
+      </>
+    ),
+    button: "Anonym berichten",
+    tone: "brand" as const,
+    icon: (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        className="size-5.5 sm:size-6"
+        fill="currentColor"
+      >
+        <g transform="translate(11.5 10) rotate(45)">
+          <path d="M-2.7 -4.8V-6.2A1.4 1.4 0 0 1 -1.3 -7.6H1.3A1.4 1.4 0 0 1 2.7 -6.2V-4.8Z" />
+          <path d="M-2.7 -3.2H2.7V3.8L0.55 8.1Q0 8.9 -0.55 8.1L-2.7 3.8Z" />
+        </g>
+        <path
+          d="M10.5 19.8Q12 18.3 13.5 19.6T16.5 19.6T19.5 19.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+        />
+      </svg>
+    ),
     href: "/app/submit",
   },
   {
     title: "Finde das richtige Krankenhaus für deine Weiterbildung 🏥",
-    body: "Informiere dich wo du am besten die nächsten 5 Jahre verbringst und dich für deinen Facharzt ausbilden lässt!",
-    button: "Bewertungen Ansehen",
+    body: (
+      <>
+        Informiere dich, wo du am besten{" "}
+        <strong className="font-semibold text-foreground">
+          die nächsten 5 Jahre
+        </strong>{" "}
+        verbringst und dich für deinen Facharzt ausbilden lässt!
+      </>
+    ),
+    button: "Bewertungen ansehen",
+    tone: "neutral" as const,
     icon: (
       <svg
         aria-hidden="true"
@@ -80,14 +117,17 @@ export default function Home() {
             key={block.title}
             className="flex min-h-64 flex-col justify-between py-4 text-foreground md:px-4"
           >
-            <div>
-              <h3 className="section-title">{block.title}</h3>
-              <p className="mt-5 text-base leading-7 text-muted-foreground">
+            <div className="flex flex-1 flex-col">
+              <h3 className="text-2xl leading-tight font-semibold tracking-normal text-foreground">
+                {block.title}
+              </h3>
+              <p className="mt-3 max-w-[38ch] flex-1 text-base leading-relaxed font-normal text-[#4a443c]">
                 {block.body}
               </p>
             </div>
             <PressButton
               href={block.href}
+              tone={block.tone}
               className="mt-10 gap-2.5 self-center sm:gap-3"
             >
               {block.icon}

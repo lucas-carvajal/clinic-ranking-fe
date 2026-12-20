@@ -66,9 +66,9 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
 
       {/* Veröffentlichungsdatum */}
       <div className="space-y-2 border-t border-border pt-6">
-        <h3 className="text-base font-semibold">Datum der Freigabe <span className="text-muted-foreground font-normal text-sm">(Optional)</span></h3>
+        <h3 className="text-base font-semibold">Datum der Freigabe <span className="text-muted-foreground font-normal text-sm">(optional)</span></h3>
         <p className="text-sm text-muted-foreground">
-          Du willst, dass deine Bewertung erst nach einem bestimmten Datum sichtbar wird? Dann gebe es hier an.
+          Du willst, dass deine Bewertung erst nach einem bestimmten Datum sichtbar wird? Dann gib es hier an.
         </p>
         <Label htmlFor="publishAtDate" className="sr-only">Freigabedatum</Label>
         <Controller
@@ -89,21 +89,21 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
       <div className="space-y-3 border-t border-border pt-6">
         <div>
           <h3 className="text-base font-semibold">
-            Krankenhaus Email für Verifikation <span className="text-destructive">*</span>
+            Krankenhaus-E-Mail zur Verifikation <span className="text-destructive">*</span>
           </h3>
           <p className="mt-1 text-sm text-muted-foreground">
-            Um zu Verifizieren, dass du an dem Krankenhaus arbeitest, gebe bitte deine Krankenhaus
-            Email Adresse an.
+            Um zu verifizieren, dass du an dem Krankenhaus arbeitest, gib bitte deine
+            Krankenhaus-E-Mail-Adresse an.
             <br />
-            Wenn du nicht mehr an dem Krankenhaus arbeitest, gebe eine andere Email Adresse an und
+            Wenn du nicht mehr an dem Krankenhaus arbeitest, gib eine andere E-Mail-Adresse an und
             wir werden uns mit dir in Verbindung setzen.
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            ⚠️ Dies dient ausschließlich dem Schutz vor Fake Bewertungen und wird niemals
+            ⚠️ Dies dient ausschließlich dem Schutz vor Fake-Bewertungen und wird niemals
             veröffentlicht.
           </p>
         </div>
-        <Label htmlFor="email">Email Adresse</Label>
+        <Label htmlFor="email">E-Mail-Adresse</Label>
         <Input
           id="email"
           type="email"
