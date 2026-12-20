@@ -39,4 +39,24 @@ describe("PressButton", () => {
     expect(button).toHaveAttribute("type", "submit");
     expect(button).toBeDisabled();
   });
+
+  it("applies neutral and surface tone tokens", () => {
+    render(
+      <>
+        <PressButton tone="neutral">Weiter</PressButton>
+        <PressButton tone="surface" disabled>
+          Zurück
+        </PressButton>
+      </>,
+    );
+    const primary = screen.getByRole("button", { name: "Weiter" });
+    const secondary = screen.getByRole("button", { name: "Zurück" });
+
+    expect(primary.className).toContain("--press-neutral-fill");
+    expect(primary.className).toContain("--press-neutral-shadow");
+    expect(secondary.className).toContain("--press-surface-fill");
+    expect(secondary.className).toContain("--press-surface-shadow");
+    expect(secondary.className).toContain("--press-disabled-fill");
+    expect(secondary).toBeDisabled();
+  });
 });

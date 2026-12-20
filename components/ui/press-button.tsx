@@ -3,8 +3,19 @@ import type { ComponentProps, CSSProperties, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+export type PressButtonTone = "brand" | "neutral" | "surface";
+
+const toneClasses: Record<PressButtonTone, string> = {
+  brand: "",
+  neutral:
+    "[--press-fill:var(--press-neutral-fill,#2c2925)] [--press-hover:var(--press-neutral-hover,#38342f)] [--press-shadow:var(--press-neutral-shadow,#161412)] text-white",
+  surface:
+    "[--press-fill:var(--press-surface-fill,#fffdfa)] [--press-hover:var(--press-surface-hover,#f7f3eb)] [--press-border:var(--press-surface-border,#cbc2b1)] [--press-shadow:var(--press-surface-shadow,#b3a892)] [--press-active-fill:var(--press-surface-active,#efe9dc)] text-[color:var(--press-neutral-fill,#2c2925)] disabled:opacity-100 disabled:bg-[color:var(--press-disabled-fill,#ece8dd)] disabled:border-[color:var(--press-disabled-border,#ded8cc)] disabled:text-[color:var(--press-disabled-text,#a8a091)]",
+};
+
 export type PressButtonProps = {
   children: ReactNode;
+  tone?: PressButtonTone;
   fillColor?: string;
   /** Also used for the outline and pressed fill. */
   shadowColor?: string;
@@ -14,6 +25,7 @@ export type PressButtonProps = {
 );
 
 export function PressButton({
+  tone = "brand",
   fillColor,
   shadowColor,
   className,
@@ -22,12 +34,13 @@ export function PressButton({
 }: PressButtonProps) {
   const colors = {
     ...style,
-    "--press-fill": fillColor,
-    "--press-shadow": shadowColor,
+    ...(fillColor !== undefined ? { "--press-fill": fillColor } : {}),
+    ...(shadowColor !== undefined ? { "--press-shadow": shadowColor } : {}),
   } satisfies CSSProperties & Record<`--${string}`, string | undefined>;
 
   const classes = cn(
     "h-12 min-w-48 px-8 text-base sm:h-14 sm:min-w-56 sm:px-10 sm:text-lg",
+    toneClasses[tone],
     className,
   );
 

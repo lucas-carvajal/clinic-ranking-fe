@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import { Spinner } from "@/components/ui/spinner";
 import { defaultFormState, type ReviewFormState } from "@/lib/domains/submit/schema";
 import {
@@ -146,29 +146,31 @@ export function SubmitForm() {
             )}
 
             <div className="flex items-center justify-between gap-4">
-              <Button
-                type="button"
-                variant="outline"
+              <PressButton
+                tone="surface"
+                className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
                 onClick={handlePrev}
                 disabled={currentStep === 1}
               >
                 Zurück
-              </Button>
+              </PressButton>
 
               <span className="text-sm text-muted-foreground">
                 {currentStep} / {TOTAL_STEPS}
               </span>
 
               {currentStep < TOTAL_STEPS ? (
-                <Button
-                  type="button"
+                <PressButton
+                  tone="neutral"
+                  className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
                   onClick={handleNext}
                 >
                   Weiter
-                </Button>
+                </PressButton>
               ) : (
-                <Button
-                  type="button"
+                <PressButton
+                  tone="neutral"
+                  className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:min-w-0 sm:px-6 sm:text-base"
                   disabled={submitMutation.isPending}
                   onClick={handleSubmitAttempt}
                 >
@@ -180,7 +182,7 @@ export function SubmitForm() {
                   ) : (
                     "Abschicken"
                   )}
-                </Button>
+                </PressButton>
               )}
             </div>
           </div>

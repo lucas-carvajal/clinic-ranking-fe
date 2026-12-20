@@ -1,7 +1,6 @@
 import { Check, X } from "lucide-react";
-import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import type { ConsumeVerificationResult } from "@/lib/domains/verify/consume-result";
 import {
   VERIFY_DEAD_LINK_BODY,
@@ -80,9 +79,13 @@ function VerifyCard({
           <p className="text-muted-foreground text-lg leading-relaxed">{body}</p>
         </div>
 
-        <Button asChild variant="outline" size="lg">
-          <Link href="/">Zur Startseite</Link>
-        </Button>
+        <PressButton
+          href="/"
+          tone="surface"
+          className="h-11 min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+        >
+          Zur Startseite
+        </PressButton>
       </div>
     </div>
   );

@@ -70,16 +70,23 @@ Use the red `PressButton` for “Bewerten” in the desktop header and mobile me
 
 ### PressButton
 
-Import `PressButton` from `@/components/ui/press-button`. It wraps the shared brand variant. Use `href` for navigation and `onClick` in a Client Component for an action. Actions default to `type="button"`. Set `type="submit"` for form submission.
+Import `PressButton` from `@/components/ui/press-button`. It wraps the shared tactile pill variant (`variant="brand"`). Use `href` for navigation and `onClick` in a Client Component for an action. Actions default to `type="button"`. Set `type="submit"` for form submission.
+
+Built-in `tone` presets:
+- **`brand`** (default): red fill (`--brand-red`, `#c8102e`) with burgundy border/lip (`--brand-red-shadow`, `#81132b`) — landing CTAs and header “Bewerten”.
+- **`neutral`**: warm charcoal fill (`--press-neutral-fill`, `#2c2925`) with deep border/lip (`--press-neutral-shadow`, `#161412`) and white label — active pagination page and primary form navigation (`Weiter`, `Abschicken`).
+- **`surface`**: warm ivory fill (`--press-surface-fill`, `#fffdfa`), hover tint (`#f7f3eb`), taupe border (`#cbc2b1`) and lip (`#b3a892`), flat muted disabled state (`#ece8dd` fill, `#ded8cc` border, `#a8a091` text) — inactive pagination buttons and secondary form navigation (`Zurück`).
 
 ```tsx
 <PressButton href="/app/reviews">Bewertungen Ansehen</PressButton>
+<PressButton tone="neutral" onClick={handleNext}>Weiter</PressButton>
+<PressButton tone="surface" onClick={handlePrev}>Zurück</PressButton>
 <PressButton onClick={handleSave} fillColor="#087366" shadowColor="#05473f">
   Speichern
 </PressButton>
 ```
 
-Both colors accept CSS color values. Choose colors that keep the white label readable in both states. The shadow color also sets the outline and pressed fill.
+Custom `fillColor` / `shadowColor` props still accept any CSS color values and override the tone tokens.
 
 ---
 

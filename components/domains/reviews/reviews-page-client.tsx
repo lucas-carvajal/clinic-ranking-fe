@@ -5,7 +5,7 @@ import { useCallback, useLayoutEffect, useMemo } from "react";
 
 import { ReviewsPagerControls } from "@/components/domains/reviews/reviews-pager-controls";
 import { ReviewsResults } from "@/components/domains/reviews/reviews-results";
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import { Combobox, type ComboboxOption } from "@/components/ui/combobox";
 import { Label } from "@/components/ui/label";
 import { CenteredSpinner } from "@/components/ui/spinner";
@@ -170,9 +170,13 @@ export function ReviewsPageClient() {
           role="alert"
         >
           <p>{uiError.message}</p>
-          <Button className="mt-3" type="button" onClick={pager.refresh}>
+          <PressButton
+            tone="neutral"
+            className="mt-3 h-10 min-w-0 px-5 text-sm sm:h-10 sm:text-sm"
+            onClick={pager.refresh}
+          >
             Aktualisieren
-          </Button>
+          </PressButton>
         </div>
       ) : null}
 

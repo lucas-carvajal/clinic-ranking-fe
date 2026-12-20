@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   useCallback,
   useEffect,
@@ -10,7 +9,7 @@ import {
 } from "react";
 import { Check, Info, Mail } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import { Spinner } from "@/components/ui/spinner";
 import {
   MISSING_EMAIL_UNLOCK_ANNOUNCEMENT,
@@ -80,14 +79,13 @@ export function SubmitSuccessView() {
             Wenn du Feedback zum Bewertungsprozess hast, lass es uns gerne
             wissen :)
           </p>
-          <Button
-            asChild
-            variant="outline"
-            size="lg"
-            className="w-full sm:w-auto"
+          <PressButton
+            href={FEEDBACK_HREF}
+            tone="surface"
+            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:w-auto sm:text-base"
           >
-            <Link href={FEEDBACK_HREF}>Feedback geben!</Link>
-          </Button>
+            Feedback geben!
+          </PressButton>
         </div>
       </div>
     </div>
@@ -218,15 +216,15 @@ function SentState({
         Keine E-Mail da? Schau bitte auch im Spam-Ordner nach.
       </p>
       <div className="mt-6 flex flex-col items-center">
-        <Button
-          type="button"
-          className="h-11 w-full rounded-lg"
+        <PressButton
+          tone="neutral"
+          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
           disabled={!unlocked}
           aria-disabled={unlocked ? undefined : true}
           onClick={onMissingEmail}
         >
           Ich habe keine E-Mail erhalten
-        </Button>
+        </PressButton>
         {!unlocked ? (
           <p className="text-foreground/64 mt-2 tabular-nums">
             {formatUnlockCountdown(remainingSec)}
@@ -302,9 +300,9 @@ function CheckAddressState({
       ) : null}
 
       <div className="mt-6 flex flex-col gap-3">
-        <Button
-          type="button"
-          className="h-11 w-full rounded-lg"
+        <PressButton
+          tone="neutral"
+          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
           disabled={submitting}
           onClick={confirm}
         >
@@ -316,17 +314,15 @@ function CheckAddressState({
           ) : (
             "Ja, die Adresse stimmt"
           )}
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="h-11 w-full rounded-lg"
+        </PressButton>
+        <PressButton
+          tone="surface"
+          className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
           disabled={submitting}
-          style={submitting ? { opacity: 0.5 } : undefined}
           onClick={onWrong}
         >
           Nein, die Adresse ist falsch
-        </Button>
+        </PressButton>
       </div>
 
       <button
@@ -359,9 +355,13 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
             Schick uns eine E-Mail an {SUPPORT_EMAIL} und nenne uns die richtige
             Adresse. Wir ändern sie dann bei deiner Bewertung.
           </p>
-          <Button asChild className="h-11 w-full rounded-lg">
-            <a href={SUPPORT_MAILTO}>E-Mail an Support</a>
-          </Button>
+          <PressButton
+            href={SUPPORT_MAILTO}
+            tone="neutral"
+            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+          >
+            E-Mail an Support
+          </PressButton>
         </div>
         <div className="border-border rounded-xl border p-5">
           <h2 className="text-foreground mb-2 text-lg font-semibold">
@@ -372,9 +372,13 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
             einreichen. Dabei entsteht eine neue Bewertung. Die bisherige bleibt
             eingereicht.
           </p>
-          <Button asChild variant="outline" className="h-11 w-full rounded-lg">
-            <Link href="/app/submit">Neu einreichen</Link>
-          </Button>
+          <PressButton
+            href="/app/submit"
+            tone="surface"
+            className="h-11 w-full min-w-0 px-6 text-sm sm:h-11 sm:text-base"
+          >
+            Neu einreichen
+          </PressButton>
         </div>
       </div>
       <button
