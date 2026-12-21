@@ -88,6 +88,7 @@ export function ReviewDetailView({
   listLabel = "Alle Bewertungen",
   detailCrumbLabel = "Details",
   showBreadcrumb = true,
+  showSummary = true,
 }: Readonly<{
   review: ReviewDetail;
   /** When embedded in admin, point back to the admin list instead of public reviews. */
@@ -96,12 +97,16 @@ export function ReviewDetailView({
   detailCrumbLabel?: string;
   /** Hide when a parent already renders breadcrumbs (e.g. admin detail page). */
   showBreadcrumb?: boolean;
+  /** Hide when a parent already renders the Kurzfazit (e.g. admin moderation card). */
+  showSummary?: boolean;
 }>) {
   const rotationLabels = labelsFor([...ROTATION_OPTIONS], review.rotations);
   const surgeryRoleLabels = labelsFor([...SURGERY_ROLE_OPTIONS], review.surgeryRoles);
   const trainingLabels = labelsFor([...TRAINING_QUALITY_OPTIONS], review.trainingQuality);
   const structureLabels = labelsFor([...WORK_STRUCTURE_OPTIONS], review.workStructure);
   const atmosphereLabels = labelsFor([...WORK_ATMOSPHERE_OPTIONS], review.workAtmosphere);
+
+  const summaryText = review.summary?.trim() || null;
 
   const overtimeType = review.overtimeCompensationType?.trim();
   const overtimeLabel =
@@ -129,6 +134,20 @@ export function ReviewDetailView({
           Bewertung vom {formatDetailDate(review.dateTime)}
         </p>
       </header>
+
+      {showSummary && summaryText ? (
+        <section
+          aria-label="Kurzfazit"
+          className="border-border bg-surface-lifted mb-4 rounded-lg border border-l-4 border-l-brand-mint px-6 py-4 shadow-sm"
+        >
+          <p className="text-muted-foreground mb-1 text-xs font-medium uppercase tracking-wide">
+            Kurzfazit
+          </p>
+          <p className="text-foreground text-lg font-medium leading-snug">
+            {summaryText}
+          </p>
+        </section>
+      ) : null}
 
       <SectionCard title="Überblick">
         <div className="flex flex-col gap-6 md:flex-row md:items-start">

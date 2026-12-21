@@ -39,6 +39,7 @@ const validSubmit = {
   gradeFamilyFriendliness: 4,
   totalGrade: 3,
   wouldRecommendHospital: true,
+  summary: "Tolles Team und strukturierte Einarbeitung auf Station.",
   textReviewTraining: "Gut",
   textReviewApplication: "Schnell",
   publishAtDate: null,
@@ -96,5 +97,48 @@ describe("submit contracts", () => {
         backendAddedField: "ignored",
       }).state,
     ).toBe("Bayern");
+  });
+
+  it("trims summary and enforces non-empty max 140 Unicode codepoints", () => {
+    expect(
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        summary: "  Gute Weiterbildung mit klaren Strukturen.  ",
+      }).summary,
+    ).toBe("Gute Weiterbildung mit klaren Strukturen.");
+
+    expect(
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        summary: "ä".repeat(140),
+      }).summary,
+    ).toBe("ä".repeat(140));
+
+    expect(() =>
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        summary: "   ",
+      }),
+    ).toThrow();
+
+    expect(() =>
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        summary: "ä".repeat(141),
+      }),
+    ).toThrow();
+  });
+
+  it("accepts empty or omitted textReviewTraining", () => {
+    expect(
+      reviewSubmitSchema.parse({
+        ...validSubmit,
+        textReviewTraining: "",
+      }).textReviewTraining,
+    ).toBe("");
+
+    const { textReviewTraining: _omitted, ...withoutTraining } = validSubmit;
+    void _omitted;
+    expect(reviewSubmitSchema.parse(withoutTraining).textReviewTraining).toBeUndefined();
   });
 });

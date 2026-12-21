@@ -18,7 +18,20 @@ describe("reviews contracts", () => {
           hospital: "Klinikum A",
           specialty: "Innere Medizin",
           totalGrade: 3,
+          summary: "Sehr kollegiales Team und gute Lehre.",
+          textSnippet: null,
           extraField: "ignored",
+        },
+        {
+          id: "550e8400-e29b-41d4-a716-446655440009",
+          dateTime: "2026-05-06T14:32:11.000Z",
+          state: "Bayern",
+          city: "Muenchen",
+          hospital: "Klinikum Legacy",
+          specialty: "Chirurgie",
+          totalGrade: 2,
+          summary: null,
+          textSnippet: "Aeltere Bewertung ohne Kurzfazit.",
         },
       ],
       pagination: {
@@ -28,6 +41,10 @@ describe("reviews contracts", () => {
     });
 
     expect(parsed.data[0].city).toBe("Muenchen");
+    expect(parsed.data[0].summary).toBe("Sehr kollegiales Team und gute Lehre.");
+    expect(parsed.data[0].textSnippet).toBeNull();
+    expect(parsed.data[1].summary).toBeNull();
+    expect(parsed.data[1].textSnippet).toBe("Aeltere Bewertung ohne Kurzfazit.");
     expect(parsed.pagination.nextCursor).toBeUndefined();
   });
 
@@ -90,11 +107,20 @@ describe("reviews contracts", () => {
       gradeFamilyFriendliness: 4,
       totalGrade: 3,
       wouldRecommendHospital: true,
-      textReviewTraining: "Gut",
+      summary: "Gute Ausbildung mit fairen Diensten.",
+      textReviewTraining: "",
       textReviewApplication: "Schnell",
       unknown: "ignored",
     });
     expect(detail.id).toBe("550e8400-e29b-41d4-a716-446655440001");
+    expect(detail.summary).toBe("Gute Ausbildung mit fairen Diensten.");
+    expect(detail.textReviewTraining).toBe("");
+
+    const legacyDetail = reviewDetailSchema.parse({
+      ...detail,
+      summary: null,
+    });
+    expect(legacyDetail.summary).toBeNull();
 
     expect(
       reviewSubmitResponseSchema.parse({

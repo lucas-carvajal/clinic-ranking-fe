@@ -67,9 +67,19 @@ export const adminReviewRequestColumns = [
   }),
   helper.accessor("hospital", {
     header: "Krankenhaus",
-    cell: ({ getValue }) => (
-      <span className="text-foreground font-medium">{getValue()}</span>
-    ),
+    cell: ({ row, getValue }) => {
+      const summaryText = row.original.summary?.trim();
+      return (
+        <div className="min-w-0 max-w-xs whitespace-normal">
+          <div className="text-foreground font-medium">{getValue()}</div>
+          {summaryText ? (
+            <p className="text-muted-foreground mt-0.5 line-clamp-2 text-xs leading-snug">
+              {summaryText}
+            </p>
+          ) : null}
+        </div>
+      );
+    },
   }),
   helper.accessor("totalGrade", {
     header: "Note",

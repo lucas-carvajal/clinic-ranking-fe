@@ -70,6 +70,7 @@ const baseRequest: ReviewRequest = {
   gradeWorkingConditions: 2,
   gradeFamilyFriendliness: 2,
   totalGrade: 2,
+  summary: "Tolles Team, gute Einarbeitung und faire Dienste.",
   textReviewTraining: "",
   textReviewApplication: "",
   email: "user@example.com",
@@ -214,5 +215,27 @@ describe("AdminReviewRequestDetailClient", () => {
     expect(screen.getByRole("heading", { name: "Moderation" })).toBeInTheDocument();
     expect(screen.queryByRole("list", { name: "Fortschritt" })).toBeNull();
     expect(screen.queryByText("Bestätigt (Link geklickt)")).toBeNull();
+  });
+
+  it("displays Kurzfazit in the moderation card when summary is present", () => {
+    render(<AdminReviewRequestDetailClient request={baseRequest} />);
+
+    expect(screen.getByText("Kurzfazit")).toBeInTheDocument();
+    expect(
+      screen.getByText("Tolles Team, gute Einarbeitung und faire Dienste."),
+    ).toBeInTheDocument();
+  });
+
+  it("shows a subtle muted note when summary is null for legacy requests", () => {
+    render(
+      <AdminReviewRequestDetailClient
+        request={{ ...baseRequest, summary: null }}
+      />,
+    );
+
+    expect(screen.getByText("Kurzfazit")).toBeInTheDocument();
+    expect(
+      screen.getByText("Kein Kurzfazit vorhanden (ältere Bewertung)"),
+    ).toBeInTheDocument();
   });
 });

@@ -1,16 +1,38 @@
 "use client";
 
 import Link from "next/link";
-import { Controller, type UseFormReturn } from "react-hook-form";
+import { Controller, useWatch, type UseFormReturn } from "react-hook-form";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { BooleanCombobox } from "@/components/domains/submit/boolean-combobox";
+import {
+  REVIEW_SUMMARY_MAX_LENGTH,
+  countUnicodeChars,
+} from "@/lib/contracts/submit.schema";
 import type { ReviewFormState } from "@/lib/domains/submit/schema";
+import { cn } from "@/lib/utils";
+
+const SUMMARY_APPROACHING_THRESHOLD = 120;
 
 export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }) {
+  const summaryValue =
+    useWatch({
+      control: form.control,
+      name: "summary",
+      defaultValue: "",
+    }) ?? "";
+  const summaryLength = countUnicodeChars(summaryValue);
+  const isSummaryOverLimit = summaryLength > REVIEW_SUMMARY_MAX_LENGTH;
+  const isSummaryApproaching =
+    !isSummaryOverLimit && summaryLength >= SUMMARY_APPROACHING_THRESHOLD;
+  const summaryError = form.formState.errors.summary?.message;
+  const summaryErrorMessage = isSummaryOverLimit
+    ? `Das Kurzfazit darf maximal ${REVIEW_SUMMARY_MAX_LENGTH} Zeichen lang sein.`
+    : summaryError;
+
   return (
     <fieldset className="space-y-6">
       <legend className="sr-only">Freiwilliges</legend>
@@ -34,9 +56,67 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
         />
       </div>
 
-      {/* Weiterbildung */}
+      {/* Kurzfazit */}
       <div className="space-y-2 border-t border-border pt-6">
-        <h3 className="text-base font-semibold">Wie bewertest du deine Weiterbildung insgesamt?</h3>
+        <div className="flex items-baseline justify-between gap-2">
+          <Label htmlFor="summary" className="text-base font-semibold">
+            Kurzfazit <span className="text-destructive">*</span>
+          </Label>
+          <span
+            id="summary-counter"
+            aria-live="polite"
+            className={cn(
+              "text-xs tabular-nums",
+              isSummaryOverLimit
+                ? "font-semibold text-destructive"
+                : isSummaryApproaching
+                  ? "font-medium text-amber-700"
+                  : "text-muted-foreground",
+            )}
+          >
+            {summaryLength} / {REVIEW_SUMMARY_MAX_LENGTH}
+          </span>
+        </div>
+        <p id="summary-hint" className="text-sm text-muted-foreground">
+          Fasse deine Erfahrung in einem Satz zusammen – erscheint in der Bewertungsübersicht.
+        </p>
+        <Input
+          id="summary"
+          type="text"
+          placeholder="Deine Erfahrung in einem Satz"
+          aria-required="true"
+          aria-invalid={Boolean(summaryErrorMessage) || undefined}
+          aria-describedby={
+            summaryErrorMessage
+              ? "summary-hint summary-counter summary-error"
+              : "summary-hint summary-counter"
+          }
+          className={cn(
+            summaryErrorMessage
+              ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/30"
+              : undefined,
+          )}
+          {...form.register("summary", {
+            onChange: () => {
+              if (form.formState.errors.summary) {
+                form.clearErrors("summary");
+              }
+            },
+          })}
+        />
+        {summaryErrorMessage ? (
+          <p id="summary-error" role="alert" className="text-xs text-destructive">
+            {summaryErrorMessage}
+          </p>
+        ) : null}
+      </div>
+
+      {/* Ausführliche Bewertung (optional) */}
+      <div className="space-y-2 border-t border-border pt-6">
+        <Label htmlFor="textReviewTraining" className="text-base font-semibold">
+          Ausführliche Bewertung{" "}
+          <span className="text-sm font-normal text-muted-foreground">(optional)</span>
+        </Label>
         <p className="text-sm text-muted-foreground">
           Schreibe kurz, was dir bei deiner Weiterbildung gefallen hat und was nicht. Erwähne gerne alles, was anderen helfen könnte :)
         </p>

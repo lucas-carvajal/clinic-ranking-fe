@@ -18,6 +18,7 @@ function baseForm(overrides: Partial<ReviewFormState> = {}): ReviewFormState {
     gradeWorkingConditions: 3,
     gradeFamilyFriendliness: 5,
     totalGrade: 3,
+    summary: "Strukturierte Weiterbildung und freundliches Team.",
     email: "user@example.com",
     acceptedTerms: true,
     ...overrides,
@@ -248,5 +249,17 @@ describe("toReviewApiPayload — full contract validation", () => {
     );
     const result = reviewSubmitSchema.safeParse(payload);
     expect(result.success).toBe(true);
+  });
+
+  it("trims summary and allows empty textReviewTraining in payload", () => {
+    const payload = toReviewApiPayload(
+      baseForm({
+        summary: "  Gute Lehre mit fairen Arbeitszeiten.  ",
+        textReviewTraining: "",
+      }),
+    );
+    expect(payload.summary).toBe("Gute Lehre mit fairen Arbeitszeiten.");
+    expect(payload.textReviewTraining).toBe("");
+    expect(reviewSubmitSchema.safeParse(payload).success).toBe(true);
   });
 });

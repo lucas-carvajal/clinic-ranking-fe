@@ -41,6 +41,7 @@ export function reviewRequestToReviewDetail(request: ReviewRequest) {
     gradeFamilyFriendliness: request.gradeFamilyFriendliness,
     totalGrade: request.totalGrade,
     wouldRecommendHospital: request.wouldRecommendHospital,
+    summary: request.summary ?? null,
     textReviewTraining: request.textReviewTraining,
     textReviewApplication: request.textReviewApplication,
   });

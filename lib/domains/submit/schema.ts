@@ -1,5 +1,6 @@
 import { z } from "zod";
 import {
+  requiredReviewSummarySchema,
   rotationsSchema,
   surgeryRolesSchema,
   trainingQualitySchema,
@@ -70,10 +71,11 @@ export const reviewFormSchema = z.object({
   gradeFamilyFriendliness: gradeSchema,
   totalGrade: gradeSchema,
 
-  // Step 7: Optional extras
+  // Step 7: Optional extras & required summary/verification
   // null = not answered; any boolean is a valid answer
   wouldRecommendHospital: z.boolean().nullable(),
-  textReviewTraining: z.string(),
+  summary: requiredReviewSummarySchema,
+  textReviewTraining: z.string().optional(),
   textReviewApplication: z.string(),
   // "YYYY-MM-DD" from <input type="date">; .date() enforces the format so an
   // invalid string never reaches the mapper's new Date() call. Never a Date object.
@@ -136,6 +138,7 @@ export type ReviewFormState = {
   totalGrade: number | null;
   // Step 7
   wouldRecommendHospital: boolean | null;
+  summary: string;
   textReviewTraining: string;
   textReviewApplication: string;
   publishAtDate: string | null;
@@ -156,6 +159,8 @@ export const storedDraftSchema = reviewFormSchema
     city: z.string(),
     hospital: z.string(),
     specialty: z.string(),
+    summary: z.string(),
+    textReviewTraining: z.string(),
     email: z.string(),
     acceptedTerms: z.boolean(),
     gradeTheoreticalKnowledge: z.number().int().min(1).max(6).nullable(),
@@ -210,6 +215,7 @@ export function defaultFormState(): ReviewFormState {
     gradeFamilyFriendliness: null,
     totalGrade: null,
     wouldRecommendHospital: null,
+    summary: "",
     textReviewTraining: "",
     textReviewApplication: "",
     publishAtDate: null,
