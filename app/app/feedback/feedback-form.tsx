@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -42,14 +42,15 @@ const initialFeedbackState: FeedbackActionState = {};
 function SubmitFeedbackButton() {
   const { pending } = useFormStatus();
   return (
-    <Button
+    <PressButton
+      tone="neutral"
+      size="md"
       type="submit"
       disabled={pending}
-      size="lg"
-      className="h-auto min-h-11 w-full px-6 py-3 text-base font-medium md:text-lg"
+      className="h-12 w-full text-base sm:text-lg"
     >
       {pending ? "Wird gesendet…" : "Feedback absenden"}
-    </Button>
+    </PressButton>
   );
 }
 

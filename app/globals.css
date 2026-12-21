@@ -5,9 +5,22 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f8f6f0;
+  --background: #f4f1e9;
   --foreground: #0a0a0a;
+  --foreground-secondary: #4a443c;
   --brand-red: #c8102e;
+  --brand-red-shadow: #81132b;
+  --press-neutral-fill: #2c2925;
+  --press-neutral-hover: #38342f;
+  --press-neutral-shadow: #161412;
+  --press-surface-fill: #fffdfa;
+  --press-surface-hover: #f7f3eb;
+  --press-surface-active: #efe9dc;
+  --press-surface-border: #cbc2b1;
+  --press-surface-shadow: #b3a892;
+  --press-disabled-fill: #ece8dd;
+  --press-disabled-border: #ded8cc;
+  --press-disabled-text: #a8a091;
   --brand-mint: #0d9488;
   --cream-surface: #ffffff;
   --cream-muted: #f7eddc;
@@ -61,6 +74,7 @@
   --color-cream-surface: var(--cream-surface);
   --color-surface-lifted: var(--surface-lifted);
   --color-foreground: var(--foreground);
+  --color-foreground-secondary: var(--foreground-secondary);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-brand-red: var(--brand-red);
@@ -167,4 +181,67 @@
   .heart-pulse {
     animation: none;
   }
+}
+
+/* Keep the header stationary above transitioning content and avoid root crossfade ghosting. */
+::view-transition-group(root),
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(root) {
+  display: none;
+}
+
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(site-header) {
+  opacity: 0;
+}
+
+::view-transition-group(*.header-content) {
+  animation: none;
+}
+
+::view-transition-old(*.header-content),
+::view-transition-new(*.header-content) {
+  height: auto;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+::view-transition-old(*.header-content) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(site-header) {
+    animation: header-content-fade 160ms ease-out reverse both;
+  }
+
+  ::view-transition-new(site-header) {
+    animation: header-content-fade 160ms ease-out both;
+  }
+
+  ::view-transition-old(*.header-content) {
+    animation: header-content-fade 120ms ease-in reverse both;
+  }
+
+  ::view-transition-new(*.header-content) {
+    animation: header-content-fade 160ms ease-out 120ms both;
+  }
+}
+
+@keyframes header-content-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }

@@ -41,7 +41,7 @@ export function Step6Grades({ form }: { form: UseFormReturn<ReviewFormState> }) 
 
       <div className="space-y-1">
         <p className="text-sm text-muted-foreground">
-          Vergebe Schulnoten von 1 (beste) bis 6 (schlechteste)
+          Vergib Schulnoten von 1 (beste) bis 6 (schlechteste).
         </p>
       </div>
 

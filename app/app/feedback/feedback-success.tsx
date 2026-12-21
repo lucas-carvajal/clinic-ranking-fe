@@ -1,6 +1,4 @@
-import Link from "next/link";
-
-import { Button } from "@/components/ui/button";
+import { PressButton } from "@/components/ui/press-button";
 
 export function FeedbackSuccess() {
   return (
@@ -17,13 +15,14 @@ export function FeedbackSuccess() {
             <p className="text-muted-foreground leading-relaxed">
               Wir haben dein Feedback erhalten und werden uns schnellstmöglich darum kümmern!
             </p>
-            <Button
-              asChild
-              size="lg"
-              className="h-auto min-h-11 w-full px-6 py-3 text-base font-medium md:text-lg"
+            <PressButton
+              href="/app/feedback"
+              tone="neutral"
+              size="md"
+              className="h-12 w-full text-base sm:text-lg"
             >
-              <Link href="/app/feedback">Weiteres Feedback geben</Link>
-            </Button>
+              Weiteres Feedback geben
+            </PressButton>
           </div>
         </div>
       </div>

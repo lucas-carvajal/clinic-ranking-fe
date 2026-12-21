@@ -268,7 +268,13 @@ export function ReviewDetailView({
           <hr className="border-border" />
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3">
-            <DetailStat label="Weiterbildungsdauer" value={displayNumber(review.averageTrainingTimeYears, " Jahre")} />
+            <DetailStat
+              label="Weiterbildungsdauer"
+              value={displayNumber(
+                review.averageTrainingTimeYears,
+                review.averageTrainingTimeYears === 1 ? " Jahr" : " Jahre",
+              )}
+            />
             <DetailStat label="Vertragsstunden/Woche" value={displayNumber(review.contractualHours, "h")} />
             <DetailStat label="Tatsächliche Stunden" value={displayNumber(review.weeklyHours, "h")} />
             <DetailStat label="Dienste/Monat" value={displayNumber(review.onCallShiftsPerMonth)} />

@@ -1,6 +1,6 @@
 # Clinic Ranking FE
 
-Next.js App Router frontend for [Assistenz Arzt Ranking](https://assistenz-arzt-ranking.de) — the clinic ranking website, backed by a Go backend.
+Next.js App Router frontend for [Assistenzarzt Ranking](https://assistenz-arzt-ranking.de) — the clinic ranking website, backed by a Go backend.
 
 ## Local Setup
 
@@ -56,8 +56,8 @@ Route groups in parentheses do not affect URLs. Top-level layout (`app/layout.ts
 
 | URL | Source | Notes |
 |-----|--------|-------|
-| `/` | `app/(public)/page.tsx` | Marketing landing |
-| `/legal/*` | `app/(public)/legal/` | Imprint, privacy, terms — nested layout adds `AppSiteHeader` |
+| `/` | `app/(public)/page.tsx` | Marketing landing (`app/(public)/layout.tsx` adds `AppSiteHeader`) |
+| `/legal/*` | `app/(public)/legal/` | Imprint, privacy, terms (shares `AppSiteHeader` via `app/(public)/layout.tsx`) |
 | `/app/reviews` | `app/app/reviews/` | Paginated reviews table (TanStack Query + Table) |
 | `/app/review/[id]` | `app/app/review/[id]/` | Review detail (server-fetched for metadata/SSR) |
 | `/app/submit` | `app/app/submit/` | Multi-step review submission form |

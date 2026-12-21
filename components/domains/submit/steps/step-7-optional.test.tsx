@@ -15,7 +15,7 @@ describe("Step7Optional", () => {
   it("keeps the hospital email label exactly", () => {
     render(<Step7Harness />);
     expect(
-      screen.getByRole("heading", { name: /Krankenhaus Email für Verifikation/ }),
+      screen.getByRole("heading", { name: /Krankenhaus-E-Mail zur Verifikation/ }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: /^E-Mail$/ })).not.toBeInTheDocument();
   });

@@ -18,13 +18,13 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
-    default: "Assistenz Arzt Ranking",
-    template: "%s | Assistenz Arzt Ranking",
+    default: "Assistenzarzt Ranking",
+    template: "%s | Assistenzarzt Ranking",
   },
   description:
     "Ärzte helfen Ärzten: Bewertungen und Erfahrungsberichte zur Facharztweiterbildung in deutschen Krankenhäusern.",
   openGraph: {
-    siteName: "Assistenz Arzt Ranking",
+    siteName: "Assistenzarzt Ranking",
     locale: "de_DE",
     type: "website",
     images: [{ url: "/opengraph-image.png", width: 1200, height: 630 }],

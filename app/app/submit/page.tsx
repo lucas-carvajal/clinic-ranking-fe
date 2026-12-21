@@ -8,14 +8,14 @@ export const metadata: Metadata = {
     "Teile deine Erfahrungen aus der Facharztweiterbildung in wenigen Schritten und hilf anderen Ärzten bei der Wahl des richtigen Krankenhauses.",
   alternates: { canonical: "/app/submit" },
   openGraph: {
-    title: "Bewertung abgeben | Assistenz Arzt Ranking",
+    title: "Bewertung abgeben | Assistenzarzt Ranking",
     description:
       "Teile deine Erfahrungen aus der Facharztweiterbildung in wenigen Schritten und hilf anderen Ärzten bei der Wahl des richtigen Krankenhauses.",
     url: "/app/submit",
     type: "website",
   },
   twitter: {
-    title: "Bewertung abgeben | Assistenz Arzt Ranking",
+    title: "Bewertung abgeben | Assistenzarzt Ranking",
     description:
       "Teile deine Erfahrungen aus der Facharztweiterbildung in wenigen Schritten und hilf anderen Ärzten bei der Wahl des richtigen Krankenhauses.",
   },

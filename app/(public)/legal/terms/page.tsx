@@ -4,7 +4,7 @@ import { LegalPageShell } from "@/components/legal/legal-page-shell";
 
 export const metadata: Metadata = {
   title: "AGB",
-  description: "Allgemeine Geschäftsbedingungen für die Nutzung des Assistenz Arzt Ranking.",
+  description: "Allgemeine Geschäftsbedingungen für die Nutzung des Assistenzarzt Ranking.",
   alternates: { canonical: "/legal/terms" },
 };
 
