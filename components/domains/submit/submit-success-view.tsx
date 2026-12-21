@@ -62,9 +62,9 @@ export function SubmitSuccessView() {
   }, []);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-8">
-      <div className="mx-auto w-full max-w-2xl space-y-6 text-center">
-        <div className="border-border bg-cream-surface rounded-xl border p-8 md:p-12">
+    <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div className="m-auto w-full max-w-2xl shrink-0 space-y-6 text-center wrap-anywhere">
+        <div className="border-border bg-cream-surface rounded-xl border p-5 sm:p-8 md:p-12">
           {!isClient ? (
             <div className="flex justify-center py-8">
               <Spinner label="Lade…" />
@@ -220,7 +220,7 @@ function SentState({
         <PressButton
           tone="neutral"
           size="md"
-          className="w-full"
+          className="h-auto min-h-11 w-full whitespace-normal py-2"
           disabled={!unlocked}
           aria-disabled={unlocked ? undefined : true}
           onClick={onMissingEmail}
@@ -305,7 +305,7 @@ function CheckAddressState({
         <PressButton
           tone="neutral"
           size="md"
-          className="w-full"
+          className="h-auto min-h-11 w-full whitespace-normal py-2"
           disabled={submitting}
           onClick={confirm}
         >
@@ -321,7 +321,7 @@ function CheckAddressState({
         <PressButton
           tone="surface"
           size="md"
-          className="w-full"
+          className="h-auto min-h-11 w-full whitespace-normal py-2"
           disabled={submitting}
           onClick={onWrong}
         >
@@ -363,7 +363,7 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
             href={SUPPORT_MAILTO}
             tone="neutral"
             size="md"
-            className="w-full"
+            className="h-auto min-h-11 w-full whitespace-normal py-2"
           >
             E-Mail an Support
           </PressButton>
@@ -381,7 +381,7 @@ function WrongAddressState({ onBack }: { onBack: () => void }) {
             href="/app/submit"
             tone="surface"
             size="md"
-            className="w-full"
+            className="h-auto min-h-11 w-full whitespace-normal py-2"
           >
             Neu einreichen
           </PressButton>

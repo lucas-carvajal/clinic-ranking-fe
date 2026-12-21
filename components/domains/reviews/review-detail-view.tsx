@@ -48,7 +48,7 @@ function SectionCard({
   children: ReactNode;
 }) {
   return (
-    <section className="border-border bg-surface-lifted mb-4 rounded-lg border p-6 shadow-sm">
+    <section className="border-border bg-surface-lifted mb-4 rounded-lg border p-4 shadow-sm sm:p-6">
       <h2 className="text-foreground mb-4 text-xl font-semibold">{title}</h2>
       {children}
     </section>
@@ -110,7 +110,7 @@ export function ReviewDetailView({
       : null;
 
   return (
-    <div className="text-foreground mx-auto max-w-4xl overflow-x-hidden px-3 py-4 md:p-4">
+    <div className="text-foreground mx-auto w-full max-w-4xl wrap-anywhere px-3 py-4 md:p-4">
       {showBreadcrumb ? (
         <nav className="text-muted-foreground mb-6 text-sm">
           <Link href={listHref} className="hover:text-foreground underline-offset-4 hover:underline">
@@ -132,7 +132,7 @@ export function ReviewDetailView({
 
       <SectionCard title="Überblick">
         <div className="flex flex-col gap-6 md:flex-row md:items-start">
-          <div className="grid flex-1 grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3">
+          <div className="grid flex-1 grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-3">
             <DetailField label="Stadt" value={review.city} />
             <DetailField label="Bundesland" value={review.state} />
             <DetailField label="Fachrichtung" value={review.specialty} />
@@ -199,7 +199,7 @@ export function ReviewDetailView({
                   </div>
                 </div>
               ) : null}
-              <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
+              <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-4">
                 <div>
                   <p className="text-muted-foreground text-sm">Komplexe Eingriffe</p>
                   <YesNo value={review.surgeryComplexProcedures} />
@@ -215,7 +215,7 @@ export function ReviewDetailView({
           ) : null}
 
           {review.rotations.includes("functionaldiagnostics") ? (
-            <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4">
+            <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-4">
               <div>
                 <p className="text-muted-foreground text-sm">Eigenständige Diagnostik</p>
                 <YesNo value={review.ownDiagnosticsExecution} />
@@ -267,7 +267,7 @@ export function ReviewDetailView({
 
           <hr className="border-border" />
 
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-3">
             <DetailStat
               label="Weiterbildungsdauer"
               value={displayNumber(
@@ -296,7 +296,7 @@ export function ReviewDetailView({
         <p className="text-muted-foreground mb-4 text-sm">
           Schulnoten von 1 (beste) bis 6 (schlechteste)
         </p>
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3">
           <GradeCell label="Theoretisches Wissen" value={review.gradeTheoreticalKnowledge} />
           <GradeCell label="Praktisches Wissen" value={review.gradePracticalKnowledge} />
           <GradeCell label="Arbeitsatmosphäre" value={review.gradeAtmosphere} />

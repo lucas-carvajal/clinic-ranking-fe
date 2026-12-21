@@ -1,0 +1,43 @@
+@media (width < 40rem) {
+  .landing {
+    /* Reserve the header and let longer text expand the page naturally. */
+    min-height: calc(100svh - 4rem);
+    justify-content: space-evenly;
+    gap: 1.25rem;
+    padding: 1rem 1.5rem clamp(1rem, 25svh - 9.5rem, 3.5rem);
+  }
+
+  .landing p {
+    margin-top: clamp(0.5rem, 5svh - 1.75rem, 0.75rem);
+  }
+
+  .landing article a {
+    margin-top: clamp(0.75rem, 8svh - 2.25rem, 1.75rem);
+  }
+}
+
+/* Narrow screens also need room for extra lines of German text. */
+@media (width < 40rem) and (height < 40rem), (width < 22.5rem) and (height < 44rem) {
+  .landing {
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+  }
+
+  .landing h1 {
+    font-size: 1.4375rem;
+  }
+
+  .landing h2,
+  .landing p {
+    font-size: 0.875rem;
+    line-height: 1.3;
+  }
+
+  .landing h3 {
+    font-size: 1.0625rem;
+  }
+
+  .landing article a {
+    height: 2.75rem;
+  }
+}
