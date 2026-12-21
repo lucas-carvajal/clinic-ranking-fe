@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { ReviewsListLink } from "@/components/domains/reviews/reviews-list-link";
 
 import { ReviewDetailView } from "@/components/domains/reviews/review-detail-view";
 import { fetchReviewDetail } from "@/lib/domains/reviews/detail/fetch-review-detail";
@@ -52,12 +52,7 @@ function ReviewDetailError({
   return (
     <div className="text-foreground mx-auto max-w-4xl overflow-x-hidden px-3 py-10 md:p-6">
       <nav className="text-muted-foreground mb-6 text-sm">
-        <Link
-          href="/app/reviews"
-          className="hover:text-foreground underline-offset-4 hover:underline"
-        >
-          Alle Bewertungen
-        </Link>
+        <ReviewsListLink>Alle Bewertungen</ReviewsListLink>
       </nav>
       <div className="border-border bg-surface-lifted rounded-lg border p-6 shadow-sm">
         <h1 className="text-xl font-semibold">{title}</h1>

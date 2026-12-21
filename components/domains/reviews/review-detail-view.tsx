@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import { ReviewsListLink } from "@/components/domains/reviews/reviews-list-link";
 
 import type { ReviewDetail } from "@/lib/contracts/reviews.schema";
 import { labelFor, labelsFor } from "@/lib/domains/form-options/display-labels";
@@ -84,7 +84,7 @@ function displayNumber(value: number | null | undefined, suffix = ""): string {
 
 export function ReviewDetailView({
   review,
-  listHref = "/app/reviews",
+  listHref,
   listLabel = "Alle Bewertungen",
   detailCrumbLabel = "Details",
   showBreadcrumb = true,
@@ -113,9 +113,7 @@ export function ReviewDetailView({
     <div className="text-foreground mx-auto w-full max-w-4xl wrap-anywhere px-3 py-4 md:p-4">
       {showBreadcrumb ? (
         <nav className="text-muted-foreground mb-6 text-sm">
-          <Link href={listHref} className="hover:text-foreground underline-offset-4 hover:underline">
-            {listLabel}
-          </Link>
+          <ReviewsListLink href={listHref}>{listLabel}</ReviewsListLink>
           <span className="px-2" aria-hidden>
             /
           </span>

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PressButton } from "@/components/ui/press-button";
+import { useReviewsListHref } from "@/lib/domains/reviews/pager/reviews-pager-context";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -27,11 +28,13 @@ function NavLink({
   onSelect?: () => void;
 }) {
   const pathname = usePathname();
+  const listHref = useReviewsListHref();
+  const returningToList = href === "/app/reviews" && pathname.startsWith("/app/review/");
   const active = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
-      href={href}
+      href={returningToList ? listHref : href}
       onClick={onSelect}
       aria-current={active ? "page" : undefined}
       transitionTypes={!active && isHeaderNavPath(pathname) ? ["header-nav"] : undefined}

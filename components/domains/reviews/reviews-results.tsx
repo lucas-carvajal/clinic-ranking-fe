@@ -1,5 +1,7 @@
 "use client";
 
+import type { PointerEvent } from "react";
+import { MapPin } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -14,6 +16,10 @@ import {
 import type { ReviewSummary } from "@/lib/contracts/reviews.schema";
 import { useReviewsTable } from "@/lib/domains/reviews/table/useReviewsTable";
 import { flexRender } from "@/lib/table/createTable";
+
+function releaseCard(event: PointerEvent<HTMLAnchorElement>) {
+  delete event.currentTarget.dataset.pressed;
+}
 
 function formatReviewDate(iso: string) {
   return new Intl.DateTimeFormat("de-DE", {
@@ -34,32 +40,36 @@ export function ReviewsResults({ data }: Readonly<{ data: ReviewSummary[] }>) {
           <Link
             key={review.id}
             href={`/app/review/${review.id}`}
-            className="border-border bg-surface-lifted shadow-sm block w-full overflow-hidden rounded-lg border p-3 transition-shadow hover:shadow-md"
+            onPointerDown={(event) => {
+              if (event.isPrimary && event.button === 0) {
+                event.currentTarget.dataset.pressed = "";
+              }
+            }}
+            onPointerUp={releaseCard}
+            onPointerCancel={releaseCard}
+            onPointerLeave={releaseCard}
+            className="border-border bg-surface-lifted flex items-start gap-3 rounded-xl border p-4 shadow-sm transition-[background-color,box-shadow,translate,scale] duration-150 ease-out hover:shadow-md data-pressed:bg-background data-pressed:shadow-none data-pressed:inset-shadow-[0_2px_5px_rgb(44_41_37/0.14)] data-pressed:duration-75 motion-safe:data-pressed:translate-y-px motion-safe:data-pressed:scale-[0.99] motion-reduce:transition-none"
           >
-            <div className="flex items-start gap-3">
-              <div className="min-w-0 flex-1">
-                <h3 className="truncate text-base font-semibold text-foreground">
-                  {review.hospital}
-                </h3>
-                <dl className="mt-2 space-y-1.5 text-xs text-muted-foreground">
-                  <div className="flex gap-1">
-                    <dt className="shrink-0 font-medium text-foreground/80">Stadt:</dt>
-                    <dd className="truncate">{review.city}</dd>
-                  </div>
-                  <div className="flex gap-1">
-                    <dt className="shrink-0 font-medium text-foreground/80">Fachrichtung:</dt>
-                    <dd className="truncate">{review.specialty}</dd>
-                  </div>
-                  <div className="flex gap-1">
-                    <dt className="shrink-0 font-medium text-foreground/80">Datum:</dt>
-                    <dd>{formatReviewDate(review.dateTime)}</dd>
-                  </div>
-                </dl>
+            <div className="min-w-0 flex-1 wrap-anywhere">
+              <h3 className="line-clamp-2 text-base leading-snug font-semibold hyphens-auto">
+                {review.hospital}
+              </h3>
+              <p className="mt-1.5 text-sm text-foreground-secondary">
+                {review.specialty}
+              </p>
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
+                <span className="flex min-w-0 items-center gap-1">
+                  <MapPin className="size-3.5 shrink-0" aria-hidden />
+                  {review.city}
+                </span>
+                <time dateTime={review.dateTime}>{formatReviewDate(review.dateTime)}</time>
               </div>
-              <div className="w-12 shrink-0 text-center">
-                <div className="text-brand-mint text-xl font-bold">{review.totalGrade}</div>
-                <div className="text-muted-foreground text-xs">Note</div>
-              </div>
+            </div>
+            <div className="flex min-w-14 shrink-0 flex-col items-center rounded-xl bg-brand-mint/10 px-2 py-2 text-teal-800">
+              <span className="text-xs font-medium">Note</span>
+              <span className="text-3xl leading-tight font-bold tabular-nums">
+                {review.totalGrade}
+              </span>
             </div>
           </Link>
         ))}

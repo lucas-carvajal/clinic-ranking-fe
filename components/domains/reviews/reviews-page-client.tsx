@@ -1,7 +1,8 @@
 "use client";
 
+import { SlidersHorizontal, X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useLayoutEffect, useMemo } from "react";
+import { useCallback, useLayoutEffect, useMemo, useState } from "react";
 
 import { ReviewsPagerControls } from "@/components/domains/reviews/reviews-pager-controls";
 import { ReviewsResults } from "@/components/domains/reviews/reviews-results";
@@ -26,6 +27,7 @@ import { useReviewsPager } from "@/lib/domains/reviews/pager/use-reviews-pager";
 
 export function ReviewsPageClient() {
   const router = useRouter();
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const searchParams = useSearchParams();
 
   const urlKey = searchParams.toString();
@@ -104,13 +106,54 @@ export function ReviewsPageClient() {
   const cityOptions = cities.map(toOption);
   const hospitalOptions = hospitals.map(toOption);
 
+  const selectedFilters = [
+    { label: "Fachrichtung", value: filters.specialty, change: handleSpecialtyChange },
+    { label: "Bundesland", value: filters.state, change: handleStateChange },
+    { label: "Stadt", value: filters.city, change: handleCityChange },
+    { label: "Krankenhaus", value: filters.hospital, change: handleHospitalChange },
+  ].filter(({ value }) => value);
+
   const uiError = pager.isError ? mapToUiError(pager.error) : undefined;
 
   return (
     <div className="text-foreground mx-auto w-full max-w-7xl px-3 py-4 md:p-4">
-      <h1 className="app-page-heading mb-6">Alle Bewertungen</h1>
+      <div className="mb-5 flex items-center justify-between gap-2 md:mb-6">
+        <h1 className="app-page-heading max-[360px]:text-xl">Alle Bewertungen</h1>
+        <PressButton
+          tone="surface"
+          size="md"
+          className="gap-2 px-4 md:hidden"
+          aria-expanded={filtersOpen}
+          aria-controls="review-filters"
+          onClick={() => setFiltersOpen((open) => !open)}
+        >
+          {filtersOpen ? <X aria-hidden /> : <SlidersHorizontal aria-hidden />}
+          Filter
+        </PressButton>
+      </div>
 
-      <div className="mb-6 grid w-full grid-cols-1 gap-3 md:grid-cols-2 md:gap-2 lg:grid-cols-4">
+      {selectedFilters.length > 0 && (
+        <ul aria-label="Aktive Filter" className="mb-4 flex flex-wrap gap-2 md:hidden">
+          {selectedFilters.map(({ label, value, change }) => (
+            <li key={label} className="max-w-full">
+              <button
+                type="button"
+                aria-label={`${label} entfernen: ${value}`}
+                onClick={() => change(undefined)}
+                className="flex min-h-9 max-w-full items-center gap-2 rounded-full bg-primary px-3 py-1.5 text-left text-sm text-primary-foreground"
+              >
+                <span className="wrap-anywhere">{value}</span>
+                <X className="size-4 shrink-0" aria-hidden />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      <div
+        id="review-filters"
+        className={`mb-6 w-full grid-cols-1 gap-3 md:grid md:grid-cols-2 md:gap-2 lg:grid-cols-4 ${filtersOpen ? "grid" : "hidden"}`}
+      >
         <div className="space-y-1">
           <Label htmlFor="filter-specialty">Fachrichtung</Label>
           <Combobox
