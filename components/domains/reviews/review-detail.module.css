@@ -134,6 +134,19 @@
   letter-spacing: -0.02em;
   margin-bottom: 0.6rem;
 }
+.report h3 {
+  margin-bottom: 0.625rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.standaloneSummary {
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-wrap: pretty;
+}
 .report p {
   white-space: pre-wrap;
   line-height: 1.55;

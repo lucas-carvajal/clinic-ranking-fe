@@ -61,7 +61,7 @@ describe("ReviewDetailView", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
-  it("keeps the summary visible alongside the independent report", () => {
+  it("uses the summary as the headline above the expandable report", () => {
     render(
       <ReviewDetailView
         review={makeReview({
@@ -70,55 +70,44 @@ describe("ReviewDetailView", () => {
         })}
       />,
     );
-    expect(screen.getByRole("region", { name: "Kurzfazit" })).toHaveTextContent(
-      "Gute Lehre.",
-    );
-    expect(
-      screen.getByText("Die Visiten waren sehr lehrreich."),
-    ).toBeInTheDocument();
-  });
-
-  it("displays textReviewSummary prominently near the top and omits the full-review box when textReviewTraining is empty", () => {
-    render(
-      <ReviewDetailView review={makeReview({ textReviewTraining: "" })} />,
-    );
-
-    const summaryRegion = screen.getByRole("region", { name: "Kurzfazit" });
-    expect(summaryRegion).toHaveTextContent(
-      "Super Team, strukturierte Weiterbildung und faire Dienste.",
-    );
-
-    const heading = screen.getByRole("heading", {
-      name: "Klinikum Musterstadt",
+    const headline = screen.getByRole("heading", {
+      name: "Gute Lehre.",
+      level: 3,
     });
-    const overviewRegion = screen.getByRole("region", { name: "Überblick" });
-    expect(
-      heading.compareDocumentPosition(summaryRegion) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(
-      summaryRegion.compareDocumentPosition(overviewRegion) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-
-    expect(
-      screen.queryByRole("heading", { name: "Erfahrungsbericht" }),
-    ).not.toBeInTheDocument();
+    expect(headline.nextElementSibling).toHaveTextContent(
+      "Die Visiten waren sehr lehrreich.",
+    );
+    expect(screen.queryByText("Kurzfazit")).not.toBeInTheDocument();
   });
 
-  it("omits the full-review section when textReviewTraining is whitespace-only", () => {
+  it.each(["", "   "])(
+    "shows a compact Kurzfazit when the report is %j",
+    (textReviewTraining) => {
+      render(<ReviewDetailView review={makeReview({ textReviewTraining })} />);
+      expect(
+        screen.getByRole("heading", { name: "Kurzfazit" }),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(
+          "Super Team, strukturierte Weiterbildung und faire Dienste.",
+        ),
+      ).toBeInTheDocument();
+      expect(screen.queryByText("Erfahrungsbericht")).not.toBeInTheDocument();
+      expect(screen.queryByText("Weiterlesen")).not.toBeInTheDocument();
+    },
+  );
+
+  it("omits the card when both texts are blank", () => {
     render(
       <ReviewDetailView
-        review={makeReview({ textReviewTraining: "   \n\t  " })}
+        review={makeReview({ textReviewSummary: " ", textReviewTraining: " " })}
       />,
     );
-
-    expect(
-      screen.queryByRole("heading", { name: "Erfahrungsbericht" }),
-    ).not.toBeInTheDocument();
+    expect(screen.queryByText("Kurzfazit")).not.toBeInTheDocument();
+    expect(screen.queryByText("Erfahrungsbericht")).not.toBeInTheDocument();
   });
 
-  it("renders the full-review section when textReviewTraining is provided and omits Kurzfazit when textReviewSummary is null", () => {
+  it("shows a legacy report without a summary", () => {
     render(
       <ReviewDetailView
         review={makeReview({
@@ -130,7 +119,7 @@ describe("ReviewDetailView", () => {
     );
 
     expect(
-      screen.queryByRole("region", { name: "Kurzfazit" }),
+      screen.queryByRole("heading", { name: "Kurzfazit" }),
     ).not.toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Erfahrungsbericht" }),

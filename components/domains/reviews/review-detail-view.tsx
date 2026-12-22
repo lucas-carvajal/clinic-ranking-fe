@@ -300,7 +300,8 @@ export function ReviewDetailView({
     r.weeklyHours >= 0 && r.contractualHours >= 0
       ? r.weeklyHours - r.contractualHours
       : null;
-  const summaryText = r.textReviewSummary?.trim();
+  const summaryText = embedded ? null : r.textReviewSummary?.trim();
+  const reportText = r.textReviewTraining.trim();
   const recommendation = r.wouldRecommendHospital;
   const date = new Intl.DateTimeFormat("de-DE", {
     day: "numeric",
@@ -330,19 +331,6 @@ export function ReviewDetailView({
           <time dateTime={r.dateTime}>{date}</time>
         </div>
       </header>
-      {!embedded && summaryText && (
-        <section
-          aria-label="Kurzfazit"
-          className="mt-4 border-l-2 border-teal-700 pl-3"
-        >
-          <p className="text-xs font-semibold tracking-wide text-teal-800 uppercase">
-            Kurzfazit
-          </p>
-          <p className="mt-1 text-base leading-snug font-medium md:text-lg">
-            {summaryText}
-          </p>
-        </section>
-      )}
       <section className={styles.summary} aria-label="Überblick">
         <div className={styles.verdict}>
           <div>
@@ -392,15 +380,22 @@ export function ReviewDetailView({
           vereinbart.
         </p>
       )}
-      {r.textReviewTraining.trim() && (
+      {(summaryText || reportText) && (
         <section className={styles.report}>
-          <h2>Erfahrungsbericht</h2>
+          <h2>{reportText ? "Erfahrungsbericht" : "Kurzfazit"}</h2>
           <div className={styles.card}>
-            {embedded ? (
-              <p>{r.textReviewTraining}</p>
-            ) : (
-              <ReviewReport text={r.textReviewTraining} />
-            )}
+            {summaryText &&
+              (reportText ? (
+                <h3>{summaryText}</h3>
+              ) : (
+                <p className={styles.standaloneSummary}>{summaryText}</p>
+              ))}
+            {reportText &&
+              (embedded ? (
+                <p>{reportText}</p>
+              ) : (
+                <ReviewReport text={reportText} />
+              ))}
           </div>
         </section>
       )}
