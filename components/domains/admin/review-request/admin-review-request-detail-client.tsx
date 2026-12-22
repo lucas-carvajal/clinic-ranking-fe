@@ -318,7 +318,7 @@ export function AdminReviewRequestDetailClient({
         </section>
       ) : null}
 
-      <ReviewDetailView review={detail} showBreadcrumb={false} showSummary={false} />
+      <ReviewDetailView review={detail} embedded />
 
       <Dialog
         open={pendingConfirm !== null}

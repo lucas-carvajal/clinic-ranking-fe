@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { PressButton } from "@/components/ui/press-button";
+import { useReviewsListHref } from "@/lib/domains/reviews/pager/reviews-pager-context";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
@@ -27,11 +28,13 @@ function NavLink({
   onSelect?: () => void;
 }) {
   const pathname = usePathname();
+  const listHref = useReviewsListHref();
+  const returningToList = href === "/app/reviews" && pathname.startsWith("/app/review/");
   const active = pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <Link
-      href={href}
+      href={returningToList ? listHref : href}
       onClick={onSelect}
       aria-current={active ? "page" : undefined}
       transitionTypes={!active && isHeaderNavPath(pathname) ? ["header-nav"] : undefined}
@@ -187,32 +190,11 @@ export function AppSiteHeader() {
       </header>
 
       {mobileOpen ? (
-        <div
-          className="bg-background fixed inset-0 z-40 flex flex-col items-center justify-center px-6 md:hidden"
-          role="dialog"
-          aria-modal="true"
+        <nav
+          aria-label="Mobile Navigation"
+          className="bg-background fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col items-center overflow-y-auto overscroll-contain px-6 py-4 md:hidden"
         >
-          <button
-            type="button"
-            className="text-foreground hover:bg-muted absolute top-4 right-4 rounded-lg p-2"
-            aria-label="Menü schließen"
-            onClick={() => setMobileOpen(false)}
-          >
-            <svg
-              className="h-6 w-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M6 18L18 6M6 6l12 12"
-              />
-            </svg>
-          </button>
-          <div className="max-w-sm space-y-10">
+          <div className="my-auto max-w-sm shrink-0 space-y-[clamp(1rem,5dvh,2.5rem)]">
             {navLinks.map(({ href, label }) => (
               <NavLink
                 key={href}
@@ -231,7 +213,7 @@ export function AppSiteHeader() {
               </PressButton>
             </div>
           </div>
-        </div>
+        </nav>
       ) : null}
 
       <div className="h-16 shrink-0" aria-hidden />

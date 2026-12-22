@@ -86,6 +86,12 @@ export function useReviewsPager(filters: ReviewsFilterParams) {
     : 1;
   const currentPage = reachablePage;
 
+  // Keep the return link in the same layout as the cursors that make this page reachable.
+  const { setListHref } = ctx;
+  useLayoutEffect(() => {
+    if (filtersAligned) setListHref(buildReviewsUrl(filters, currentPage));
+  }, [filtersAligned, filters, currentPage, setListHref]);
+
   // If the URL page param is unreachable or invalid (cold load, manual edit), fix the URL.
   useLayoutEffect(() => {
     if (!filtersAligned) return;

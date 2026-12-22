@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Newsreader } from "next/font/google";
 import { PressButton } from "@/components/ui/press-button";
+import styles from "./page.module.css";
 
 const newsreader = Newsreader({ subsets: ["latin"] });
 
@@ -97,7 +98,9 @@ const landingBlocks = [
 
 export default function Home() {
   return (
-    <main className="mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-6xl flex-col justify-start px-6 pt-8 pb-12 sm:justify-center sm:px-8 sm:py-16 lg:px-10">
+    <main
+      className={`${styles.landing} mx-auto flex min-h-[calc(100dvh-4rem)] w-full max-w-6xl flex-col justify-center px-8 py-16 lg:px-10`}
+    >
       <section className="max-w-4xl">
         <h1
           className={`page-title text-[2rem] leading-[1.12] sm:text-6xl sm:leading-tight ${newsreader.className}`}
@@ -115,7 +118,7 @@ export default function Home() {
 
       <section
         aria-label="Landing page content"
-        className="mt-8 grid grid-cols-1 gap-8 sm:mt-14 md:grid-cols-2 md:gap-5"
+        className="contents sm:mt-14 sm:grid sm:grid-cols-1 sm:gap-8 md:grid-cols-2 md:gap-5"
       >
         {landingBlocks.map((block) => (
           <article
@@ -126,14 +129,14 @@ export default function Home() {
               <h3 className="text-xl leading-tight font-semibold tracking-normal text-foreground sm:text-2xl">
                 {block.title}
               </h3>
-              <p className="mt-2 max-w-[38ch] flex-1 text-[15px] leading-snug font-normal text-foreground-secondary sm:mt-3 sm:text-base sm:leading-relaxed">
+              <p className="mt-3 max-w-[38ch] flex-1 text-[15px] leading-snug font-normal text-foreground-secondary sm:text-base sm:leading-relaxed">
                 {block.body}
               </p>
             </div>
             <PressButton
               href={block.href}
               tone={block.tone}
-              className="mt-5 gap-2.5 self-center sm:mt-10 sm:gap-3"
+              className="mt-10 gap-2.5 self-center sm:gap-3"
             >
               {block.icon}
               {block.button}
