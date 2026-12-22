@@ -1,7 +1,6 @@
 "use client";
 
 import type { ReviewSummary } from "@/lib/contracts/reviews.schema";
-import { getReviewPreviewText } from "@/lib/domains/reviews/review-preview-text";
 import { createColumnHelper } from "@/lib/table/createTable";
 
 const helper = createColumnHelper<ReviewSummary>();
@@ -25,13 +24,13 @@ export const reviewColumns = [
   helper.accessor("hospital", {
     header: "Krankenhaus",
     cell: ({ row, getValue }) => {
-      const previewText = getReviewPreviewText(row.original);
+      const summaryText = row.original.textReviewSummary?.trim() || null;
       return (
         <div className="min-w-0 max-w-md whitespace-normal">
           <div className="text-foreground font-medium">{getValue()}</div>
-          {previewText ? (
+          {summaryText ? (
             <p className="text-foreground-secondary mt-0.5 line-clamp-2 text-xs leading-snug">
-              {previewText}
+              {summaryText}
             </p>
           ) : null}
         </div>

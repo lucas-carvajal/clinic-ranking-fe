@@ -19,7 +19,6 @@ describe("reviews contracts", () => {
           specialty: "Innere Medizin",
           totalGrade: 3,
           textReviewSummary: "Sehr kollegiales Team und gute Lehre.",
-          textReviewSnippet: null,
           extraField: "ignored",
         },
         {
@@ -31,7 +30,6 @@ describe("reviews contracts", () => {
           specialty: "Chirurgie",
           totalGrade: 2,
           textReviewSummary: null,
-          textReviewSnippet: "Aeltere Bewertung ohne Kurzfazit.",
         },
       ],
       pagination: {
@@ -42,9 +40,7 @@ describe("reviews contracts", () => {
 
     expect(parsed.data[0].city).toBe("Muenchen");
     expect(parsed.data[0].textReviewSummary).toBe("Sehr kollegiales Team und gute Lehre.");
-    expect(parsed.data[0].textReviewSnippet).toBeNull();
     expect(parsed.data[1].textReviewSummary).toBeNull();
-    expect(parsed.data[1].textReviewSnippet).toBe("Aeltere Bewertung ohne Kurzfazit.");
     expect(parsed.pagination.nextCursor).toBeUndefined();
   });
 

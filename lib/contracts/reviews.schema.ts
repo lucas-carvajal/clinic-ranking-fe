@@ -14,8 +14,8 @@ export const reviewSummarySchema = z.object({
   hospital: z.string(),
   specialty: z.string(),
   totalGrade: z.number(),
+  /** On GET /reviews the backend falls back to a truncated excerpt of the full review for older reviews. */
   textReviewSummary: z.string().nullable().optional(),
-  textReviewSnippet: z.string().nullable().optional(),
 });
 
 const reviewDetailBaseSchema = reviewSubmitSchema.omit({

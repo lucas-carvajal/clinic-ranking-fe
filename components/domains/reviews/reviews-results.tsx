@@ -12,7 +12,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { ReviewSummary } from "@/lib/contracts/reviews.schema";
-import { getReviewPreviewText } from "@/lib/domains/reviews/review-preview-text";
 import { useReviewsTable } from "@/lib/domains/reviews/table/useReviewsTable";
 import { flexRender } from "@/lib/table/createTable";
 
@@ -32,7 +31,7 @@ export function ReviewsResults({ data }: Readonly<{ data: ReviewSummary[] }>) {
     <>
       <div className="space-y-4 md:hidden">
         {data.map((review) => {
-          const previewText = getReviewPreviewText(review);
+          const summaryText = review.textReviewSummary?.trim() || null;
           return (
             <Link
               key={review.id}
@@ -64,9 +63,9 @@ export function ReviewsResults({ data }: Readonly<{ data: ReviewSummary[] }>) {
                   <div className="text-muted-foreground text-xs">Note</div>
                 </div>
               </div>
-              {previewText ? (
+              {summaryText ? (
                 <p className="border-border/70 text-foreground-secondary mt-2.5 border-t pt-2 text-sm leading-snug">
-                  {previewText}
+                  {summaryText}
                 </p>
               ) : null}
             </Link>
