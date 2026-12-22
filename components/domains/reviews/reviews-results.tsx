@@ -48,15 +48,15 @@ export function ReviewsResults({ data }: Readonly<{ data: ReviewSummary[] }>) {
             onPointerUp={releaseCard}
             onPointerCancel={releaseCard}
             onPointerLeave={releaseCard}
-            className="border-border bg-surface-lifted flex items-start gap-3 rounded-xl border p-4 shadow-sm transition-[background-color,box-shadow,translate,scale] duration-150 ease-out hover:shadow-md data-pressed:bg-background data-pressed:shadow-none data-pressed:inset-shadow-[0_2px_5px_rgb(44_41_37/0.14)] data-pressed:duration-75 motion-safe:data-pressed:translate-y-px motion-safe:data-pressed:scale-[0.99] motion-reduce:transition-none"
+            className="border-border bg-surface-lifted grid grid-cols-[1fr_auto] items-start gap-x-3 rounded-xl border p-4 shadow-sm transition-[background-color,box-shadow,translate,scale] duration-150 ease-out hover:shadow-md data-pressed:bg-background data-pressed:shadow-none data-pressed:inset-shadow-[0_2px_5px_rgb(44_41_37/0.14)] data-pressed:duration-75 motion-safe:data-pressed:translate-y-px motion-safe:data-pressed:scale-[0.99] motion-reduce:transition-none"
           >
             <div className="min-w-0 flex-1 wrap-anywhere">
               <h3 className="line-clamp-2 text-base leading-snug font-semibold hyphens-auto">
                 {review.hospital}
               </h3>
-              <p className="mt-1.5 text-sm text-foreground-secondary">
+              <div className="mt-1.5 text-sm text-foreground-secondary">
                 {review.specialty}
-              </p>
+              </div>
               <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-muted-foreground">
                 <span className="flex min-w-0 items-center gap-1">
                   <MapPin className="size-3.5 shrink-0" aria-hidden />
@@ -71,6 +71,11 @@ export function ReviewsResults({ data }: Readonly<{ data: ReviewSummary[] }>) {
                 {review.totalGrade}
               </span>
             </div>
+            {review.textReviewSummary?.trim() && (
+              <p className="border-border/70 text-foreground-secondary col-span-2 mt-3 border-t pt-3 text-sm leading-snug wrap-anywhere">
+                {review.textReviewSummary.trim()}
+              </p>
+            )}
           </Link>
         ))}
       </div>

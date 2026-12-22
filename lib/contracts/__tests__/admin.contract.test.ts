@@ -19,6 +19,7 @@ describe("admin contracts", () => {
           hospital: "Klinikum A",
           specialty: "Innere Medizin",
           totalGrade: 3,
+          textReviewSummary: "Strukturierte Weiterbildung mit gutem Team.",
           extra: "ignored",
         },
       ],
@@ -33,6 +34,7 @@ describe("admin contracts", () => {
     });
 
     expect(parsed.data[0].requestStatus).toBe("SUBMITTED");
+    expect(parsed.data[0].textReviewSummary).toBe("Strukturierte Weiterbildung mit gutem Team.");
   });
 
   it("parses list dateTime with numeric timezone offset (Go default JSON)", () => {
@@ -104,13 +106,16 @@ describe("admin contracts", () => {
       gradeFamilyFriendliness: 4,
       totalGrade: 3,
       wouldRecommendHospital: true,
-      textReviewTraining: "Gut",
+      textReviewSummary: "Freundliches Team, aber viele Überstunden.",
+      textReviewTraining: "",
       textReviewApplication: "Schnell",
       email: "user@example.com",
       extra: "ignored",
     });
 
     expect(parsed.email).toBe("user@example.com");
+    expect(parsed.textReviewSummary).toBe("Freundliches Team, aber viele Überstunden.");
+    expect(parsed.textReviewTraining).toBe("");
   });
 
   it("parses an open missing-email issue list", () => {

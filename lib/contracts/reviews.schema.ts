@@ -14,6 +14,8 @@ export const reviewSummarySchema = z.object({
   hospital: z.string(),
   specialty: z.string(),
   totalGrade: z.number(),
+  /** On GET /reviews the backend falls back to a truncated excerpt of the full review for older reviews. */
+  textReviewSummary: z.string().nullable().optional(),
 });
 
 const reviewDetailBaseSchema = reviewSubmitSchema.omit({
@@ -23,12 +25,16 @@ const reviewDetailBaseSchema = reviewSubmitSchema.omit({
   isCustomSpecialty: true,
   publishAtDate: true,
   email: true,
+  textReviewSummary: true,
+  textReviewTraining: true,
 });
 
 export const reviewDetailSchema = z.object({
   id: z.string().uuid(),
   dateTime: reviewApiDateTimeSchema,
   ...reviewDetailBaseSchema.shape,
+  textReviewSummary: z.string().nullable().optional(),
+  textReviewTraining: z.string().default(""),
 });
 
 export const reviewsListResponseSchema = z.object({

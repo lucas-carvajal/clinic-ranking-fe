@@ -21,9 +21,12 @@ export async function generateMetadata({
     };
   }
 
-  const { hospital, city, state, specialty, totalGrade } = result.review;
+  const { hospital, city, state, specialty, totalGrade, textReviewSummary } = result.review;
   const title = `${hospital} · Bewertung`;
-  const description = `Bewertung für ${hospital} (${city}, ${state}) — Fachrichtung ${specialty}, Gesamtnote ${totalGrade}.`;
+  const summaryText = textReviewSummary?.trim();
+  const description = summaryText
+    ? `${summaryText} — ${hospital} (${city}, ${state}), Fachrichtung ${specialty}, Gesamtnote ${totalGrade}.`
+    : `Bewertung für ${hospital} (${city}, ${state}) — Fachrichtung ${specialty}, Gesamtnote ${totalGrade}.`;
 
   return {
     title,

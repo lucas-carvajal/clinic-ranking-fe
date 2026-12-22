@@ -91,6 +91,7 @@ export function AdminReviewRequestDetailClient({
   const emailCtx = { hospital: request.hospital, city: request.city, email: request.email };
   const detail = reviewRequestToReviewDetail(request);
   const actions = moderationActionsForStatus(request.requestStatus);
+  const summaryText = request.textReviewSummary?.trim() || null;
   const publishAtFormatted = request.publishAtDate
     ? formatBerlinNumericDate(request.publishAtDate)
     : null;
@@ -193,6 +194,18 @@ export function AdminReviewRequestDetailClient({
               <dt className="text-muted-foreground">Veröffentlichung geplant</dt>
               <dd className="mt-0.5 font-medium tabular-nums">
                 {publishAtFormatted ?? "—"}
+              </dd>
+            </div>
+            <div className="sm:col-span-2">
+              <dt className="text-muted-foreground">Kurzfazit</dt>
+              <dd className="mt-0.5 font-medium">
+                {summaryText ? (
+                  summaryText
+                ) : (
+                  <span className="text-muted-foreground font-normal italic">
+                    Kein Kurzfazit vorhanden (ältere Bewertung)
+                  </span>
+                )}
               </dd>
             </div>
           </dl>

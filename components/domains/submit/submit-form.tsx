@@ -84,8 +84,18 @@ export function SubmitForm() {
 
   function handleSubmitAttempt() {
     const values = form.getValues();
+    form.clearErrors();
     const result = reviewFormSchema.safeParse(values);
     if (!result.success) {
+      for (const issue of result.error.issues) {
+        const fieldName = issue.path[0];
+        if (typeof fieldName === "string" && fieldName in values) {
+          form.setError(fieldName as keyof ReviewFormState, {
+            type: "manual",
+            message: issue.message,
+          });
+        }
+      }
       const firstInvalid = FORM_STEPS.find((s) => !isStepComplete(s.number, values));
       if (firstInvalid) goToStep(firstInvalid.number);
       setSubmitError("Bitte fülle alle Pflichtfelder aus.");
