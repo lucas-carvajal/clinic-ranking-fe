@@ -1,6 +1,16 @@
+import {
+  ArrowLeft,
+  BookOpen,
+  ChartNoAxesColumn,
+  Check,
+  ChevronDown,
+  Clock3,
+  List,
+  MapPin,
+  X,
+  type LucideIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
-import { ReviewsListLink } from "@/components/domains/reviews/reviews-list-link";
-
 import type { ReviewDetail } from "@/lib/contracts/reviews.schema";
 import { labelFor, labelsFor } from "@/lib/domains/form-options/display-labels";
 import {
@@ -11,343 +21,395 @@ import {
   WORK_ATMOSPHERE_OPTIONS,
   WORK_STRUCTURE_OPTIONS,
 } from "@/lib/domains/form-options/review-field-options";
+import { ReviewsListLink } from "./reviews-list-link";
+import { ReviewReport } from "./review-report";
+import styles from "./review-detail.module.css";
 
-function formatDetailDate(iso: string): string {
-  return new Intl.DateTimeFormat("de-DE", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  }).format(new Date(iso));
-}
-
-function DetailChip({ children }: { children: ReactNode }) {
-  return (
-    <span className="border-border bg-muted/50 text-foreground inline-flex rounded-full border px-3 py-1 text-xs font-medium">
-      {children}
-    </span>
-  );
-}
-
-function YesNo({ value }: { value: boolean | null | undefined }) {
-  if (value === null || value === undefined) {
-    return <span className="text-muted-foreground">—</span>;
-  }
-
-  /** Intentionally no red/destructive on this page — mint for both poles. */
-  const ja = <span className="text-brand-mint font-medium">Ja</span>;
-  const nein = <span className="text-brand-mint font-medium">Nein</span>;
-
-  return value ? ja : nein;
-}
-
-function SectionCard({
+function Section({
   title,
+  icon: Icon,
   children,
+  expanded,
 }: {
   title: string;
+  icon: LucideIcon;
   children: ReactNode;
+  expanded: boolean;
 }) {
   return (
-    <section className="border-border bg-surface-lifted mb-4 rounded-lg border p-4 shadow-sm sm:p-6">
-      <h2 className="text-foreground mb-4 text-xl font-semibold">{title}</h2>
-      {children}
-    </section>
+    <details className={styles.section} open={expanded}>
+      <summary>
+        <Icon size={19} aria-hidden />
+        {title}
+        <ChevronDown size={18} aria-hidden />
+      </summary>
+      <div className={styles.card}>{children}</div>
+    </details>
   );
 }
 
-function GradeCell({ label, value }: { label: string; value: number | null | undefined }) {
+function Grades({ review }: { review: ReviewDetail }) {
+  const grades = [
+    ["Theoretisches Wissen", review.gradeTheoreticalKnowledge],
+    ["Praktisches Wissen", review.gradePracticalKnowledge],
+    ["Arbeitsatmosphäre", review.gradeAtmosphere],
+    ["Klinikausstattung", review.gradeFacilities],
+    ["Arbeitsbedingungen", review.gradeWorkingConditions],
+    ["Familienfreundlichkeit", review.gradeFamilyFriendliness],
+  ] as const;
   return (
-    <div className="bg-muted/40 rounded-lg p-3 text-center">
-      <p className="text-muted-foreground mb-1 text-xs">{label}</p>
-      <p className="text-brand-mint text-2xl font-bold tabular-nums">
-        {value ?? "–"}
-      </p>
+    <>
+      <div className="flex justify-between pb-3 text-xs text-muted-foreground">
+        <span>1 · Sehr gut</span>
+        <span>6 · Ungenügend</span>
+      </div>
+      <dl>
+        {grades.map(([label, grade]) => (
+          <div className={styles.mark} key={label}>
+            <dt>{label}</dt>
+            <dd>
+              <span className={styles.scale} aria-hidden>
+                {[1, 2, 3, 4, 5, 6].map((n) => (
+                  <span key={n} data-selected={grade === n} />
+                ))}
+              </span>
+              <b>{grade}</b>
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </>
+  );
+}
+
+function Field({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className={styles.field}>
+      <dt>{label}</dt>
+      <dd>{children}</dd>
     </div>
   );
 }
 
-function trainingYearLabel(value: number | null | undefined): string {
-  if (value === null || value === undefined || value === -1) return "—";
-  if (value === 99) return "Fertig";
-  return String(value);
+function Tags({
+  title,
+  labels,
+  neutral = false,
+}: {
+  title: string;
+  labels: string[];
+  neutral?: boolean;
+}) {
+  if (!labels.length) return null;
+  return (
+    <div>
+      <h3>{title}</h3>
+      <ul className={styles.tags} data-neutral={neutral}>
+        {labels.map((label) => (
+          <li key={label}>{label}</li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
-/**
- * Numeric counterpart to {@link displayText}: the backend uses `-1` as the
- * "unknown / not provided" sentinel for numeric fields. Render that (and any
- * missing value) as an em dash; otherwise append the optional unit suffix.
- */
-function displayNumber(value: number | null | undefined, suffix = ""): string {
-  if (value === null || value === undefined || value === -1) return "—";
-  return `${value}${suffix}`;
+function Training({ review: r }: { review: ReviewDetail }) {
+  const quality = labelsFor(TRAINING_QUALITY_OPTIONS, r.trainingQuality);
+  const structure = labelsFor(WORK_STRUCTURE_OPTIONS, r.workStructure);
+  return (
+    <div className={styles.groups}>
+      <div className={styles.years}>
+        <div>
+          <strong>
+            {r.yearOfTraining === 99
+              ? "Fertig"
+              : numberLabel(r.yearOfTraining, ". Jahr")}
+          </strong>
+          Weiterbildung
+        </div>
+        <div>
+          <strong>{numberLabel(r.yearAtHospital, ". Jahr")}</strong>An dieser
+          Klinik
+        </div>
+      </div>
+      <Tags
+        title="Einsatzbereiche"
+        labels={labelsFor(ROTATION_OPTIONS, r.rotations)}
+      />
+      {r.otherRotations.trim() && (
+        <div>
+          <h3>Weitere Rotationen</h3>
+          <p className="whitespace-pre-wrap">{r.otherRotations}</p>
+        </div>
+      )}
+      {r.rotations.includes("surgery") && (
+        <>
+          <Tags
+            title="Rollen im OP"
+            labels={labelsFor(SURGERY_ROLE_OPTIONS, r.surgeryRoles)}
+          />
+          <dl>
+            <Field label="Komplexe Eingriffe">
+              {r.surgeryComplexProcedures ? "Ja" : "Nein"}
+            </Field>
+            <Field label="Anteil OP-Zeit">
+              {numberLabel(r.surgeryTimePercentage, " %")}
+            </Field>
+          </dl>
+        </>
+      )}
+      {r.rotations.includes("functionaldiagnostics") && (
+        <dl>
+          <Field label="Eigenständige Diagnostik">
+            {r.ownDiagnosticsExecution ? "Ja" : "Nein"}
+          </Field>
+          <Field label="Anteil Diagnostik-Zeit">
+            {numberLabel(r.diagnosticsTimePercentage, " %")}
+          </Field>
+        </dl>
+      )}
+      {quality.length > 0 && (
+        <div>
+          <h3>Betreuung & Lehre</h3>
+          <ul className="space-y-2">
+            {quality.map((label) => (
+              <li key={label} className="flex gap-2">
+                <Check
+                  aria-hidden
+                  size={16}
+                  className="mt-0.5 shrink-0 text-teal-700"
+                />
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      <Tags title="Weiterbildungsstruktur" labels={structure} />
+      <dl>
+        <Field label="Ø Weiterbildungsdauer">
+          {numberLabel(
+            r.averageTrainingTimeYears,
+            r.averageTrainingTimeYears === 1 ? " Jahr" : " Jahre",
+          )}
+        </Field>
+        {r.homeUniversity.trim() && (
+          <Field label="Heimatuniversität">{r.homeUniversity}</Field>
+        )}
+        <Field label="Weiterbildungsstätte gewechselt">
+          {r.trainingHospitalChanged ? "Ja" : "Nein"}
+        </Field>
+      </dl>
+    </div>
+  );
+}
+
+// The API uses -1 for an unknown numeric answer. Zero is a valid response.
+function numberLabel(value: number, suffix = "") {
+  return value >= 0 ? `${value}${suffix}` : "—";
+}
+
+function Conditions({
+  review: r,
+  difference,
+}: {
+  review: ReviewDetail;
+  difference: number | null;
+}) {
+  const compensation = r.overtimeCompensationType?.trim();
+  const maxHours = Math.max(r.weeklyHours, r.contractualHours);
+  return (
+    <div className={styles.groups}>
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <strong>Wochenarbeitszeit</strong>
+          {difference !== null && difference > 0 && (
+            <span className={styles.extra}>+{difference} h</span>
+          )}
+        </div>
+        {difference !== null && maxHours > 0 && (
+          <div className={styles.track} aria-hidden data-extra={difference > 0}>
+            <div
+              style={{
+                width: `${(Math.min(r.weeklyHours, r.contractualHours) / maxHours) * 100}%`,
+              }}
+            />
+          </div>
+        )}
+        {difference !== null && difference > 0 && (
+          <div className={styles.key}>
+            <span>
+              Vereinbart <b>{r.contractualHours} h</b>
+            </span>
+            <span>
+              Zusätzlich <b>{difference} h</b>
+            </span>
+          </div>
+        )}
+        <dl>
+          {(difference === null || difference <= 0) && (
+            <Field label="Vereinbart">
+              {numberLabel(r.contractualHours, " h")}
+            </Field>
+          )}
+          <Field label="Tatsächlich pro Woche">
+            {numberLabel(r.weeklyHours, " h")}
+          </Field>
+          <Field label="Sonderdienste pro Monat">
+            {numberLabel(r.onCallShiftsPerMonth)}
+          </Field>
+        </dl>
+      </div>
+      <div>
+        <h3>Überstunden</h3>
+        <dl>
+          <Field label="Korrekt erfasst">
+            {r.correctOvertimeLogging ? (
+              <span className="inline-flex items-center gap-1 text-teal-800">
+                <Check size={15} aria-hidden />
+                Ja
+              </span>
+            ) : (
+              "Nein"
+            )}
+          </Field>
+          {compensation && (
+            <Field label="Ausgleich">
+              {labelFor(OVERTIME_COMPENSATION_OPTIONS, compensation)}
+            </Field>
+          )}
+        </dl>
+      </div>
+      <Tags
+        title="Arbeitsatmosphäre"
+        labels={labelsFor(WORK_ATMOSPHERE_OPTIONS, r.workAtmosphere)}
+        neutral
+      />
+    </div>
+  );
 }
 
 export function ReviewDetailView({
-  review,
-  listHref,
-  listLabel = "Alle Bewertungen",
-  detailCrumbLabel = "Details",
-  showBreadcrumb = true,
-}: Readonly<{
-  review: ReviewDetail;
-  /** When embedded in admin, point back to the admin list instead of public reviews. */
-  listHref?: string;
-  listLabel?: string;
-  detailCrumbLabel?: string;
-  /** Hide when a parent already renders breadcrumbs (e.g. admin detail page). */
-  showBreadcrumb?: boolean;
-}>) {
-  const rotationLabels = labelsFor([...ROTATION_OPTIONS], review.rotations);
-  const surgeryRoleLabels = labelsFor([...SURGERY_ROLE_OPTIONS], review.surgeryRoles);
-  const trainingLabels = labelsFor([...TRAINING_QUALITY_OPTIONS], review.trainingQuality);
-  const structureLabels = labelsFor([...WORK_STRUCTURE_OPTIONS], review.workStructure);
-  const atmosphereLabels = labelsFor([...WORK_ATMOSPHERE_OPTIONS], review.workAtmosphere);
-
-  const overtimeType = review.overtimeCompensationType?.trim();
-  const overtimeLabel =
-    overtimeType && overtimeType !== ""
-      ? labelFor([...OVERTIME_COMPENSATION_OPTIONS], overtimeType)
-      : null;
-
-  return (
-    <div className="text-foreground mx-auto w-full max-w-4xl wrap-anywhere px-3 py-4 md:p-4">
-      {showBreadcrumb ? (
-        <nav className="text-muted-foreground mb-6 text-sm">
-          <ReviewsListLink href={listHref}>{listLabel}</ReviewsListLink>
-          <span className="px-2" aria-hidden>
-            /
-          </span>
-          <span className="text-foreground">{detailCrumbLabel}</span>
-        </nav>
-      ) : null}
-
-      <header className="mb-6">
-        <h1 className="text-3xl font-bold tracking-tight">{review.hospital}</h1>
-        <p className="text-muted-foreground mt-1">
-          Bewertung vom {formatDetailDate(review.dateTime)}
-        </p>
-      </header>
-
-      <SectionCard title="Überblick">
-        <div className="flex flex-col gap-6 md:flex-row md:items-start">
-          <div className="grid flex-1 grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-3">
-            <DetailField label="Stadt" value={review.city} />
-            <DetailField label="Bundesland" value={review.state} />
-            <DetailField label="Fachrichtung" value={review.specialty} />
-            <DetailField label="Heimat-Uni" value={displayText(review.homeUniversity)} />
-            <DetailField
-              label="Wechsel der Weiterbildungsstätte"
-              value={<YesNo value={review.trainingHospitalChanged} />}
-            />
-            <DetailField
-              label="Weiterbildungsjahr"
-              value={trainingYearLabel(review.yearOfTraining)}
-            />
-            <DetailField label="Jahr am Krankenhaus" value={displayNumber(review.yearAtHospital)} />
-            <DetailField
-              label="Weiterempfehlung"
-              value={
-                review.wouldRecommendHospital === null ? (
-                  "—"
-                ) : review.wouldRecommendHospital ? (
-                  <span className="text-brand-mint font-medium">Ja</span>
-                ) : (
-                  <span className="text-brand-mint font-medium">Nein</span>
-                )
-              }
-            />
-          </div>
-          <aside className="border-border flex w-full shrink-0 flex-row items-center justify-center gap-2 border-t pt-4 text-center md:mt-0 md:w-40 md:flex-col md:justify-start md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            <p className="text-muted-foreground text-sm md:mb-1">Gesamtnote</p>
-            <p className="text-brand-mint text-4xl font-bold tabular-nums">
-              {review.totalGrade}
-            </p>
-          </aside>
-        </div>
-        {review.otherRotations.trim() !== "" ? (
-          <div className="border-border mt-5 border-t pt-5">
-            <p className="text-muted-foreground mb-2 text-sm">Weitere Rotationen</p>
-            <p className="text-base whitespace-pre-wrap">{review.otherRotations}</p>
-          </div>
-        ) : null}
-      </SectionCard>
-
-      <SectionCard title="Rotationen und Einsatzbereiche">
-        <div className="space-y-5">
-          {rotationLabels.length > 0 ? (
-            <div>
-              <p className="text-muted-foreground mb-2 text-sm">Einsatzbereiche</p>
-              <div className="flex flex-wrap gap-2">
-                {rotationLabels.map((label) => (
-                  <DetailChip key={label}>{label}</DetailChip>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          {review.rotations.includes("surgery") ? (
-            <>
-              {surgeryRoleLabels.length > 0 ? (
-                <div>
-                  <p className="text-muted-foreground mb-2 text-sm">Rollen im OP</p>
-                  <div className="flex flex-wrap gap-2">
-                    {surgeryRoleLabels.map((label) => (
-                      <DetailChip key={label}>{label}</DetailChip>
-                    ))}
-                  </div>
-                </div>
-              ) : null}
-              <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-4">
-                <div>
-                  <p className="text-muted-foreground text-sm">Komplexe Eingriffe</p>
-                  <YesNo value={review.surgeryComplexProcedures} />
-                </div>
-                <div>
-                  <p className="text-muted-foreground text-sm">Anteil OP-Zeit</p>
-                  <p className="text-base font-medium">
-                    {displayNumber(review.surgeryTimePercentage, "%")}
-                  </p>
-                </div>
-              </div>
-            </>
-          ) : null}
-
-          {review.rotations.includes("functionaldiagnostics") ? (
-            <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-4">
-              <div>
-                <p className="text-muted-foreground text-sm">Eigenständige Diagnostik</p>
-                <YesNo value={review.ownDiagnosticsExecution} />
-              </div>
-              <div>
-                <p className="text-muted-foreground text-sm">Anteil Diagnostik-Zeit</p>
-                <p className="text-base font-medium">
-                  {displayNumber(review.diagnosticsTimePercentage, "%")}
-                </p>
-              </div>
-            </div>
-          ) : null}
-
-        </div>
-      </SectionCard>
-
-      <SectionCard title="Weiterbildungsqualität und Arbeitsbedingungen">
-        <div className="space-y-5">
-          {trainingLabels.length > 0 ? (
-            <div>
-              <p className="text-muted-foreground mb-2 text-sm">Weiterbildungsqualität</p>
-              <div className="flex flex-wrap gap-2">
-                {trainingLabels.map((label) => (
-                  <DetailChip key={label}>{label}</DetailChip>
-                ))}
-              </div>
-            </div>
-          ) : null}
-          {structureLabels.length > 0 ? (
-            <div>
-              <p className="text-muted-foreground mb-2 text-sm">Weiterbildungsstruktur</p>
-              <div className="flex flex-wrap gap-2">
-                {structureLabels.map((label) => (
-                  <DetailChip key={label}>{label}</DetailChip>
-                ))}
-              </div>
-            </div>
-          ) : null}
-          {atmosphereLabels.length > 0 ? (
-            <div>
-              <p className="text-muted-foreground mb-2 text-sm">Arbeitsatmosphäre</p>
-              <div className="flex flex-wrap gap-2">
-                {atmosphereLabels.map((label) => (
-                  <DetailChip key={label}>{label}</DetailChip>
-                ))}
-              </div>
-            </div>
-          ) : null}
-
-          <hr className="border-border" />
-
-          <div className="grid grid-cols-1 gap-x-4 gap-y-3 min-[400px]:grid-cols-2 md:grid-cols-3">
-            <DetailStat
-              label="Weiterbildungsdauer"
-              value={displayNumber(
-                review.averageTrainingTimeYears,
-                review.averageTrainingTimeYears === 1 ? " Jahr" : " Jahre",
-              )}
-            />
-            <DetailStat label="Vertragsstunden/Woche" value={displayNumber(review.contractualHours, "h")} />
-            <DetailStat label="Tatsächliche Stunden" value={displayNumber(review.weeklyHours, "h")} />
-            <DetailStat label="Dienste/Monat" value={displayNumber(review.onCallShiftsPerMonth)} />
-            {overtimeLabel ? (
-              <div>
-                <p className="text-muted-foreground text-sm">Überstundenausgleich</p>
-                <p className="text-base font-medium">{overtimeLabel}</p>
-              </div>
-            ) : null}
-            <div>
-              <p className="text-muted-foreground text-sm">Überstunden korrekt erfasst</p>
-              <YesNo value={review.correctOvertimeLogging} />
-            </div>
-          </div>
-        </div>
-      </SectionCard>
-
-      <SectionCard title="Noten">
-        <p className="text-muted-foreground mb-4 text-sm">
-          Schulnoten von 1 (beste) bis 6 (schlechteste)
-        </p>
-        <div className="grid grid-cols-1 gap-3 min-[400px]:grid-cols-2 md:grid-cols-3">
-          <GradeCell label="Theoretisches Wissen" value={review.gradeTheoreticalKnowledge} />
-          <GradeCell label="Praktisches Wissen" value={review.gradePracticalKnowledge} />
-          <GradeCell label="Arbeitsatmosphäre" value={review.gradeAtmosphere} />
-          <GradeCell label="Klinikausstattung" value={review.gradeFacilities} />
-          <GradeCell label="Arbeitsbedingungen" value={review.gradeWorkingConditions} />
-          <GradeCell label="Familienfreundlichkeit" value={review.gradeFamilyFriendliness} />
-        </div>
-      </SectionCard>
-
-      {review.textReviewApplication.trim() !== "" ? (
-        <SectionCard title="Bewerbungsprozess">
-          <p className="text-foreground whitespace-pre-wrap text-base leading-relaxed">
-            {review.textReviewApplication}
-          </p>
-        </SectionCard>
-      ) : null}
-
-      {review.textReviewTraining.trim() !== "" ? (
-        <SectionCard title="Bewertung der Weiterbildung">
-          <p className="text-foreground whitespace-pre-wrap text-base leading-relaxed">
-            {review.textReviewTraining}
-          </p>
-        </SectionCard>
-      ) : null}
-    </div>
-  );
-}
-
-function DetailStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div>
-      <p className="text-muted-foreground text-sm">{label}</p>
-      <p className="text-base font-medium">{value}</p>
-    </div>
-  );
-}
-
-function displayText(value: string | null | undefined): string {
-  const t = value?.trim();
-  return t && t !== "" ? t : "—";
-}
-
-function DetailField({
-  label,
-  value,
+  review: r,
+  embedded = false,
 }: {
-  label: string;
-  value: ReactNode;
+  review: ReviewDetail;
+  embedded?: boolean;
 }) {
+  const difference =
+    r.weeklyHours >= 0 && r.contractualHours >= 0
+      ? r.weeklyHours - r.contractualHours
+      : null;
+  const recommendation = r.wouldRecommendHospital;
+  const date = new Intl.DateTimeFormat("de-DE", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  }).format(new Date(r.dateTime));
   return (
-    <div className="min-w-0">
-      <p className="text-muted-foreground text-sm">{label}</p>
-      <div className="text-base font-medium break-words">{value}</div>
+    <div className={styles.review}>
+      {!embedded && (
+        <nav className={styles.back}>
+          <ReviewsListLink>
+            <ArrowLeft size={18} aria-hidden />
+            Alle Bewertungen
+          </ReviewsListLink>
+        </nav>
+      )}
+      <header>
+        <h1>{r.hospital}</h1>
+        <p className="my-1 font-medium">{r.specialty}</p>
+        <div className={styles.meta}>
+          <span>
+            <MapPin size={15} aria-hidden />
+            {r.city === r.state
+              ? r.city
+              : [r.city, r.state].filter(Boolean).join(", ")}
+          </span>
+          <time dateTime={r.dateTime}>{date}</time>
+        </div>
+      </header>
+      <section className={styles.summary} aria-label="Überblick">
+        <div className={styles.verdict}>
+          <div>
+            <strong>{r.totalGrade}</strong>Gesamtnote
+          </div>
+          {recommendation != null && (
+            <span data-recommended={recommendation}>
+              {recommendation ? (
+                <Check size={16} aria-hidden />
+              ) : (
+                <X size={16} aria-hidden />
+              )}
+              {recommendation ? "Weiterempfohlen" : "Nicht weiterempfohlen"}
+            </span>
+          )}
+        </div>
+        <dl className={styles.stats}>
+          <div>
+            <dt>pro Woche</dt>
+            <dd>{numberLabel(r.weeklyHours, " h")}</dd>
+          </div>
+          <div>
+            <dt>Dienste/Monat</dt>
+            <dd>{numberLabel(r.onCallShiftsPerMonth)}</dd>
+          </div>
+          <div>
+            <dt>
+              {difference == null
+                ? "vereinbart"
+                : difference < 0
+                  ? "unter Vertrag¹"
+                  : difference === 0
+                    ? "Mehrarbeit¹"
+                    : "über Vertrag¹"}
+            </dt>
+            <dd>
+              {difference == null
+                ? numberLabel(r.contractualHours, " h")
+                : `${difference > 0 ? "+" : ""}${Math.abs(difference)} h`}
+            </dd>
+          </div>
+        </dl>
+      </section>
+      {difference !== null && (
+        <p className={styles.note}>
+          ¹ {r.weeklyHours} Std. tatsächlich, {r.contractualHours} Std.
+          vereinbart.
+        </p>
+      )}
+      {r.textReviewTraining.trim() && (
+        <section className={styles.report}>
+          <h2>Erfahrungsbericht</h2>
+          <div className={styles.card}>
+            {embedded ? (
+              <p>{r.textReviewTraining}</p>
+            ) : (
+              <ReviewReport text={r.textReviewTraining} />
+            )}
+          </div>
+        </section>
+      )}
+      <Section title="Einzelnoten" icon={ChartNoAxesColumn} expanded={embedded}>
+        <Grades review={r} />
+      </Section>
+      <Section
+        title="Weiterbildung & Rotationen"
+        icon={BookOpen}
+        expanded={embedded}
+      >
+        <Training review={r} />
+      </Section>
+      <Section title="Arbeitsbedingungen" icon={Clock3} expanded={embedded}>
+        <Conditions review={r} difference={difference} />
+      </Section>
+      {r.textReviewApplication.trim() && (
+        <Section title="Bewerbungsprozess" icon={List} expanded={embedded}>
+          <p className="whitespace-pre-wrap text-base leading-relaxed">
+            {r.textReviewApplication}
+          </p>
+        </Section>
+      )}
     </div>
   );
 }

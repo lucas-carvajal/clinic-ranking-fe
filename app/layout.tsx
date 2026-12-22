@@ -47,10 +47,8 @@ export default function RootLayout({
     >
       <body className="min-h-dvh">
         <QueryProvider>
-          <div className="flex min-h-dvh flex-col">
-            <div className="flex flex-1 flex-col">{children}</div>
-            <ConditionalFooter />
-          </div>
+          <div className="flex min-h-dvh flex-col">{children}</div>
+          <ConditionalFooter />
         </QueryProvider>
       </body>
     </html>
