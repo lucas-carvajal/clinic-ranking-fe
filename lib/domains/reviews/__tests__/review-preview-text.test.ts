@@ -34,21 +34,21 @@ describe("truncateAtWordBoundary", () => {
 });
 
 describe("getReviewPreviewText", () => {
-  it("prefers non-empty summary over textSnippet", () => {
+  it("prefers non-empty textReviewSummary over textReviewSnippet", () => {
     expect(
       getReviewPreviewText({
-        summary: "  Klare Einarbeitung und gutes Team. ",
-        textSnippet: "Sollte nicht verwendet werden.",
+        textReviewSummary: "  Klare Einarbeitung und gutes Team. ",
+        textReviewSnippet: "Sollte nicht verwendet werden.",
       }),
     ).toBe("Klare Einarbeitung und gutes Team.");
   });
 
-  it("falls back to truncated textSnippet when summary is null or whitespace", () => {
+  it("falls back to truncated textReviewSnippet when textReviewSummary is null or whitespace", () => {
     const snippet =
       "Sehr gute Weiterbildung mit vielen praktischen Eingriffen, hilfsbereiten Oberärzten, wöchentlichen Fallbesprechungen und einer insgesamt wirklich angenehmen Stimmung im Haus.";
     const preview = getReviewPreviewText({
-      summary: null,
-      textSnippet: snippet,
+      textReviewSummary: null,
+      textReviewSnippet: snippet,
     });
 
     expect(preview).not.toBeNull();
@@ -57,15 +57,19 @@ describe("getReviewPreviewText", () => {
 
     expect(
       getReviewPreviewText({
-        summary: "   ",
-        textSnippet: "Kurzer Legacy-Text",
+        textReviewSummary: "   ",
+        textReviewSnippet: "Kurzer Legacy-Text",
       }),
     ).toBe("Kurzer Legacy-Text");
   });
 
-  it("returns null when both summary and textSnippet are null or empty", () => {
-    expect(getReviewPreviewText({ summary: null, textSnippet: null })).toBeNull();
-    expect(getReviewPreviewText({ summary: "", textSnippet: "   " })).toBeNull();
+  it("returns null when both textReviewSummary and textReviewSnippet are null or empty", () => {
+    expect(
+      getReviewPreviewText({ textReviewSummary: null, textReviewSnippet: null }),
+    ).toBeNull();
+    expect(
+      getReviewPreviewText({ textReviewSummary: "", textReviewSnippet: "   " }),
+    ).toBeNull();
     expect(getReviewPreviewText({})).toBeNull();
   });
 });

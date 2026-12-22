@@ -126,7 +126,7 @@ export const reviewSubmitSchema = z.object({
   totalGrade: gradeSchema,
   // Backend omits wouldRecommendHospital when null (`omitempty`).
   wouldRecommendHospital: z.boolean().nullable().optional(),
-  summary: requiredReviewSummarySchema,
+  textReviewSummary: requiredReviewSummarySchema,
   textReviewTraining: z.string().optional(),
   textReviewApplication: z.string(),
   // Go emits RFC3339 timestamps; backend omits publishAtDate when null (`omitempty`).

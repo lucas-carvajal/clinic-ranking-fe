@@ -18,7 +18,7 @@ export const reviewRequestSummarySchema = z.object({
   hospital: z.string(),
   specialty: z.string(),
   totalGrade: z.number(),
-  summary: z.string().nullable().optional(),
+  textReviewSummary: z.string().nullable().optional(),
 });
 
 export const verificationEmailIssueSchema = z.object({
@@ -39,7 +39,7 @@ export const reviewRequestSchema = z.object({
   updatedAt: adminApiDateTimeSchema,
   requestStatus: reviewRequestStatusSchema,
   ...reviewSubmitSchema.shape,
-  summary: z.string().nullable().optional(),
+  textReviewSummary: z.string().nullable().optional(),
   textReviewTraining: z.string().default(""),
   verificationEmailIssue: verificationEmailIssueSchema.nullable().optional(),
 });

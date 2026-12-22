@@ -21,8 +21,8 @@ const reviews: ReviewSummary[] = [
     hospital: "Klinikum Mit Kurzfazit",
     specialty: "Innere Medizin",
     totalGrade: 2,
-    summary: "Tolles Team und sehr gute Anleitung im Alltag.",
-    textSnippet: null,
+    textReviewSummary: "Tolles Team und sehr gute Anleitung im Alltag.",
+    textReviewSnippet: null,
   },
   {
     id: "550e8400-e29b-41d4-a716-446655440002",
@@ -32,8 +32,8 @@ const reviews: ReviewSummary[] = [
     hospital: "Klinikum Legacy Snippet",
     specialty: "Chirurgie",
     totalGrade: 3,
-    summary: null,
-    textSnippet: LONG_LEGACY_SNIPPET,
+    textReviewSummary: null,
+    textReviewSnippet: LONG_LEGACY_SNIPPET,
   },
   {
     id: "550e8400-e29b-41d4-a716-446655440003",
@@ -43,13 +43,13 @@ const reviews: ReviewSummary[] = [
     hospital: "Klinikum Ohne Text",
     specialty: "Pädiatrie",
     totalGrade: 2,
-    summary: null,
-    textSnippet: null,
+    textReviewSummary: null,
+    textReviewSnippet: null,
   },
 ];
 
 describe("ReviewsResults", () => {
-  it("shows summary on card, falls back to word-boundary truncated textSnippet when summary is null, and omits line when both are null", () => {
+  it("shows textReviewSummary on card, falls back to word-boundary truncated textReviewSnippet when textReviewSummary is null, and omits line when both are null", () => {
     render(<ReviewsResults data={reviews} />);
 
     // Mobile cards are rendered as anchor links with href `/app/review/:id`

@@ -70,7 +70,7 @@ export const FORM_STEPS: readonly StepConfig[] = [
   {
     number: 7,
     label: "Freiwilliges",
-    requiredFields: ["summary", "email", "acceptedTerms"],
+    requiredFields: ["textReviewSummary", "email", "acceptedTerms"],
     Component: Step7Optional,
   },
 ] as const;

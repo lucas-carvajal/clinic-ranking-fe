@@ -29,21 +29,21 @@ export function truncateAtWordBoundary(
 
 /**
  * Resolves the preview line shown on public review list cards and rows:
- * 1. Prefer `summary` when present and non-empty.
- * 2. Fall back to `textSnippet` for legacy reviews, truncated at a word boundary
+ * 1. Prefer `textReviewSummary` when present and non-empty.
+ * 2. Fall back to `textReviewSnippet` for legacy reviews, truncated at a word boundary
  *    to ~140 characters with an ellipsis (`…`) if longer.
  * 3. Return `null` when neither is present so the line is omitted cleanly.
  */
 export function getReviewPreviewText(review: {
-  summary?: string | null;
-  textSnippet?: string | null;
+  textReviewSummary?: string | null;
+  textReviewSnippet?: string | null;
 }): string | null {
-  const summary = review.summary?.trim();
+  const summary = review.textReviewSummary?.trim();
   if (summary && countUnicodeChars(summary) > 0) {
     return summary;
   }
 
-  const snippet = review.textSnippet?.trim();
+  const snippet = review.textReviewSnippet?.trim();
   if (snippet && countUnicodeChars(snippet) > 0) {
     return truncateAtWordBoundary(snippet, REVIEW_SUMMARY_MAX_LENGTH);
   }

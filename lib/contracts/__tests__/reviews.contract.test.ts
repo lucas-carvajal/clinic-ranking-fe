@@ -18,8 +18,8 @@ describe("reviews contracts", () => {
           hospital: "Klinikum A",
           specialty: "Innere Medizin",
           totalGrade: 3,
-          summary: "Sehr kollegiales Team und gute Lehre.",
-          textSnippet: null,
+          textReviewSummary: "Sehr kollegiales Team und gute Lehre.",
+          textReviewSnippet: null,
           extraField: "ignored",
         },
         {
@@ -30,8 +30,8 @@ describe("reviews contracts", () => {
           hospital: "Klinikum Legacy",
           specialty: "Chirurgie",
           totalGrade: 2,
-          summary: null,
-          textSnippet: "Aeltere Bewertung ohne Kurzfazit.",
+          textReviewSummary: null,
+          textReviewSnippet: "Aeltere Bewertung ohne Kurzfazit.",
         },
       ],
       pagination: {
@@ -41,10 +41,10 @@ describe("reviews contracts", () => {
     });
 
     expect(parsed.data[0].city).toBe("Muenchen");
-    expect(parsed.data[0].summary).toBe("Sehr kollegiales Team und gute Lehre.");
-    expect(parsed.data[0].textSnippet).toBeNull();
-    expect(parsed.data[1].summary).toBeNull();
-    expect(parsed.data[1].textSnippet).toBe("Aeltere Bewertung ohne Kurzfazit.");
+    expect(parsed.data[0].textReviewSummary).toBe("Sehr kollegiales Team und gute Lehre.");
+    expect(parsed.data[0].textReviewSnippet).toBeNull();
+    expect(parsed.data[1].textReviewSummary).toBeNull();
+    expect(parsed.data[1].textReviewSnippet).toBe("Aeltere Bewertung ohne Kurzfazit.");
     expect(parsed.pagination.nextCursor).toBeUndefined();
   });
 
@@ -107,20 +107,20 @@ describe("reviews contracts", () => {
       gradeFamilyFriendliness: 4,
       totalGrade: 3,
       wouldRecommendHospital: true,
-      summary: "Gute Ausbildung mit fairen Diensten.",
+      textReviewSummary: "Gute Ausbildung mit fairen Diensten.",
       textReviewTraining: "",
       textReviewApplication: "Schnell",
       unknown: "ignored",
     });
     expect(detail.id).toBe("550e8400-e29b-41d4-a716-446655440001");
-    expect(detail.summary).toBe("Gute Ausbildung mit fairen Diensten.");
+    expect(detail.textReviewSummary).toBe("Gute Ausbildung mit fairen Diensten.");
     expect(detail.textReviewTraining).toBe("");
 
     const legacyDetail = reviewDetailSchema.parse({
       ...detail,
-      summary: null,
+      textReviewSummary: null,
     });
-    expect(legacyDetail.summary).toBeNull();
+    expect(legacyDetail.textReviewSummary).toBeNull();
 
     expect(
       reviewSubmitResponseSchema.parse({

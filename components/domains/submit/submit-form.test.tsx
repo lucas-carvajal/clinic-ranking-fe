@@ -52,7 +52,7 @@ function seedReadyStep7Draft(overrides: Partial<ReviewFormState> = {}) {
     totalGrade: 2,
     email: "nutzer@example.com",
     acceptedTerms: true,
-    summary: "",
+    textReviewSummary: "",
     textReviewTraining: "",
     ...overrides,
   });
@@ -129,7 +129,7 @@ describe("SubmitForm — Kurzfazit & optional Ausführliche Bewertung", () => {
     expect(mutate).toHaveBeenCalledTimes(1);
     expect(mutate).toHaveBeenCalledWith(
       expect.objectContaining({
-        summary: umlaut140,
+        textReviewSummary: umlaut140,
         textReviewTraining: "",
       }),
     );

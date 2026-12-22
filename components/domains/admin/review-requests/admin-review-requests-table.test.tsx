@@ -24,7 +24,7 @@ const rows: AdminReviewRequestRow[] = [
     hospital: "Klinikum Mit Kurzfazit",
     specialty: "Innere Medizin",
     totalGrade: 2,
-    summary: "Gute Lehre und freundliche Kollegen.",
+    textReviewSummary: "Gute Lehre und freundliche Kollegen.",
     hasOpenMissingEmailIssue: false,
   },
   {
@@ -36,13 +36,13 @@ const rows: AdminReviewRequestRow[] = [
     hospital: "Klinikum Legacy",
     specialty: "Chirurgie",
     totalGrade: 3,
-    summary: null,
+    textReviewSummary: null,
     hasOpenMissingEmailIssue: false,
   },
 ];
 
 describe("AdminReviewRequestsTable", () => {
-  it("displays summary in the admin review-requests list and handles null cleanly", () => {
+  it("displays textReviewSummary in the admin review-requests list and handles null cleanly", () => {
     render(
       <AdminReviewRequestsTable
         rows={rows}

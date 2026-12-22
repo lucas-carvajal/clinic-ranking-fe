@@ -68,7 +68,7 @@ export const adminReviewRequestColumns = [
   helper.accessor("hospital", {
     header: "Krankenhaus",
     cell: ({ row, getValue }) => {
-      const summaryText = row.original.summary?.trim();
+      const summaryText = row.original.textReviewSummary?.trim();
       return (
         <div className="min-w-0 max-w-xs whitespace-normal">
           <div className="text-foreground font-medium">{getValue()}</div>

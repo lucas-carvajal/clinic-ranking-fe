@@ -74,7 +74,7 @@ export const reviewFormSchema = z.object({
   // Step 7: Optional extras & required summary/verification
   // null = not answered; any boolean is a valid answer
   wouldRecommendHospital: z.boolean().nullable(),
-  summary: requiredReviewSummarySchema,
+  textReviewSummary: requiredReviewSummarySchema,
   textReviewTraining: z.string().optional(),
   textReviewApplication: z.string(),
   // "YYYY-MM-DD" from <input type="date">; .date() enforces the format so an
@@ -138,7 +138,7 @@ export type ReviewFormState = {
   totalGrade: number | null;
   // Step 7
   wouldRecommendHospital: boolean | null;
-  summary: string;
+  textReviewSummary: string;
   textReviewTraining: string;
   textReviewApplication: string;
   publishAtDate: string | null;
@@ -159,7 +159,7 @@ export const storedDraftSchema = reviewFormSchema
     city: z.string(),
     hospital: z.string(),
     specialty: z.string(),
-    summary: z.string(),
+    textReviewSummary: z.string(),
     textReviewTraining: z.string(),
     email: z.string(),
     acceptedTerms: z.boolean(),
@@ -215,7 +215,7 @@ export function defaultFormState(): ReviewFormState {
     gradeFamilyFriendliness: null,
     totalGrade: null,
     wouldRecommendHospital: null,
-    summary: "",
+    textReviewSummary: "",
     textReviewTraining: "",
     textReviewApplication: "",
     publishAtDate: null,

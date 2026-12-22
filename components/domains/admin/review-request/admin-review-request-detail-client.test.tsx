@@ -70,7 +70,7 @@ const baseRequest: ReviewRequest = {
   gradeWorkingConditions: 2,
   gradeFamilyFriendliness: 2,
   totalGrade: 2,
-  summary: "Tolles Team, gute Einarbeitung und faire Dienste.",
+  textReviewSummary: "Tolles Team, gute Einarbeitung und faire Dienste.",
   textReviewTraining: "",
   textReviewApplication: "",
   email: "user@example.com",
@@ -217,7 +217,7 @@ describe("AdminReviewRequestDetailClient", () => {
     expect(screen.queryByText("Bestätigt (Link geklickt)")).toBeNull();
   });
 
-  it("displays Kurzfazit in the moderation card when summary is present", () => {
+  it("displays Kurzfazit in the moderation card when textReviewSummary is present", () => {
     render(<AdminReviewRequestDetailClient request={baseRequest} />);
 
     expect(screen.getByText("Kurzfazit")).toBeInTheDocument();
@@ -226,10 +226,10 @@ describe("AdminReviewRequestDetailClient", () => {
     ).toBeInTheDocument();
   });
 
-  it("shows a subtle muted note when summary is null for legacy requests", () => {
+  it("shows a subtle muted note when textReviewSummary is null for legacy requests", () => {
     render(
       <AdminReviewRequestDetailClient
-        request={{ ...baseRequest, summary: null }}
+        request={{ ...baseRequest, textReviewSummary: null }}
       />,
     );
 

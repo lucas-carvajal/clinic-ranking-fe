@@ -106,7 +106,7 @@ export function ReviewDetailView({
   const structureLabels = labelsFor([...WORK_STRUCTURE_OPTIONS], review.workStructure);
   const atmosphereLabels = labelsFor([...WORK_ATMOSPHERE_OPTIONS], review.workAtmosphere);
 
-  const summaryText = review.summary?.trim() || null;
+  const summaryText = review.textReviewSummary?.trim() || null;
 
   const overtimeType = review.overtimeCompensationType?.trim();
   const overtimeLabel =

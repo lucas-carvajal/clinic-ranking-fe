@@ -46,7 +46,7 @@ function validFormState(): ReviewFormState {
     gradeWorkingConditions: 3,
     gradeFamilyFriendliness: 5,
     totalGrade: 3,
-    summary: "Tolles Team, gute Einarbeitung.",
+    textReviewSummary: "Tolles Team, gute Einarbeitung.",
     email: "user@example.com",
     acceptedTerms: true,
   };
@@ -93,7 +93,7 @@ describe("useSubmitReview", () => {
       "/reviews",
       expect.objectContaining({
         email: "user@example.com",
-        summary: "Tolles Team, gute Einarbeitung.",
+        textReviewSummary: "Tolles Team, gute Einarbeitung.",
       }),
       expect.objectContaining({
         requestSchema: expect.anything(),

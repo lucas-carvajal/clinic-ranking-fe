@@ -23,7 +23,7 @@ const completeStep6 = {
 
 const completeStep7 = {
   ...defaultFormState(),
-  summary: "Super Einarbeitung und hilfsbereite Oberärzte.",
+  textReviewSummary: "Super Einarbeitung und hilfsbereite Oberärzte.",
   email: "user@example.com",
   acceptedTerms: true as const,
 };
@@ -150,45 +150,52 @@ describe("isStepComplete — step 6", () => {
   });
 });
 
-describe("reviewFormSchema — summary & textReviewTraining", () => {
-  it("rejects empty and whitespace-only summary", () => {
-    expect(reviewFormSchema.pick({ summary: true }).safeParse({ summary: "" }).success).toBe(
-      false,
-    );
-    expect(reviewFormSchema.pick({ summary: true }).safeParse({ summary: "   \t\n  " }).success).toBe(
-      false,
-    );
+describe("reviewFormSchema — textReviewSummary & textReviewTraining", () => {
+  it("rejects empty and whitespace-only textReviewSummary", () => {
+    expect(
+      reviewFormSchema.pick({ textReviewSummary: true }).safeParse({ textReviewSummary: "" })
+        .success,
+    ).toBe(false);
+    expect(
+      reviewFormSchema
+        .pick({ textReviewSummary: true })
+        .safeParse({ textReviewSummary: "   \t\n  " }).success,
+    ).toBe(false);
   });
 
-  it("trims summary and accepts up to 140 Unicode codepoints including German umlauts", () => {
+  it("trims textReviewSummary and accepts up to 140 Unicode codepoints including German umlauts", () => {
     const umlaut140 = "äöüßÄÖÜ".repeat(20);
     expect(Array.from(umlaut140).length).toBe(140);
 
     const parsed = reviewFormSchema
-      .pick({ summary: true })
-      .safeParse({ summary: `  ${umlaut140}  ` });
+      .pick({ textReviewSummary: true })
+      .safeParse({ textReviewSummary: `  ${umlaut140}  ` });
     expect(parsed.success).toBe(true);
     if (parsed.success) {
-      expect(parsed.data.summary).toBe(umlaut140);
+      expect(parsed.data.textReviewSummary).toBe(umlaut140);
     }
   });
 
-  it("rejects summary with more than 140 Unicode codepoints", () => {
+  it("rejects textReviewSummary with more than 140 Unicode codepoints", () => {
     const tooLong = "ü".repeat(141);
-    expect(reviewFormSchema.pick({ summary: true }).safeParse({ summary: tooLong }).success).toBe(
-      false,
-    );
+    expect(
+      reviewFormSchema.pick({ textReviewSummary: true }).safeParse({ textReviewSummary: tooLong })
+        .success,
+    ).toBe(false);
   });
 
   it("counts Unicode codepoints rather than UTF-16 code units", () => {
     const emoji140 = "😀".repeat(140);
     expect(emoji140.length).toBe(280);
     expect(Array.from(emoji140).length).toBe(140);
-    expect(reviewFormSchema.pick({ summary: true }).safeParse({ summary: emoji140 }).success).toBe(
-      true,
-    );
     expect(
-      reviewFormSchema.pick({ summary: true }).safeParse({ summary: "😀".repeat(141) }).success,
+      reviewFormSchema.pick({ textReviewSummary: true }).safeParse({ textReviewSummary: emoji140 })
+        .success,
+    ).toBe(true);
+    expect(
+      reviewFormSchema
+        .pick({ textReviewSummary: true })
+        .safeParse({ textReviewSummary: "😀".repeat(141) }).success,
     ).toBe(false);
   });
 
@@ -206,24 +213,24 @@ describe("reviewFormSchema — summary & textReviewTraining", () => {
 });
 
 describe("isStepComplete — step 7", () => {
-  it("is complete when summary, valid email, and acceptedTerms are set", () => {
+  it("is complete when textReviewSummary, valid email, and acceptedTerms are set", () => {
     expect(isStepComplete(7, completeStep7)).toBe(true);
   });
 
-  it("is incomplete when summary is empty or whitespace-only", () => {
-    expect(isStepComplete(7, { ...completeStep7, summary: "" })).toBe(false);
-    expect(isStepComplete(7, { ...completeStep7, summary: "   " })).toBe(false);
+  it("is incomplete when textReviewSummary is empty or whitespace-only", () => {
+    expect(isStepComplete(7, { ...completeStep7, textReviewSummary: "" })).toBe(false);
+    expect(isStepComplete(7, { ...completeStep7, textReviewSummary: "   " })).toBe(false);
   });
 
-  it("is incomplete when summary exceeds 140 characters", () => {
-    expect(isStepComplete(7, { ...completeStep7, summary: "ä".repeat(141) })).toBe(false);
+  it("is incomplete when textReviewSummary exceeds 140 characters", () => {
+    expect(isStepComplete(7, { ...completeStep7, textReviewSummary: "ä".repeat(141) })).toBe(false);
   });
 
   it("is complete with 140 German umlaut chars and empty textReviewTraining", () => {
     expect(
       isStepComplete(7, {
         ...completeStep7,
-        summary: "ä".repeat(140),
+        textReviewSummary: "ä".repeat(140),
         textReviewTraining: "",
       }),
     ).toBe(true);

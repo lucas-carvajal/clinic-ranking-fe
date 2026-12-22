@@ -91,7 +91,7 @@ export function AdminReviewRequestDetailClient({
   const emailCtx = { hospital: request.hospital, city: request.city, email: request.email };
   const detail = reviewRequestToReviewDetail(request);
   const actions = moderationActionsForStatus(request.requestStatus);
-  const summaryText = request.summary?.trim() || null;
+  const summaryText = request.textReviewSummary?.trim() || null;
   const publishAtFormatted = request.publishAtDate
     ? formatBerlinNumericDate(request.publishAtDate)
     : null;

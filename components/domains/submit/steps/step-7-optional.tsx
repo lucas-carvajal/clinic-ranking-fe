@@ -21,14 +21,14 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
   const summaryValue =
     useWatch({
       control: form.control,
-      name: "summary",
+      name: "textReviewSummary",
       defaultValue: "",
     }) ?? "";
   const summaryLength = countUnicodeChars(summaryValue);
   const isSummaryOverLimit = summaryLength > REVIEW_SUMMARY_MAX_LENGTH;
   const isSummaryApproaching =
     !isSummaryOverLimit && summaryLength >= SUMMARY_APPROACHING_THRESHOLD;
-  const summaryError = form.formState.errors.summary?.message;
+  const summaryError = form.formState.errors.textReviewSummary?.message;
   const summaryErrorMessage = isSummaryOverLimit
     ? `Das Kurzfazit darf maximal ${REVIEW_SUMMARY_MAX_LENGTH} Zeichen lang sein.`
     : summaryError;
@@ -59,11 +59,11 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
       {/* Kurzfazit */}
       <div className="space-y-2 border-t border-border pt-6">
         <div className="flex items-baseline justify-between gap-2">
-          <Label htmlFor="summary" className="text-base font-semibold">
+          <Label htmlFor="textReviewSummary" className="text-base font-semibold">
             Kurzfazit <span className="text-destructive">*</span>
           </Label>
           <span
-            id="summary-counter"
+            id="textReviewSummary-counter"
             aria-live="polite"
             className={cn(
               "text-xs tabular-nums",
@@ -77,35 +77,35 @@ export function Step7Optional({ form }: { form: UseFormReturn<ReviewFormState> }
             {summaryLength} / {REVIEW_SUMMARY_MAX_LENGTH}
           </span>
         </div>
-        <p id="summary-hint" className="text-sm text-muted-foreground">
+        <p id="textReviewSummary-hint" className="text-sm text-muted-foreground">
           Fasse deine Erfahrung in einem Satz zusammen – erscheint in der Bewertungsübersicht.
         </p>
         <Input
-          id="summary"
+          id="textReviewSummary"
           type="text"
           placeholder="Deine Erfahrung in einem Satz"
           aria-required="true"
           aria-invalid={Boolean(summaryErrorMessage) || undefined}
           aria-describedby={
             summaryErrorMessage
-              ? "summary-hint summary-counter summary-error"
-              : "summary-hint summary-counter"
+              ? "textReviewSummary-hint textReviewSummary-counter textReviewSummary-error"
+              : "textReviewSummary-hint textReviewSummary-counter"
           }
           className={cn(
             summaryErrorMessage
               ? "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/30"
               : undefined,
           )}
-          {...form.register("summary", {
+          {...form.register("textReviewSummary", {
             onChange: () => {
-              if (form.formState.errors.summary) {
-                form.clearErrors("summary");
+              if (form.formState.errors.textReviewSummary) {
+                form.clearErrors("textReviewSummary");
               }
             },
           })}
         />
         {summaryErrorMessage ? (
-          <p id="summary-error" role="alert" className="text-xs text-destructive">
+          <p id="textReviewSummary-error" role="alert" className="text-xs text-destructive">
             {summaryErrorMessage}
           </p>
         ) : null}

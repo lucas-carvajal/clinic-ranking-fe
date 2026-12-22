@@ -41,7 +41,7 @@ function makeReview(overrides: Partial<ReviewDetail> = {}): ReviewDetail {
     gradeFamilyFriendliness: 3,
     totalGrade: 2,
     wouldRecommendHospital: true,
-    summary: "Super Team, strukturierte Weiterbildung und faire Dienste.",
+    textReviewSummary: "Super Team, strukturierte Weiterbildung und faire Dienste.",
     textReviewTraining: "",
     textReviewApplication: "",
     ...overrides,
@@ -49,7 +49,7 @@ function makeReview(overrides: Partial<ReviewDetail> = {}): ReviewDetail {
 }
 
 describe("ReviewDetailView", () => {
-  it("displays summary prominently near the top and omits the full-review box when textReviewTraining is empty", () => {
+  it("displays textReviewSummary prominently near the top and omits the full-review box when textReviewTraining is empty", () => {
     render(<ReviewDetailView review={makeReview({ textReviewTraining: "" })} />);
 
     const summaryRegion = screen.getByRole("region", { name: "Kurzfazit" });
@@ -79,11 +79,11 @@ describe("ReviewDetailView", () => {
     ).not.toBeInTheDocument();
   });
 
-  it("renders the full-review section when textReviewTraining is provided and omits Kurzfazit when summary is null", () => {
+  it("renders the full-review section when textReviewTraining is provided and omits Kurzfazit when textReviewSummary is null", () => {
     render(
       <ReviewDetailView
         review={makeReview({
-          summary: null,
+          textReviewSummary: null,
           textReviewTraining: "Ausführlicher Erfahrungsbericht über die Rotation.",
         })}
       />,
