@@ -23,9 +23,19 @@ export const reviewColumns = [
   }),
   helper.accessor("hospital", {
     header: "Krankenhaus",
-    cell: ({ getValue }) => (
-      <span className="text-foreground font-medium">{getValue()}</span>
-    ),
+    cell: ({ row, getValue }) => {
+      const summaryText = row.original.textReviewSummary?.trim() || null;
+      return (
+        <div className="min-w-0 max-w-md whitespace-normal">
+          <div className="text-foreground font-medium">{getValue()}</div>
+          {summaryText ? (
+            <p className="text-foreground-secondary mt-0.5 line-clamp-2 text-xs leading-snug">
+              {summaryText}
+            </p>
+          ) : null}
+        </div>
+      );
+    },
   }),
   helper.accessor("dateTime", {
     header: "Datum",

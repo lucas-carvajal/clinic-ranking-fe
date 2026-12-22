@@ -68,6 +68,23 @@ export const overtimeCompensationTypeSchema = z.enum([
 
 const gradeSchema = z.number().int().min(1).max(6);
 
+export const REVIEW_SUMMARY_MAX_LENGTH = 140;
+
+/** Counts Unicode codepoints (not UTF-16 code units) so umlauts and emoji match backend UTF-8 counting. */
+export function countUnicodeChars(value: string): number {
+  return Array.from(value).length;
+}
+
+export const requiredReviewSummarySchema = z
+  .string()
+  .trim()
+  .refine((value) => countUnicodeChars(value) > 0, {
+    message: "Bitte gib ein Kurzfazit ein.",
+  })
+  .refine((value) => countUnicodeChars(value) <= REVIEW_SUMMARY_MAX_LENGTH, {
+    message: `Das Kurzfazit darf maximal ${REVIEW_SUMMARY_MAX_LENGTH} Zeichen lang sein.`,
+  });
+
 export const reviewSubmitSchema = z.object({
   state: z.string(),
   city: z.string(),
@@ -109,7 +126,8 @@ export const reviewSubmitSchema = z.object({
   totalGrade: gradeSchema,
   // Backend omits wouldRecommendHospital when null (`omitempty`).
   wouldRecommendHospital: z.boolean().nullable().optional(),
-  textReviewTraining: z.string(),
+  textReviewSummary: requiredReviewSummarySchema,
+  textReviewTraining: z.string().optional(),
   textReviewApplication: z.string(),
   // Go emits RFC3339 timestamps; backend omits publishAtDate when null (`omitempty`).
   publishAtDate: z.string().datetime({ offset: true }).nullable().optional(),

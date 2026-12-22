@@ -89,6 +89,7 @@ export function toReviewApiPayload(form: ReviewFormState): ReviewSubmit {
 
     // Step 7
     wouldRecommendHospital: form.wouldRecommendHospital,
+    textReviewSummary: form.textReviewSummary.trim(),
     textReviewTraining: form.textReviewTraining,
     textReviewApplication: form.textReviewApplication,
     // Single conversion point: "YYYY-MM-DD" → UTC midnight RFC-3339 timestamp
